@@ -1,0 +1,165 @@
+---
+import { Icon } from "astro-icon/components";
+import {
+    getLangFromUrl,
+    useTranslations,
+    useTranslatedPath,
+} from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+
+const navLinks = [
+    { nameKey: "nav.home", path: "/" },
+    { nameKey: "nav.engineering", path: "/engineering" },
+    { nameKey: "nav.trainings", path: "/trainings" },
+    { nameKey: "nav.contact", path: "/contact" },
+] as const;
+
+const normalizePath = (path: string) =>
+    path === "/" ? "/" : path.replace(/\/$/, "");
+const currentPath = normalizePath(Astro.url.pathname);
+
+const targetLang = lang === "en" ? "el" : "en";
+const toggleLangPath = translatePath(
+    lang === "el" ? currentPath.replace(/^\/el/, "") || "/" : currentPath,
+    targetLang,
+);
+---
+
+<header>
+    <nav aria-label="Main Navigation">
+        <a id="logo" href={translatePath("/")} aria-label={t("logo.aria")}>
+            ANTONISMARGARONIS
+        </a>
+        <ul role="list" id="nav-tabs">
+            {
+                navLinks.map((link) => {
+                    const targetPath = translatePath(link.path);
+                    const isActive = normalizePath(targetPath) === currentPath;
+                    return (
+                        <li>
+                            <a
+                                href={targetPath}
+                                aria-current={isActive ? "page" : undefined}
+                                class:list={["nav-link", { active: isActive }]}
+                            >
+                                {t(link.nameKey)}
+                            </a>
+                        </li>
+                    );
+                })
+            }
+            <li>
+                <button
+                    id="theme-toggle"
+                    type="button"
+                    aria-label="Toggle theme"
+                >
+                    <Icon name="lucide:sun" class="icon sun-icon" />
+                    <Icon name="lucide:moon" class="icon moon-icon" />
+                </button>
+            </li>
+            <li>
+                <a
+                    id="language-toggle"
+                    class="nav-link"
+                    href={toggleLangPath}
+                    aria-label={`Switch to ${targetLang === "el" ? "Greek" : "English"}`}
+                >
+                    {targetLang.toUpperCase()}
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+<style>
+    header {
+        width: 100%;
+    }
+
+    nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    #logo {
+        text-decoration: none;
+        color: #101216;
+        background: var(--primary);
+        padding: 0.75rem 0.75rem;
+        font-weight: bold;
+        font-size: 1.25rem;
+        font-weight: 300;
+    }
+
+    #nav-tabs {
+        display: flex;
+        gap: 1.5rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        align-items: center;
+    }
+
+    .nav-link {
+        text-transform: uppercase;
+        text-decoration: none;
+        color: currentColor;
+        padding-bottom: 0.2rem;
+    }
+
+    .nav-link.active {
+        color: var(--text);
+        font-weight: bold;
+        border-bottom: 3px solid var(--link);
+    }
+
+    button {
+        background: none;
+        border: none;
+        color: currentColor;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-family: inherit;
+    }
+
+    .icon {
+        width: 1.25rem;
+        height: 1.25rem;
+    }
+
+    :global(html.dark) .sun-icon {
+        display: block;
+    }
+    :global(html.dark) .moon-icon {
+        display: none;
+    }
+
+    :global(html:not(.dark)) .sun-icon {
+        display: none;
+    }
+    :global(html:not(.dark)) .moon-icon {
+        display: block;
+    }
+</style>
+
+<script>
+    import { getStoredTheme, setStoredTheme } from "../utils/preferences";
+
+    const themeToggleBtn = document.getElementById("theme-toggle");
+
+    if (themeToggleBtn) {
+        themeToggleBtn.addEventListener("click", () => {
+            const currentTheme = getStoredTheme();
+            const newTheme = currentTheme === "dark" ? "light" : "dark";
+            setStoredTheme(newTheme);
+        });
+    }
+</script>

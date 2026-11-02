@@ -1,0 +1,33 @@
+:root {
+    --bg-color: #F3F0E7;
+    --surface-color: #FFFEFA;
+    --text: #000000;
+    --text-muted: #555963;
+    --primary: #E6B91E;
+    --link: #30353E;
+    --line: #C8C3B8;
+    --danger: #B42318;
+    --site-padding: 2rem;
+    --max-width: 1200px;
+}
+
+html.dark {
+    --bg-color: #101216;
+    --surface-color: #1A1D23;
+    --text: #F7F5EE;
+    --text-muted: #AFB4BF;
+    --primary: #F4C542;
+    --link: #C5CBD4;
+    --line: #3D424D;
+    --danger: #FF8278;
+}
+
+/* Apply theme variables globally to the body */
+body {
+    background-color: var(--bg-color);
+    color: var(--text);
+    padding: var(--site-padding);
+    margin: 0;
+    font-family: system-ui, -apple-system, sans-serif;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}

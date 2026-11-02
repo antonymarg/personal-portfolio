@@ -1,21 +1,13 @@
 ---
+import { useTranslations } from "../i18n/utils";
+import PageLayout from "../layouts/PageLayout.astro";
 
+const t = useTranslations("en");
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Antonis Margaronis</title>
-	</head>
-	<body>
-		<h1>Welcome</h1>
-		<p>
-			This will be my personal portfolio! This will be the site for
-			Antonis Margaronis.
-		</p>
-	</body>
-</html>
+<PageLayout title="Antonis Margaronis">
+	<h1>{t("home.title")}</h1>
+	<p>
+		{t("home.description")}
+	</p>
+</PageLayout>
