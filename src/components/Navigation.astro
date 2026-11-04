@@ -30,9 +30,12 @@ const toggleLangPath = translatePath(
 
 <header>
     <nav aria-label="Main Navigation">
-        <a id="logo" href={translatePath("/")} aria-label={t("logo.aria")}>
+        <a class="logo" href={translatePath("/")} aria-label={t("logo.aria")}>
             ANTONISMARGARONIS
         </a>
+        <button id="menu-toggle" aria-expanded="false" aria-label="Open menu">
+            <Icon name="lucide:menu" class="icon" />
+        </button>
         <ul role="list" id="nav-tabs">
             {
                 navLinks.map((link) => {
@@ -53,7 +56,7 @@ const toggleLangPath = translatePath(
             }
             <li>
                 <button
-                    id="theme-toggle"
+                    class="theme-toggle"
                     type="button"
                     aria-label="Toggle theme"
                 >
@@ -63,8 +66,7 @@ const toggleLangPath = translatePath(
             </li>
             <li>
                 <a
-                    id="language-toggle"
-                    class="nav-link"
+                    class="nav-link language-toggle"
                     href={toggleLangPath}
                     aria-label={`Switch to ${targetLang === "el" ? "Greek" : "English"}`}
                 >
@@ -73,11 +75,69 @@ const toggleLangPath = translatePath(
             </li>
         </ul>
     </nav>
+    <div id="menu-overlay" aria-hidden="true">
+        <nav id="nav-mobile" aria-label="Mobile Navigation">
+            <div id="nav-mobile-header">
+                <a
+                    class="logo"
+                    href={translatePath("/")}
+                    aria-label={t("logo.aria")}
+                >
+                    ANTONISMARGARONIS
+                </a>
+                <button id="menu-close" aria-label="Close menu">
+                    <Icon name="lucide:x" class="icon" />
+                </button>
+            </div>
+            <ul role="list" id="nav-tabs-mobile">
+                {
+                    navLinks.map((link) => {
+                        const targetPath = translatePath(link.path);
+                        const isActive =
+                            normalizePath(targetPath) === currentPath;
+                        return (
+                            <li>
+                                <a
+                                    href={targetPath}
+                                    aria-current={isActive ? "page" : undefined}
+                                    class:list={[
+                                        "nav-link",
+                                        { active: isActive },
+                                    ]}
+                                >
+                                    {t(link.nameKey)}
+                                </a>
+                            </li>
+                        );
+                    })
+                }
+            </ul>
+            <div id="nav-mobile-footer">
+                <button
+                    class="theme-toggle"
+                    type="button"
+                    aria-label="Toggle theme"
+                >
+                    <Icon name="lucide:sun" class="icon sun-icon" />
+                    <Icon name="lucide:moon" class="icon moon-icon" />
+                </button>
+
+                <a
+                    class="nav-link language-toggle"
+                    href={toggleLangPath}
+                    aria-label={`Switch to ${targetLang === "el" ? "Greek" : "English"}`}
+                >
+                    {targetLang.toUpperCase()}
+                </a>
+            </div>
+        </nav>
+    </div>
 </header>
 
 <style>
     header {
         width: 100%;
+        position: relative;
     }
 
     nav {
@@ -86,12 +146,11 @@ const toggleLangPath = translatePath(
         align-items: center;
     }
 
-    #logo {
+    .logo {
         text-decoration: none;
         color: #101216;
         background: var(--primary);
         padding: 0.75rem 0.75rem;
-        font-weight: bold;
         font-size: 1.25rem;
         font-weight: 300;
     }
@@ -103,6 +162,10 @@ const toggleLangPath = translatePath(
         margin: 0;
         padding: 0;
         align-items: center;
+
+        @media (max-width: 768px) {
+            display: none;
+        }
     }
 
     .nav-link {
@@ -130,9 +193,96 @@ const toggleLangPath = translatePath(
         font-family: inherit;
     }
 
+    #menu-toggle {
+        @media (min-width: 769px) {
+            display: none;
+        }
+    }
+
+    /* Smooth Transition Implementation */
+    #menu-overlay {
+        display: flex; /* Always flex, visibility handles the rest */
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        box-sizing: border-box;
+        z-index: 100;
+        background-color: var(--bg-color-transparent);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px); /* Safari support */
+
+        /* Hidden state */
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        will-change: opacity, visibility;
+        transition:
+            opacity 0.25s ease,
+            visibility 0.25s ease;
+    }
+
+    #menu-overlay.is-open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    #nav-mobile {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        width: 100%;
+        padding: 2rem;
+        justify-content: flex-start;
+        align-items: flex-start;
+        gap: 4rem;
+
+        opacity: 0;
+        transform: translateY(-12px);
+        will-change: opacity, transform;
+        transition:
+            opacity 0.25s ease,
+            transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #menu-overlay.is-open #nav-mobile {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    #nav-mobile-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+
+    #nav-tabs-mobile {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        align-items: flex-start;
+    }
+
+    #nav-tabs-mobile .nav-link {
+        font-size: 1.5rem;
+    }
+
+    #nav-mobile-footer {
+        display: flex;
+        align-self: center;
+        gap: 1.5rem;
+        margin-top: auto;
+        align-items: center;
+    }
+
     .icon {
-        width: 1.25rem;
-        height: 1.25rem;
+        width: 1.5rem;
+        height: 1.5rem;
     }
 
     :global(html.dark) .sun-icon {
@@ -153,13 +303,46 @@ const toggleLangPath = translatePath(
 <script>
     import { getStoredTheme, setStoredTheme } from "../utils/preferences";
 
-    const themeToggleBtn = document.getElementById("theme-toggle");
+    function setupNavigation() {
+        document.querySelectorAll(".theme-toggle").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const currentTheme = getStoredTheme();
+                const newTheme = currentTheme === "dark" ? "light" : "dark";
+                setStoredTheme(newTheme);
+            });
+        });
 
-    if (themeToggleBtn) {
-        themeToggleBtn.addEventListener("click", () => {
-            const currentTheme = getStoredTheme();
-            const newTheme = currentTheme === "dark" ? "light" : "dark";
-            setStoredTheme(newTheme);
+        const menuToggleBtn = document.getElementById("menu-toggle");
+        const menuCloseBtn = document.getElementById("menu-close");
+        const menuOverlay = document.getElementById("menu-overlay");
+
+        const toggleMenu = (open?: boolean) => {
+            if (!menuOverlay || !menuToggleBtn) return;
+            const willOpen = open ?? !menuOverlay.classList.contains("is-open");
+
+            menuOverlay.classList.toggle("is-open", willOpen);
+            menuOverlay.setAttribute("aria-hidden", String(!willOpen));
+            menuToggleBtn.setAttribute("aria-expanded", String(willOpen));
+            document.body.style.overflow = willOpen ? "hidden" : "";
+        };
+
+        if (menuToggleBtn) {
+            menuToggleBtn.addEventListener("click", () => toggleMenu(true));
+        }
+
+        if (menuCloseBtn) {
+            menuCloseBtn.addEventListener("click", () => toggleMenu(false));
+        }
+
+        menuOverlay?.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", () => toggleMenu(false));
+        });
+
+        window.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") toggleMenu(false);
         });
     }
+
+    setupNavigation();
+    document.addEventListener("astro:after-swap", setupNavigation);
 </script>

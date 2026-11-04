@@ -1,5 +1,6 @@
 :root {
     --bg-color: #F3F0E7;
+    --bg-color-transparent: #F3F0E7D9;
     --surface-color: #FFFEFA;
     --text: #000000;
     --text-muted: #555963;
@@ -13,6 +14,7 @@
 
 html.dark {
     --bg-color: #101216;
+    --bg-color-transparent: #101216D9;
     --surface-color: #1A1D23;
     --text: #F7F5EE;
     --text-muted: #AFB4BF;
@@ -22,12 +24,16 @@ html.dark {
     --danger: #FF8278;
 }
 
-/* Apply theme variables globally to the body */
+* {
+    box-sizing: border-box;
+}
+
 body {
     background-color: var(--bg-color);
     color: var(--text);
     padding: var(--site-padding);
     margin: 0;
+    box-sizing: border-box;
     font-family: system-ui, -apple-system, sans-serif;
     transition: background-color 0.2s ease, color 0.2s ease;
 }

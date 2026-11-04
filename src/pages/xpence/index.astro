@@ -1,18 +1,8 @@
 ---
-
+import PageLayout from "../../layouts/PageLayout.astro";
+import HomePage from "../../components/pages/HomePage.astro";
 ---
 
-<html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <link rel="icon" href="/favicon.ico" />
-        <meta name="viewport" content="width=device-width" />
-        <meta name="generator" content={Astro.generator} />
-        <title>XPence</title>
-    </head>
-    <body>
-        <h1>XPence app</h1>
-        <p>To be created soon.</p>
-    </body>
-</html>
+<PageLayout title="Antonis Margaronis">
+    <HomePage />
+</PageLayout>
