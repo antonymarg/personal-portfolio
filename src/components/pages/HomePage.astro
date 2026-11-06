@@ -1,10 +1,116 @@
 ---
-import { useTranslations } from "../../i18n/utils";
-import { getStoredLang } from "../../utils/preferences";
+import {
+    getLangFromUrl,
+    useTranslatedPath,
+    useTranslations,
+} from "../../i18n/utils";
+import DummySketch from "../DummySketch.astro";
 
-const lang = getStoredLang();
+const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
 ---
 
-<h1>{t("home.title")}</h1>
-<p>{t("home.description")}</p>
+<div id="home-page-container">
+    <section id="left-side">
+        <h1 id="home-title">
+            {t("home.title-1")}<br />{t("home.title-2")}
+        </h1>
+        <p>{t("home.description")}</p>
+        <div id="buttons-wrapper">
+            <a class="option-button" href={translatePath("/engineering")}>
+                <span>
+                    {t("home.pick_laptop")}
+                </span>
+            </a>
+            <a
+                href={translatePath("/trainings")}
+                class="button-outline option-button"
+            >
+                <span>
+                    {t("home.pick_sticky")}
+                </span>
+            </a>
+        </div>
+    </section>
+    <section id="right-side">
+        <DummySketch />
+    </section>
+</div>
+
+<style>
+    #home-page-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 8rem;
+
+        @media (max-width: 768px) {
+            flex-direction: column-reverse;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+    }
+    #left-side {
+        @media (min-width: 768px) {
+            flex: 1;
+        }
+    }
+
+    #right-side {
+        flex: 1;
+        display: flex;
+        justify-content: flex-end;
+
+        @media (max-width: 768px) {
+            width: 100%;
+        }
+    }
+
+    h1 {
+        font-size: 4rem;
+        margin-top: 0;
+        margin-bottom: 1.5rem;
+
+        @media (max-width: 768px) {
+            margin: 1.5rem 0;
+            font-size: 2.5rem;
+        }
+    }
+
+    p {
+        font-size: 1.3rem;
+        line-height: 1.1;
+        @media (min-width: 768px) {
+            font-size: 1.5rem;
+            width: 80%;
+        }
+    }
+
+    #buttons-wrapper {
+        display: flex;
+        gap: 2rem;
+    }
+
+    .option-button {
+        background-color: var(--primary);
+        border: none;
+        text-decoration: none;
+        color: #101216;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 500;
+        padding: 1rem;
+        text-align: center;
+        flex: 1;
+        max-width: 200px;
+    }
+
+    .button-outline {
+        border: 2px solid var(--primary);
+        color: var(--primary);
+        background: none;
+    }
+</style>

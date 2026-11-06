@@ -1,10 +1,30 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Space+Grotesk:wght@300..700&display=swap');
+
 :root {
+
+    /* Light
+--canvas: #F3EFE6;
+--surface: #FFFEFA;
+--text: #17191C;
+--text-muted: #555963;
+--yellow-brand: #E5B823;
+--yellow-ink: #855F00;
+--border: #C8C3B8;
+Dark
+--canvas: #17191C;
+--surface: #22252A;
+--text: #F7F5ED;
+--text-muted: #AFB4BF;
+--yellow-brand: #F4C444;
+--border: #3D424D; */
+
+
     --bg-color: #F3F0E7;
     --bg-color-transparent: #F3F0E7D9;
     --surface-color: #FFFEFA;
     --text: #000000;
     --text-muted: #555963;
-    --primary: #E6B91E;
+    --primary: #E5B823;
     --link: #30353E;
     --line: #C8C3B8;
     --danger: #B42318;
@@ -18,7 +38,7 @@ html.dark {
     --surface-color: #1A1D23;
     --text: #F7F5EE;
     --text-muted: #AFB4BF;
-    --primary: #F4C542;
+    --primary: #F4C444;
     --link: #C5CBD4;
     --line: #3D424D;
     --danger: #FF8278;
@@ -26,14 +46,42 @@ html.dark {
 
 * {
     box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: 'Space Grotesk', sans-serif;
+    }
+}
+
+button {
+    background-color: var(--primary);
+    border: none;
+    color: #101216;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 1rem;
 }
 
 body {
     background-color: var(--bg-color);
     color: var(--text);
     padding: var(--site-padding);
-    margin: 0;
     box-sizing: border-box;
     font-family: system-ui, -apple-system, sans-serif;
     transition: background-color 0.2s ease, color 0.2s ease;
+    margin: 0 4rem;
+
+    @media (max-width: 768px) {
+        margin: 0 1rem;
+    }
 }

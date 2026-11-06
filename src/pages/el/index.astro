@@ -1,13 +1,8 @@
 ---
-import { useTranslations } from "../../i18n/utils";
+import HomePage from "../../components/pages/HomePage.astro";
 import PageLayout from "../../layouts/PageLayout.astro";
-
-const t = useTranslations("el");
 ---
 
 <PageLayout title="Antonis Margaronis">
-	<h1>{t("home.title")}</h1>
-	<p>
-		{t("home.description")}
-	</p>
+	<HomePage />
 </PageLayout>
