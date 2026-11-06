@@ -10,7 +10,6 @@
     --link: #C5CBD4;
     --line: #3D424D;
     --danger: #FF8278;
-    --site-padding: 2rem;
     --max-width: 1200px;
 }
 
@@ -45,13 +44,36 @@ button {
 body {
     background-color: var(--bg-color);
     color: var(--text);
-    padding: var(--site-padding);
+    margin: 0;
+    padding: 2rem 4rem;
     box-sizing: border-box;
     font-family: system-ui, -apple-system, sans-serif;
     transition: background-color 0.2s ease, color 0.2s ease;
-    margin: 0 4rem;
 
     @media (max-width: 768px) {
-        margin: 0 1rem;
+        padding: 1rem 2rem;
     }
+}
+
+h1 {
+    font-size: 3rem;
+    margin: 0;
+
+    @media (max-width: 768px) {
+        font-size: 2.5rem;
+    }
+}
+
+h2 {
+    font-size: 2rem;
+    margin: 0;
+}
+
+h3 {
+    font-size: 1.5rem;
+    margin: 0
+}
+
+p {
+    font-size: 1.1rem;
 }

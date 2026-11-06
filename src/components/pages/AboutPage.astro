@@ -1,10 +1,259 @@
 ---
 import { useTranslations } from "../../i18n/utils";
 import { getStoredLang } from "../../utils/preferences";
+import {
+    GraduationCap,
+    HeartHandshake,
+    MapPin,
+    UserCheck,
+    Languages,
+} from "@lucide/astro";
+import DummySketch from "../DummySketch.astro";
 
 const lang = getStoredLang();
 const t = useTranslations(lang);
 ---
 
-<h1>{t("home.title")}</h1>
-<p>{t("home.description")}</p>
+<div id="home-page-container">
+    <div id="title">
+        <h1>Who am I?</h1>
+        <p id="subtitle">
+            <em>I'm not vengeance, and I'm not the night.</em>
+        </p>
+    </div>
+    <div id="main-content">
+        <div id="short-bio">
+            <div id="sketch">
+                <DummySketch />
+            </div>
+            <section id="bio">
+                <h2>Hey! I'm Antonis.</h2>
+                <p id="description-text">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
+                    in dapibus odio. Proin diam purus, sollicitudin at
+                    consectetur non, cursus non ante. Fusce nibh massa, viverra
+                    vel porttitor molestie, iaculis a lorem. Lorem ipsum dolor
+                    sit amet, consectetur adipiscing elit. Sed in dapibus odio.
+                    Proin diam purus, sollicitudin at consectetur non, cursus
+                    non ante. Fusce nibh massa, viverra vel porttitor molestie,
+                    iaculis a lorem.
+                </p>
+            </section>
+        </div>
+        <section id="info-about-me">
+            <h2>Some information about me</h2>
+            <div id="bento-container">
+                <div id="col-1" class="bento-col">
+                    <div id="cell-1-1" class="bento-cell">
+                        <div class="bento-title">
+                            <h3 class="title-text">Education</h3>
+                            <GraduationCap
+                                color="var(--primary)"
+                                stroke-width={1}
+                                size={26}
+                            />
+                        </div>
+                        <p class="bento-content">
+                            Electrical and Computer Engineering, University of
+                            Patras
+                        </p>
+                    </div>
+                    <div id="cell-1-2" class="bento-cell">
+                        <div class="bento-title">
+                            <h3 class="title-text">Personality type</h3>
+                            <UserCheck
+                                color="var(--primary)"
+                                stroke-width={1}
+                                size={26}
+                            />
+                        </div>
+                        <p class="bento-content">ENFP-T</p>
+                    </div>
+                </div>
+                <div id="col-2" class="bento-col">
+                    <div id="cell-2-1" class="bento-cell">
+                        <div class="bento-title">
+                            <h3 class="title-text">Volunteering</h3>
+                            <HeartHandshake
+                                color="var(--primary)"
+                                stroke-width={1}
+                                size={26}
+                            />
+                        </div>
+                        <p class="bento-content">
+                            Active member in EESTEC as a student
+                        </p>
+                    </div>
+                </div>
+                <div id="col-3" class="bento-col">
+                    <div id="cell-3-1" class="bento-cell">
+                        <div class="bento-title">
+                            <h3 class="title-text">Located in</h3>
+                            <MapPin
+                                color="var(--primary)"
+                                stroke-width={1}
+                                size={26}
+                            />
+                        </div>
+                        <p class="bento-content">Athens, Greece</p>
+                    </div>
+                    <div id="cell-3-2" class="bento-cell">
+                        <div class="bento-title">
+                            <h3 class="title-text">Languages</h3>
+                            <Languages
+                                color="var(--primary)"
+                                stroke-width={1}
+                                size={26}
+                            />
+                        </div>
+                        <p class="bento-content">
+                            <span class="lang-pill"
+                                >Greek <span class="lang-level">Native</span
+                                ></span
+                            >
+                            <span class="lang-pill"
+                                >English <span class="lang-level">Fluent</span
+                                ></span
+                            >
+                            <span class="lang-pill"
+                                >Spanish <span class="lang-level"
+                                    >Good enough</span
+                                ></span
+                            >
+                            <span class="lang-pill"
+                                >French <span class="lang-level"
+                                    >Joey from Friends</span
+                                ></span
+                            >
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+
+<style>
+    #home-page-container {
+        display: flex;
+        flex-direction: column;
+        margin: 4rem 0;
+
+        @media (max-width: 768px) {
+            flex-direction: column;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+    }
+
+    #title {
+        margin-bottom: 2rem;
+        h1,
+        p {
+            margin: 0;
+            text-align: center;
+        }
+
+        #subtitle {
+            color: var(--text-muted);
+        }
+    }
+
+    #main-content {
+        display: flex;
+        flex-direction: column;
+        padding: 0 10rem;
+        gap: 2rem;
+
+        @media (max-width: 768px) {
+            padding: 0;
+        }
+    }
+
+    #short-bio {
+        display: flex;
+        justify-content: space-between;
+        gap: 4rem;
+        margin-bottom: 2rem;
+        @media (max-width: 768px) {
+            flex-direction: column;
+            gap: 2rem;
+            margin: 0;
+        }
+    }
+
+    #bio {
+        @media (min-width: 768px) {
+            flex: 1;
+        }
+    }
+
+    #sketch {
+        flex: 1;
+        display: flex;
+
+        @media (max-width: 768px) {
+            width: 100%;
+        }
+    }
+
+    .title-text {
+        font-weight: 400;
+        color: var(--primary);
+    }
+
+    #bento-container {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: stretch;
+
+        margin-top: 2rem;
+        gap: 1rem;
+
+        @media (max-width: 768px) {
+            flex-direction: column;
+        }
+    }
+
+    .bento-col {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .bento-cell {
+        flex: 1;
+        background-color: var(--surface-color);
+        border-radius: 1.5rem;
+        padding: 1.5rem;
+        transition: all 0.3s ease-in-out;
+        border: 1px solid rgba(245, 197, 24, 0.12); /* Subtle yellow-tinted border */
+
+        &:hover {
+            border-color: rgba(245, 197, 24, 0.4);
+            box-shadow:
+                0 10px 30px -10px rgba(0, 0, 0, 0.5),
+                /* Deep shadow for depth */ 0 0 25px rgba(245, 197, 24, 0.15); /* Warm yellow ambient "streetlamp" glow */
+        }
+    }
+    .bento-title {
+        display: flex;
+        justify-content: space-between;
+    }
+    .lang-pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.375rem 0.875rem;
+        background-color: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(245, 197, 24, 0.15);
+        border-radius: 50px;
+        font-size: 0.9rem;
+        margin: 2px;
+    }
+    .lang-level {
+        margin-left: 0.5rem;
+        color: var(--primary);
+        font-size: 0.8rem;
+    }
+</style>

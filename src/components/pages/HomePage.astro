@@ -12,11 +12,11 @@ const translatePath = useTranslatedPath(lang);
 ---
 
 <div id="home-page-container">
-    <section id="left-side">
+    <section id="info-container">
         <h1 id="home-title">
             {t("home.title-1")}<br />{t("home.title-2")}
         </h1>
-        <p>{t("home.description")}</p>
+        <p id="description-text">{t("home.description")}</p>
         <div id="buttons-wrapper">
             <a class="option-button" href={translatePath("/engineering")}>
                 <span>
@@ -33,9 +33,9 @@ const translatePath = useTranslatedPath(lang);
             </a>
         </div>
     </section>
-    <section id="right-side">
+    <div id="sketch">
         <DummySketch />
-    </section>
+    </div>
 </div>
 
 <style>
@@ -51,13 +51,13 @@ const translatePath = useTranslatedPath(lang);
             margin-top: 1rem;
         }
     }
-    #left-side {
+    #info-container {
         @media (min-width: 768px) {
             flex: 1;
         }
     }
 
-    #right-side {
+    #sketch {
         flex: 1;
         display: flex;
         justify-content: flex-end;
@@ -78,7 +78,7 @@ const translatePath = useTranslatedPath(lang);
         }
     }
 
-    p {
+    #description-text {
         font-size: 1.3rem;
         line-height: 1.1;
         @media (min-width: 768px) {

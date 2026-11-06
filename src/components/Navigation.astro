@@ -1,5 +1,5 @@
 ---
-import { Icon } from "astro-icon/components";
+import { Menu, X } from "@lucide/astro";
 import {
     getLangFromUrl,
     useTranslations,
@@ -12,6 +12,7 @@ const translatePath = useTranslatedPath(lang);
 
 const navLinks = [
     { nameKey: "nav.home", path: "/" },
+    { nameKey: "nav.whoami", path: "/about" },
     { nameKey: "nav.engineering", path: "/engineering" },
     { nameKey: "nav.trainings", path: "/trainings" },
     { nameKey: "nav.contact", path: "/contact" },
@@ -35,7 +36,7 @@ const toggleLangPath = translatePath(
             <span>MARGARONIS</span>
         </a>
         <button id="menu-toggle" aria-expanded="false" aria-label="Open menu">
-            <Icon name="lucide:menu" class="icon" />
+            <Menu size={20} />
         </button>
         <ul role="list" id="nav-tabs">
             {
@@ -78,7 +79,7 @@ const toggleLangPath = translatePath(
                     <span>MARGARONIS</span>
                 </a>
                 <button id="menu-close" aria-label="Close menu">
-                    <Icon name="lucide:x" class="icon" />
+                    <X size={20} />
                 </button>
             </div>
             <ul role="list" id="nav-tabs-mobile">
@@ -262,11 +263,6 @@ const toggleLangPath = translatePath(
         gap: 1.5rem;
         margin-top: auto;
         align-items: center;
-    }
-
-    .icon {
-        width: 1.5rem;
-        height: 1.5rem;
     }
 </style>
 

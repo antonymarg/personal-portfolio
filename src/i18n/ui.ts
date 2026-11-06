@@ -8,6 +8,7 @@ export const defaultLang = 'en';
 export const ui = {
     en: {
         'nav.home': 'Home',
+        "nav.whoami": "Who am I",
         'nav.engineering': 'Engineering',
         'nav.trainings': 'Trainings',
         'nav.contact': 'Contact',
@@ -20,6 +21,7 @@ export const ui = {
     },
     el: {
         'nav.home': 'Αρχική',
+        'nav.whoami': 'Ποιός είμαι',
         'nav.engineering': 'Μηχανική',
         'nav.trainings': 'Εκπαιδεύσεις',
         'nav.contact': 'Επικοινωνία',
