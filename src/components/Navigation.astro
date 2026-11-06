@@ -56,16 +56,6 @@ const toggleLangPath = translatePath(
                 })
             }
             <li>
-                <button
-                    class="theme-toggle"
-                    type="button"
-                    aria-label="Toggle theme"
-                >
-                    <Icon name="lucide:sun" class="icon sun-icon" />
-                    <Icon name="lucide:moon" class="icon moon-icon" />
-                </button>
-            </li>
-            <li>
                 <a
                     class="nav-link language-toggle"
                     href={toggleLangPath}
@@ -115,15 +105,6 @@ const toggleLangPath = translatePath(
                 }
             </ul>
             <div id="nav-mobile-footer">
-                <button
-                    class="theme-toggle"
-                    type="button"
-                    aria-label="Toggle theme"
-                >
-                    <Icon name="lucide:sun" class="icon sun-icon" />
-                    <Icon name="lucide:moon" class="icon moon-icon" />
-                </button>
-
                 <a
                     class="nav-link language-toggle"
                     href={toggleLangPath}
@@ -287,34 +268,10 @@ const toggleLangPath = translatePath(
         width: 1.5rem;
         height: 1.5rem;
     }
-
-    :global(html.dark) .sun-icon {
-        display: block;
-    }
-    :global(html.dark) .moon-icon {
-        display: none;
-    }
-
-    :global(html:not(.dark)) .sun-icon {
-        display: none;
-    }
-    :global(html:not(.dark)) .moon-icon {
-        display: block;
-    }
 </style>
 
 <script>
-    import { getStoredTheme, setStoredTheme } from "../utils/preferences";
-
     function setupNavigation() {
-        document.querySelectorAll(".theme-toggle").forEach((btn) => {
-            btn.addEventListener("click", () => {
-                const currentTheme = getStoredTheme();
-                const newTheme = currentTheme === "dark" ? "light" : "dark";
-                setStoredTheme(newTheme);
-            });
-        });
-
         const menuToggleBtn = document.getElementById("menu-toggle");
         const menuCloseBtn = document.getElementById("menu-close");
         const menuOverlay = document.getElementById("menu-overlay");

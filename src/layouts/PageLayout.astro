@@ -14,15 +14,8 @@ const { title } = Astro.props;
         <meta name="generator" content={Astro.generator} />
         <title>{title}</title>
         <script is:inline>
-            const theme =
-                localStorage.getItem("theme") ||
-                (window.matchMedia("(prefers-color-scheme: dark)").matches
-                    ? "dark"
-                    : "light");
-
-            if (theme === "dark") {
-                document.documentElement.classList.add("dark");
-            }
+            localStorage.removeItem("theme");
+            document.documentElement.classList.add("dark");
         </script>
     </head>
     <body>
