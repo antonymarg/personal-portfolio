@@ -18,8 +18,8 @@ const t = useTranslations(lang);
 const translatePath = useTranslatedPath(lang);
 
 // Links. An empty string hides the button that uses it.
-// TODO: add the CV PDF to /public and set its path, e.g. "/antonis-margaronis-cv.pdf".
-const CV_PATH = "";
+// TODO: add the CV PDF to /public under this name (or update the path).
+const CV_PATH = "/antonis-margaronis-cv.pdf";
 const LINKEDIN_URL = "https://www.linkedin.com/in/antonis-margaronis/";
 const GITHUB_URL = "https://github.com/antonymarg";
 // TODO: xpence Google Play listing URL.
@@ -97,13 +97,9 @@ const ledger = [
                     lede={t("engineering.lede")}
                 />
                 <div class="actions">
-                    {
-                        CV_PATH && (
-                            <Button href={CV_PATH} download>
-                                {t("engineering.actions.cv")}
-                            </Button>
-                        )
-                    }
+                    <Button href={CV_PATH} download>
+                        {t("engineering.actions.cv")}
+                    </Button>
                     <Button variant="ghost" href={LINKEDIN_URL} external>
                         {t("engineering.actions.linkedin")}
                     </Button>
@@ -307,13 +303,9 @@ const ledger = [
         <section class="closing" aria-labelledby="closing-title">
             <h2 id="closing-title">{t("engineering.closing.title")}</h2>
             <div class="actions">
-                {
-                    CV_PATH && (
-                        <Button href={CV_PATH} download>
-                            {t("engineering.actions.cv")}
-                        </Button>
-                    )
-                }
+                <Button href={CV_PATH} download>
+                    {t("engineering.actions.cv")}
+                </Button>
                 <Button variant="outline" href={translatePath("/contact")}>
                     {t("engineering.closing.contact")}
                 </Button>
