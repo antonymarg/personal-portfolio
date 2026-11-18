@@ -1,9 +1,14 @@
 ---
-import { useTranslations } from "../../i18n/utils";
-import { getStoredLang } from "../../utils/preferences";
-
-const lang = getStoredLang();
-const t = useTranslations(lang);
+import Container from "../Container.astro";
 ---
 
-<p>Under Construction</p>
+<Container>
+    <p class="placeholder">Under Construction</p>
+</Container>
+
+<style>
+    .placeholder {
+        padding-block: var(--space-6);
+        color: var(--text-muted);
+    }
+</style>

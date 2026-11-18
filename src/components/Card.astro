@@ -1,0 +1,41 @@
+<div class="card">
+    <slot />
+</div>
+
+<style>
+    .card {
+        --chamfer: 20px;
+
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3);
+        padding: clamp(1.25rem, 3vw, var(--space-4));
+        border-radius: var(--radius-card);
+        background-color: var(--line);
+        clip-path: polygon(
+            0 0,
+            calc(100% - var(--chamfer)) 0,
+            100% var(--chamfer),
+            100% 100%,
+            0 100%
+        );
+    }
+
+    .card::before {
+        content: "";
+        position: absolute;
+        inset: 1px;
+        z-index: -1;
+        border-radius: calc(var(--radius-card) - 1px);
+        background-color: var(--surface-color);
+        clip-path: polygon(
+            0 0,
+            calc(100% - var(--chamfer) + 0.59px) 0,
+            100% calc(var(--chamfer) - 0.59px),
+            100% 100%,
+            0 100%
+        );
+    }
+</style>

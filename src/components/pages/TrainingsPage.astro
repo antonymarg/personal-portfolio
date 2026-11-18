@@ -1,8 +1,14 @@
 ---
-import { useTranslations, getLangFromUrl } from "../../i18n/utils";
-
-const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
+import Container from "../Container.astro";
 ---
 
-<p>Under Construction</p>
+<Container>
+    <p class="placeholder">Under Construction</p>
+</Container>
+
+<style>
+    .placeholder {
+        padding-block: var(--space-6);
+        color: var(--text-muted);
+    }
+</style>

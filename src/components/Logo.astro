@@ -1,0 +1,31 @@
+---
+import { getLangFromUrl, useTranslatedPath, useTranslations } from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+---
+
+<a class="logo" href={translatePath("/")} aria-label={t("logo.aria")}>
+    <span class="first">ANTONIS</span>
+    <span>MARGARONIS</span>
+</a>
+
+<style>
+    .logo {
+        display: inline-flex;
+        flex-wrap: wrap;
+        column-gap: 0.4em;
+        font-family: var(--font-heading);
+        font-size: 1.25rem;
+        font-weight: var(--fw-bold);
+        letter-spacing: var(--tracking-label);
+        line-height: 1;
+        color: var(--text);
+        text-decoration: none;
+    }
+
+    .first {
+        color: var(--primary);
+    }
+</style>

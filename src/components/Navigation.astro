@@ -1,5 +1,7 @@
 ---
 import { Menu, X } from "@lucide/astro";
+import Container from "./Container.astro";
+import Logo from "./Logo.astro";
 import {
     getLangFromUrl,
     useTranslations,
@@ -29,56 +31,48 @@ const toggleLangPath = translatePath(
 );
 ---
 
-<header>
-    <nav aria-label="Main Navigation">
-        <a class="logo" href={translatePath("/")} aria-label={t("logo.aria")}>
-            <span id="logo-alternative">ANTONIS</span>
-            <span>MARGARONIS</span>
-        </a>
-        <button id="menu-toggle" aria-expanded="false" aria-label="Open menu">
-            <Menu size={20} />
-        </button>
-        <ul role="list" id="nav-tabs">
-            {
-                navLinks.map((link) => {
-                    const targetPath = translatePath(link.path);
-                    const isActive = normalizePath(targetPath) === currentPath;
-                    return (
-                        <li>
-                            <a
-                                href={targetPath}
-                                aria-current={isActive ? "page" : undefined}
-                                class:list={["nav-link", { active: isActive }]}
-                            >
-                                {t(link.nameKey)}
-                            </a>
-                        </li>
-                    );
-                })
-            }
-            <li>
-                <a
-                    class="nav-link language-toggle"
-                    href={toggleLangPath}
-                    aria-label={`Switch to ${targetLang === "el" ? "Greek" : "English"}`}
-                >
-                    {targetLang.toUpperCase()}
-                </a>
-            </li>
-        </ul>
-    </nav>
+<header class="site-header">
+    <Container>
+        <nav class="nav-bar" aria-label="Main Navigation">
+            <Logo />
+            <button id="menu-toggle" class="icon-button" aria-expanded="false" aria-label="Open menu">
+                <Menu size={20} />
+            </button>
+            <ul role="list" id="nav-tabs">
+                {
+                    navLinks.map((link) => {
+                        const targetPath = translatePath(link.path);
+                        const isActive = normalizePath(targetPath) === currentPath;
+                        return (
+                            <li>
+                                <a
+                                    href={targetPath}
+                                    aria-current={isActive ? "page" : undefined}
+                                    class:list={["nav-link", { active: isActive }]}
+                                >
+                                    {t(link.nameKey)}
+                                </a>
+                            </li>
+                        );
+                    })
+                }
+                <li>
+                    <a
+                        class="nav-link language-toggle"
+                        href={toggleLangPath}
+                        aria-label={`Switch to ${targetLang === "el" ? "Greek" : "English"}`}
+                    >
+                        {targetLang.toUpperCase()}
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </Container>
     <div id="menu-overlay" aria-hidden="true">
         <nav id="nav-mobile" aria-label="Mobile Navigation">
             <div id="nav-mobile-header">
-                <a
-                    class="logo"
-                    href={translatePath("/")}
-                    aria-label={t("logo.aria")}
-                >
-                    <span id="logo-alternative">ANTONIS</span>
-                    <span>MARGARONIS</span>
-                </a>
-                <button id="menu-close" aria-label="Close menu">
+                <Logo />
+                <button id="menu-close" class="icon-button" aria-label="Close menu">
                     <X size={20} />
                 </button>
             </div>
@@ -119,68 +113,92 @@ const toggleLangPath = translatePath(
 </header>
 
 <style>
-    header {
-        width: 100%;
+    .site-header {
         position: relative;
     }
 
-    nav {
+    .nav-bar {
         display: flex;
         justify-content: space-between;
         align-items: center;
-    }
-
-    .logo {
-        text-decoration: none;
-        color: currentColor;
-        font-size: 1.4rem;
-        font-weight: bold;
-    }
-
-    #logo-alternative {
-        color: var(--primary);
+        padding-block: var(--space-3);
     }
 
     #nav-tabs {
-        display: flex;
-        gap: 1.5rem;
+        display: none;
+        gap: var(--space-4);
         list-style: none;
         margin: 0;
         padding: 0;
         align-items: center;
 
-        @media (max-width: 768px) {
-            display: none;
+        @media (min-width: 768px) {
+            display: flex;
         }
     }
 
     .nav-link {
+        display: inline-block;
+        padding-block: var(--space-2);
+        color: var(--link);
+        font-size: var(--fs-small);
+        font-weight: var(--fw-medium);
+        letter-spacing: var(--tracking-label);
         text-transform: uppercase;
-        text-decoration: none;
-        color: currentColor;
-        padding-bottom: 0.2rem;
+        text-decoration-line: underline;
+        text-decoration-color: transparent;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.5em;
+        transition:
+            color var(--duration) var(--ease),
+            text-decoration-color var(--duration) var(--ease);
+    }
+
+    .nav-link:focus-visible {
+        color: var(--text);
+        text-decoration-color: var(--primary);
     }
 
     .nav-link.active {
         color: var(--text);
-        font-weight: bold;
-        border-bottom: 3px solid var(--link);
+        text-decoration-color: var(--primary);
+        text-decoration-thickness: 2px;
     }
 
-    button {
-        background: none;
-        border: none;
-        color: currentColor;
-        cursor: pointer;
-        display: flex;
+    @media (hover: hover) {
+        .nav-link:hover {
+            color: var(--text);
+            text-decoration-color: var(--primary);
+        }
+    }
+
+    .icon-button {
+        display: inline-flex;
         align-items: center;
         justify-content: center;
-        font-weight: 600;
-        font-family: inherit;
+        width: 2.75rem;
+        height: 2.75rem;
+        margin-inline-end: calc(-1 * var(--space-3));
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--text);
+        cursor: pointer;
+        transition: color var(--duration) var(--ease);
+    }
+
+    .icon-button:focus-visible {
+        color: var(--primary);
+    }
+
+    @media (hover: hover) {
+        .icon-button:hover {
+            color: var(--primary);
+        }
     }
 
     #menu-toggle {
-        @media (min-width: 769px) {
+        @media (min-width: 768px) {
             display: none;
         }
     }
@@ -188,24 +206,19 @@ const toggleLangPath = translatePath(
     #menu-overlay {
         display: flex;
         position: fixed;
-        top: 0;
-        left: 0;
-        width: 100vw;
-        height: 100vh;
-        box-sizing: border-box;
+        inset: 0;
         z-index: 100;
         background-color: var(--bg-color-transparent);
         backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px); /* Safari support */
+        -webkit-backdrop-filter: blur(8px);
 
         /* Hidden state */
         opacity: 0;
         visibility: hidden;
         pointer-events: none;
-        will-change: opacity, visibility;
         transition:
-            opacity 0.25s ease,
-            visibility 0.25s ease;
+            opacity 0.25s var(--ease),
+            visibility 0.25s var(--ease);
     }
 
     #menu-overlay.is-open {
@@ -219,16 +232,13 @@ const toggleLangPath = translatePath(
         flex-direction: column;
         height: 100%;
         width: 100%;
-        padding: 2rem;
-        justify-content: flex-start;
-        align-items: flex-start;
-        gap: 4rem;
+        padding: var(--space-3) var(--gutter) var(--space-4);
+        gap: var(--space-6);
 
         opacity: 0;
         transform: translateY(-12px);
-        will-change: opacity, transform;
         transition:
-            opacity 0.25s ease,
+            opacity 0.25s var(--ease),
             transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
@@ -236,6 +246,7 @@ const toggleLangPath = translatePath(
         opacity: 1;
         transform: translateY(0);
     }
+
     #nav-mobile-header {
         display: flex;
         justify-content: space-between;
@@ -246,11 +257,10 @@ const toggleLangPath = translatePath(
     #nav-tabs-mobile {
         display: flex;
         flex-direction: column;
-        gap: 1.5rem;
+        gap: var(--space-3);
         list-style: none;
         margin: 0;
         padding: 0;
-        align-items: flex-start;
     }
 
     #nav-tabs-mobile .nav-link {
@@ -260,9 +270,7 @@ const toggleLangPath = translatePath(
     #nav-mobile-footer {
         display: flex;
         align-self: center;
-        gap: 1.5rem;
         margin-top: auto;
-        align-items: center;
     }
 </style>
 

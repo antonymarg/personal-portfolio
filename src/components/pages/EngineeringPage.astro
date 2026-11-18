@@ -1,9 +1,265 @@
 ---
-import { useTranslations } from "../../i18n/utils";
-import { getStoredLang } from "../../utils/preferences";
+import { getLangFromUrl, useTranslations } from "../../i18n/utils";
+import Button from "../Button.astro";
+import Card from "../Card.astro";
+import Container from "../Container.astro";
+import IllustrationSlot from "../IllustrationSlot.astro";
+import PageHeader from "../PageHeader.astro";
+import GithubIcon from "../icons/GithubIcon.astro";
+import LinkedinIcon from "../icons/LinkedinIcon.astro";
 
-const lang = getStoredLang();
+const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+
+// [NEEDED: confirm the rest of the tech stack list. GraphQL removed (confirmed).]
+const techStack = ["React", "TypeScript", "Astro", "Node", "Testing"];
+
+const pillars = [
+    {
+        title: t("engineering.pillars.pillar1.title"),
+        value: t("engineering.pillars.pillar1.value"),
+    },
+    {
+        title: t("engineering.pillars.pillar2.title"),
+        value: t("engineering.pillars.pillar2.value"),
+    },
+    {
+        title: t("engineering.pillars.pillar3.title"),
+        value: t("engineering.pillars.pillar3.value"),
+    },
+    {
+        title: t("engineering.pillars.pillar4.title"),
+        value: t("engineering.pillars.pillar4.value"),
+    },
+];
 ---
 
-<p>Under Construction</p>
+<div class="engineering">
+    <Container>
+        <div class="intro">
+            <PageHeader title={t("engineering.title")} />
+            <div class="intro-body">
+                <div class="illustration">
+                    <IllustrationSlot />
+                </div>
+                <section class="pillars" aria-labelledby="pillars-title">
+                    <div class="section-header">
+                        <h2 id="pillars-title">
+                            {t("engineering.pillars.title")}
+                        </h2>
+                        <p class="muted">
+                            {t("engineering.pillars.description")}
+                        </p>
+                    </div>
+                    <ol class="pillar-list" role="list">
+                        {
+                            pillars.map(({ title, value }, i) => (
+                                <li>
+                                    <Card>
+                                        <p class="eyebrow number">
+                                            {String(i + 1).padStart(2, "0")}
+                                        </p>
+                                        <h3>{title}</h3>
+                                        <p class="muted">{value}</p>
+                                    </Card>
+                                </li>
+                            ))
+                        }
+                    </ol>
+                    <div class="actions">
+                        <Button
+                            variant="outline"
+                            href="https://github.com/antonymarg"
+                            external
+                        >
+                            <GithubIcon />
+                            {t("engineering.links.github")}
+                        </Button>
+                        <Button
+                            variant="ghost"
+                            href="https://www.linkedin.com/in/antonis-margaronis/"
+                            external
+                        >
+                            <LinkedinIcon />
+                            {t("engineering.links.linkedin")}
+                        </Button>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </Container>
+
+    <section class="stack-band" aria-labelledby="stack-title">
+        <Container>
+            <div class="stack">
+                <h2 id="stack-title">{t("engineering.stack.title")}</h2>
+                <!-- [NEEDED: monochrome tech logos, spec §8] -->
+                <ul class="stack-list" role="list">
+                    {
+                        techStack.map((item) => (
+                            <li>
+                                <span class="tag">{item}</span>
+                            </li>
+                        ))
+                    }
+                </ul>
+            </div>
+        </Container>
+    </section>
+
+    <Container>
+        <section class="projects" aria-labelledby="projects-title">
+            <h2 id="projects-title">{t("engineering.projects.title")}</h2>
+            <div class="project-grid">
+                <Card>
+                    <h3>{t("engineering.projects.project1.title")}</h3>
+                    <IllustrationSlot />
+                    <p>{t("engineering.projects.project1.value")}</p>
+                    <div class="actions">
+                        <!-- [NEEDED: Google Play and GitHub links for project 1] -->
+                        <Button variant="outline">Get it on GPlay</Button>
+                        <Button variant="ghost">
+                            <GithubIcon />
+                            Github
+                        </Button>
+                    </div>
+                </Card>
+                <Card>
+                    <h3>{t("engineering.projects.project2.title")}</h3>
+                    <IllustrationSlot />
+                    <p>{t("engineering.projects.project2.value")}</p>
+                    <div class="actions">
+                        <!-- [NEEDED: GitHub link for project 2] -->
+                        <Button variant="ghost">
+                            <GithubIcon />
+                            Github
+                        </Button>
+                    </div>
+                </Card>
+            </div>
+        </section>
+    </Container>
+</div>
+
+<style>
+    .engineering {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-5);
+        padding-block: var(--space-4) var(--space-6);
+
+        @media (min-width: 768px) {
+            gap: var(--space-6);
+            padding-block: var(--space-6) var(--space-7);
+        }
+    }
+
+    .intro {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-5);
+    }
+
+    .intro-body {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-4);
+
+        @media (min-width: 768px) {
+            flex-direction: row;
+            align-items: flex-start;
+            gap: var(--space-5);
+        }
+    }
+
+    .illustration {
+        @media (min-width: 768px) {
+            flex: 1;
+            max-width: 520px;
+            position: sticky;
+            top: var(--space-4);
+        }
+    }
+
+    .pillars {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-4);
+
+        @media (min-width: 768px) {
+            flex: 1;
+        }
+    }
+
+    .section-header {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+    }
+
+    .muted {
+        color: var(--text-muted);
+    }
+
+    .pillar-list {
+        display: grid;
+        gap: var(--space-3);
+
+        @media (min-width: 768px) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    .pillar-list > li {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .pillar-list :global(.card) {
+        flex: 1;
+    }
+
+    .number {
+        font-variant-numeric: tabular-nums;
+    }
+
+    .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-3);
+        margin-top: auto;
+    }
+
+    .stack-band {
+        background-color: var(--surface-color);
+        border-block: 1px solid var(--line);
+        padding-block: var(--space-5);
+    }
+
+    .stack {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-4);
+    }
+
+    .stack-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+    }
+
+    .projects {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-4);
+    }
+
+    .project-grid {
+        display: grid;
+        gap: var(--space-3);
+
+        @media (min-width: 768px) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+</style>

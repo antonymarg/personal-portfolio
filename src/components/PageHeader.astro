@@ -1,0 +1,28 @@
+---
+interface Props {
+    title: string;
+    subtitle?: string;
+}
+
+const { title, subtitle } = Astro.props;
+---
+
+<header class="page-header">
+    <h1>{title}</h1>
+    {subtitle && <p class="subtitle">{subtitle}</p>}
+</header>
+
+<style>
+    .page-header {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+    }
+
+    .subtitle {
+        color: var(--text-muted);
+        font-size: var(--fs-lead);
+        font-style: italic;
+        line-height: var(--lh-snug);
+    }
+</style>
