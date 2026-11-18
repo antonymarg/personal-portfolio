@@ -1,11 +1,25 @@
 ---
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
+
 interface Props {
     variant?: "primary" | "outline" | "ghost";
     href?: string;
     external?: boolean;
+    /** Adds the download attribute (links only), e.g. for the CV PDF. */
+    download?: boolean;
+    /** Accessible name when it should differ from the visible text. Must contain it. */
+    label?: string;
 }
 
-const { variant = "primary", href, external = false } = Astro.props;
+const {
+    variant = "primary",
+    href,
+    external = false,
+    download = false,
+    label,
+} = Astro.props;
+const t = useTranslations(getLangFromUrl(Astro.url));
+const linkLabel = label && external ? `${label} ${t("common.newTab")}` : label;
 ---
 
 {
@@ -15,11 +29,16 @@ const { variant = "primary", href, external = false } = Astro.props;
             href={href}
             target={external ? "_blank" : undefined}
             rel={external ? "noopener noreferrer" : undefined}
+            download={download || undefined}
+            aria-label={linkLabel}
         >
             <slot />
+            {external && !label && (
+                <span class="visually-hidden">{t("common.newTab")}</span>
+            )}
         </a>
     ) : (
-        <button class:list={["button", variant]} type="button">
+        <button class:list={["button", variant]} type="button" aria-label={label}>
             <slot />
         </button>
     )

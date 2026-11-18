@@ -44,26 +44,59 @@ export const ui = {
         "about.languages.joey": "Like Joey from Friends",
         "about.funFact.label": "Fun fact",
         "about.funFact.value": "When I was young, I wanted to become a Pokémon trainer. Long story short, this led me to engineering and training at the same time.",
+        "engineering.meta.title": "Engineering | Antonis Margaronis",
+        "engineering.meta.description": "Senior Frontend Engineer building user-focused web apps with React and TypeScript. Simple code, reviews that teach, and AI used with judgement.",
+        "engineering.eyebrow": "The laptop side",
         "engineering.title": "Engineering",
-        "engineering.pillars.title": "My core values when developing",
-        "engineering.pillars.description": "[TODO: Pillars description]",
-        "engineering.pillars.pillar1.title": "[TODO: Pillar 1 title]",
-        "engineering.pillars.pillar1.value": "[TODO: Pillar 1 description]",
-        "engineering.pillars.pillar2.title": "[TODO: Pillar 2 title]",
-        "engineering.pillars.pillar2.value": "[TODO: Pillar 2 description]",
-        "engineering.pillars.pillar3.title": "[TODO: Pillar 3 title]",
-        "engineering.pillars.pillar3.value": "[TODO: Pillar 3 description]",
-        "engineering.pillars.pillar4.title": "[TODO: Pillar 4 title]",
-        "engineering.pillars.pillar4.value": "[TODO: Pillar 4 description]",
-        "engineering.stack.title": "[TODO: Tech stack title]",
-        "engineering.links.github": "Check out my GitHub profile",
-        "engineering.links.linkedin": "Connect with me on LinkedIn",
-        "engineering.projects.title": "My projects",
-        "engineering.projects.project1.title": "Project1 title",
-        "engineering.projects.project1.value": "Project 1 text",
-        "engineering.projects.project2.title": "Project 2 title",
-        "engineering.projects.project2.value": "Project 2 text",
-
+        "engineering.lede": "I build user-focused web apps with React and TypeScript. I care about the team around the code as much as the code itself.",
+        "engineering.actions.cv": "Download CV",
+        "engineering.actions.linkedin": "LinkedIn",
+        "engineering.actions.github": "GitHub profile",
+        "engineering.principles.title": "How I work",
+        "engineering.principles.intro": "Four principles I bring to every team.",
+        "engineering.principles.p1.title": "Simple code, left better than you found it",
+        "engineering.principles.p1.line": "Smart beats clever. Don't over-engineer. If a teammate or an AI agent can't follow it, it's too complicated.",
+        "engineering.principles.p1.proof": "I ran a workshop and gave a Conference Day talk on the boy scout principle: \"Scouts Honour: Clean Code Edition\".",
+        "engineering.principles.p2.title": "AI is a tool, expertise is the layer",
+        "engineering.principles.p2.line": "Humans decide and review, AI preps and codes. Production still needs architecture, tests and taste.",
+        "engineering.principles.p2.proof": "I've led a team through an AI-assisted build with Claude Code, with humans on decisions, review and testing, and I built this site the same way.",
+        "engineering.principles.p3.title": "Reviews that teach",
+        "engineering.principles.p3.line": "A good review explains the why, not just the what.",
+        "engineering.principles.p3.proof": "I review code inside and outside my squad, and I'll jump on a call to talk through the suggestions.",
+        "engineering.principles.p4.title": "Own it to the end",
+        "engineering.principles.p4.line": "Take the hard task, keep people in the loop, finish it.",
+        "engineering.principles.p4.proof": "A cross-team project, a payment page rebuild and an accessibility audit, all seen through to the end.",
+        "engineering.projects.title": "Projects",
+        "engineering.projects.xpence.title": "xpence",
+        "engineering.projects.xpence.description": "An expense tracker built on the needs / wants / savings model. I built it to learn React Native and to solve my own budgeting problem.",
+        "engineering.projects.xpence.nextLabel": "Planned",
+        "engineering.projects.xpence.next": "Next: achievements for tracking expenses.",
+        "engineering.projects.xpence.play": "View on Google Play",
+        "engineering.projects.xpence.github": "GitHub",
+        "engineering.projects.xpence.githubLabel": "xpence on GitHub",
+        "engineering.projects.site.title": "This website",
+        "engineering.projects.site.description": "You're looking at it. Built to be accessible, fast and bilingual, AI-assisted, with my own architecture and taste.",
+        "engineering.projects.site.code": "Read the code",
+        "engineering.toolkit.title": "Toolkit",
+        "engineering.toolkit.frontend": "Frontend",
+        "engineering.toolkit.quality": "Quality",
+        "engineering.toolkit.mobile": "Mobile & backend",
+        "engineering.toolkit.workflow": "Workflow",
+        "engineering.beyond.title": "Beyond the code",
+        "engineering.beyond.scrum.label": "Scrum",
+        "engineering.beyond.scrum.value": "Professional Scrum Master I (2025).",
+        "engineering.beyond.rituals.label": "Team rituals",
+        "engineering.beyond.rituals.value": "Retros, standups and backlog refinement for my team.",
+        "engineering.beyond.coaching.label": "Coaching & reviews",
+        "engineering.beyond.coaching.value": "I coach other engineers and review code inside and outside my team.",
+        "engineering.beyond.talks.label": "Talks",
+        "engineering.beyond.talks.value": "Code quality and the boy scout principle; personalities at work.",
+        "engineering.beyond.training.label": "Training",
+        "engineering.beyond.training.value": "JavaScript trainings and a 3-day React series.",
+        "engineering.beyond.training.link": "See my trainings",
+        "engineering.closing.title": "Hiring, or building something? I'd like to hear about it.",
+        "engineering.closing.contact": "Get in touch",
+        "common.newTab": "(opens in a new tab)",
     },
     el: {
         'nav.home': 'Αρχική',
@@ -102,19 +135,58 @@ export const ui = {
         "about.languages.joey": "Όπως ο Joey από τα Φιλαράκια",
         "about.funFact.label": "Fun fact",
         "about.funFact.value": "Όταν ήμουν μικρός ήθελα να γίνω Pokémon trainer. Η ιστορία τελειώνει έτσι που με οδήγησε ταυτόχρονα στη μηχανική και στην εκπαίδευση.",
-        "engineering.title": "[TODO: Engineering title]",
-        "engineering.pillars.title": "[TODO: Pillars title]",
-        "engineering.pillars.description": "[TODO: Pillars description]",
-        "engineering.pillars.pillar1.title": "[TODO: Pillar 1 title]",
-        "engineering.pillars.pillar1.value": "[TODO: Pillar 1 description]",
-        "engineering.pillars.pillar2.title": "[TODO: Pillar 2 title]",
-        "engineering.pillars.pillar2.value": "[TODO: Pillar 2 description]",
-        "engineering.pillars.pillar3.title": "[TODO: Pillar 3 title]",
-        "engineering.pillars.pillar3.value": "[TODO: Pillar 3 description]",
-        "engineering.pillars.pillar4.title": "[TODO: Pillar 4 title]",
-        "engineering.pillars.pillar4.value": "[TODO: Pillar 4 description]",
-        "engineering.stack.title": "[TODO: Tech stack title]",
-        "engineering.links.github": "Δες το προφίλ μου στο GitHub",
-        "engineering.links.linkedin": "Ας συνδεθούμε στο LinkedIn",
+        "engineering.meta.title": "Engineering | Antonis Margaronis", // TODO(el)
+        "engineering.meta.description": "Senior Frontend Engineer building user-focused web apps with React and TypeScript. Simple code, reviews that teach, and AI used with judgement.", // TODO(el)
+        "engineering.eyebrow": "The laptop side", // TODO(el)
+        "engineering.title": "Engineering", // TODO(el)
+        "engineering.lede": "I build user-focused web apps with React and TypeScript. I care about the team around the code as much as the code itself.", // TODO(el)
+        "engineering.actions.cv": "Download CV", // TODO(el)
+        "engineering.actions.linkedin": "LinkedIn", // TODO(el)
+        "engineering.actions.github": "GitHub profile", // TODO(el)
+        "engineering.principles.title": "How I work", // TODO(el)
+        "engineering.principles.intro": "Four principles I bring to every team.", // TODO(el)
+        "engineering.principles.p1.title": "Simple code, left better than you found it", // TODO(el)
+        "engineering.principles.p1.line": "Smart beats clever. Don't over-engineer. If a teammate or an AI agent can't follow it, it's too complicated.", // TODO(el)
+        "engineering.principles.p1.proof": "I ran a workshop and gave a Conference Day talk on the boy scout principle: \"Scouts Honour: Clean Code Edition\".", // TODO(el)
+        "engineering.principles.p2.title": "AI is a tool, expertise is the layer", // TODO(el)
+        "engineering.principles.p2.line": "Humans decide and review, AI preps and codes. Production still needs architecture, tests and taste.", // TODO(el)
+        "engineering.principles.p2.proof": "I've led a team through an AI-assisted build with Claude Code, with humans on decisions, review and testing, and I built this site the same way.", // TODO(el)
+        "engineering.principles.p3.title": "Reviews that teach", // TODO(el)
+        "engineering.principles.p3.line": "A good review explains the why, not just the what.", // TODO(el)
+        "engineering.principles.p3.proof": "I review code inside and outside my squad, and I'll jump on a call to talk through the suggestions.", // TODO(el)
+        "engineering.principles.p4.title": "Own it to the end", // TODO(el)
+        "engineering.principles.p4.line": "Take the hard task, keep people in the loop, finish it.", // TODO(el)
+        "engineering.principles.p4.proof": "A cross-team project, a payment page rebuild and an accessibility audit, all seen through to the end.", // TODO(el)
+        "engineering.projects.title": "Projects", // TODO(el)
+        "engineering.projects.xpence.title": "xpence", // TODO(el)
+        "engineering.projects.xpence.description": "An expense tracker built on the needs / wants / savings model. I built it to learn React Native and to solve my own budgeting problem.", // TODO(el)
+        "engineering.projects.xpence.nextLabel": "Planned", // TODO(el)
+        "engineering.projects.xpence.next": "Next: achievements for tracking expenses.", // TODO(el)
+        "engineering.projects.xpence.play": "View on Google Play", // TODO(el)
+        "engineering.projects.xpence.github": "GitHub", // TODO(el)
+        "engineering.projects.xpence.githubLabel": "xpence on GitHub", // TODO(el)
+        "engineering.projects.site.title": "This website", // TODO(el)
+        "engineering.projects.site.description": "You're looking at it. Built to be accessible, fast and bilingual, AI-assisted, with my own architecture and taste.", // TODO(el)
+        "engineering.projects.site.code": "Read the code", // TODO(el)
+        "engineering.toolkit.title": "Toolkit", // TODO(el)
+        "engineering.toolkit.frontend": "Frontend", // TODO(el)
+        "engineering.toolkit.quality": "Quality", // TODO(el)
+        "engineering.toolkit.mobile": "Mobile & backend", // TODO(el)
+        "engineering.toolkit.workflow": "Workflow", // TODO(el)
+        "engineering.beyond.title": "Beyond the code", // TODO(el)
+        "engineering.beyond.scrum.label": "Scrum", // TODO(el)
+        "engineering.beyond.scrum.value": "Professional Scrum Master I (2025).", // TODO(el)
+        "engineering.beyond.rituals.label": "Team rituals", // TODO(el)
+        "engineering.beyond.rituals.value": "Retros, standups and backlog refinement for my team.", // TODO(el)
+        "engineering.beyond.coaching.label": "Coaching & reviews", // TODO(el)
+        "engineering.beyond.coaching.value": "I coach other engineers and review code inside and outside my team.", // TODO(el)
+        "engineering.beyond.talks.label": "Talks", // TODO(el)
+        "engineering.beyond.talks.value": "Code quality and the boy scout principle; personalities at work.", // TODO(el)
+        "engineering.beyond.training.label": "Training", // TODO(el)
+        "engineering.beyond.training.value": "JavaScript trainings and a 3-day React series.", // TODO(el)
+        "engineering.beyond.training.link": "See my trainings", // TODO(el)
+        "engineering.closing.title": "Hiring, or building something? I'd like to hear about it.", // TODO(el)
+        "engineering.closing.contact": "Get in touch", // TODO(el)
+        "common.newTab": "(opens in a new tab)", // TODO(el)
     },
 } as const;
