@@ -9,7 +9,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "check": "astro check"
   },
   "dependencies": {
     "@fontsource/ibm-plex-sans": "^5.3.0",
@@ -19,6 +20,8 @@
     "astro-icon": "^1.2.0"
   },
   "devDependencies": {
-    "@iconify-json/lucide": "^1.2.150"
+    "@astrojs/check": "^0.9.12",
+    "@iconify-json/lucide": "^1.2.150",
+    "typescript": "^6.0.3"
   }
 }
