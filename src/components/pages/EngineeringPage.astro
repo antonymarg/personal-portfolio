@@ -1,141 +1,314 @@
 ---
-import { getLangFromUrl, useTranslations } from "../../i18n/utils";
+import {
+    getLangFromUrl,
+    useTranslatedPath,
+    useTranslations,
+} from "../../i18n/utils";
 import Button from "../Button.astro";
 import Card from "../Card.astro";
 import Container from "../Container.astro";
 import IllustrationSlot from "../IllustrationSlot.astro";
 import PageHeader from "../PageHeader.astro";
+import SectionHeader from "../SectionHeader.astro";
+import Tag from "../Tag.astro";
 import GithubIcon from "../icons/GithubIcon.astro";
-import LinkedinIcon from "../icons/LinkedinIcon.astro";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
 
-// [NEEDED: confirm the rest of the tech stack list. GraphQL removed (confirmed).]
-const techStack = ["React", "TypeScript", "Astro", "Node", "Testing"];
+// Links. An empty string hides the button that uses it.
+// TODO: add the CV PDF to /public under this name (or update the path).
+const CV_PATH = "/antonis-margaronis-cv.pdf";
+const LINKEDIN_URL = "https://www.linkedin.com/in/antonis-margaronis/";
+const GITHUB_URL = "https://github.com/antonymarg";
+// TODO: xpence Google Play listing URL.
+const XPENCE_PLAY_URL = "";
+// TODO: xpence repository URL.
+const XPENCE_GITHUB_URL = "";
+// TODO: this website's repository URL.
+const SITE_REPO_URL = "";
 
-const pillars = [
+const principles = ([1, 2, 3, 4] as const).map((n) => {
+    const key = `engineering.principles.p${n}` as const;
+    return {
+        number: String(n).padStart(2, "0"),
+        title: t(`${key}.title`),
+        line: t(`${key}.line`),
+        proof: t(`${key}.proof`),
+    };
+});
+
+const toolkit = [
     {
-        title: t("engineering.pillars.pillar1.title"),
-        value: t("engineering.pillars.pillar1.value"),
+        label: t("engineering.toolkit.frontend"),
+        items: ["TypeScript", "React", "Astro", "Vite"],
     },
     {
-        title: t("engineering.pillars.pillar2.title"),
-        value: t("engineering.pillars.pillar2.value"),
+        label: t("engineering.toolkit.quality"),
+        items: ["React Testing Library", "Jest", "Playwright"],
     },
     {
-        title: t("engineering.pillars.pillar3.title"),
-        value: t("engineering.pillars.pillar3.value"),
+        label: t("engineering.toolkit.mobile"),
+        items: ["React Native", "Expo", "Supabase", "Node"],
     },
     {
-        title: t("engineering.pillars.pillar4.title"),
-        value: t("engineering.pillars.pillar4.value"),
+        label: t("engineering.toolkit.workflow"),
+        items: ["Git", "Jira", "Claude Code"],
+    },
+];
+
+const ledger = [
+    {
+        label: t("engineering.beyond.scrum.label"),
+        value: t("engineering.beyond.scrum.value"),
+    },
+    {
+        label: t("engineering.beyond.rituals.label"),
+        value: t("engineering.beyond.rituals.value"),
+    },
+    {
+        label: t("engineering.beyond.coaching.label"),
+        value: t("engineering.beyond.coaching.value"),
+    },
+    {
+        // TODO: link to the Talks section once that route exists.
+        label: t("engineering.beyond.talks.label"),
+        value: t("engineering.beyond.talks.value"),
+    },
+    {
+        label: t("engineering.beyond.training.label"),
+        value: t("engineering.beyond.training.value"),
+        link: {
+            href: translatePath("/trainings"),
+            text: t("engineering.beyond.training.link"),
+        },
     },
 ];
 ---
 
 <div class="engineering">
     <Container>
-        <div class="intro">
-            <PageHeader title={t("engineering.title")} />
-            <div class="intro-body">
-                <div class="illustration">
-                    <IllustrationSlot />
+        <div class="hero">
+            <div class="hero-text">
+                <PageHeader
+                    eyebrow={t("engineering.eyebrow")}
+                    title={t("engineering.title")}
+                    lede={t("engineering.lede")}
+                />
+                <div class="actions">
+                    <Button href={CV_PATH} download>
+                        {t("engineering.actions.cv")}
+                    </Button>
+                    <Button variant="ghost" href={LINKEDIN_URL} external>
+                        {t("engineering.actions.linkedin")}
+                    </Button>
+                    <Button
+                        variant="ghost"
+                        href={GITHUB_URL}
+                        external
+                        label={t("engineering.actions.github")}
+                    >
+                        <GithubIcon />
+                    </Button>
                 </div>
-                <section class="pillars" aria-labelledby="pillars-title">
-                    <div class="section-header">
-                        <h2 id="pillars-title">
-                            {t("engineering.pillars.title")}
-                        </h2>
-                        <p class="muted">
-                            {t("engineering.pillars.description")}
-                        </p>
-                    </div>
-                    <ol class="pillar-list" role="list">
-                        {
-                            pillars.map(({ title, value }, i) => (
-                                <li>
-                                    <Card>
-                                        <p class="eyebrow number">
-                                            {String(i + 1).padStart(2, "0")}
-                                        </p>
-                                        <h3>{title}</h3>
-                                        <p class="muted">{value}</p>
-                                    </Card>
-                                </li>
-                            ))
-                        }
-                    </ol>
-                    <div class="actions">
-                        <Button
-                            variant="outline"
-                            href="https://github.com/antonymarg"
-                            external
-                        >
-                            <GithubIcon />
-                            {t("engineering.links.github")}
-                        </Button>
-                        <Button
-                            variant="ghost"
-                            href="https://www.linkedin.com/in/antonis-margaronis/"
-                            external
-                        >
-                            <LinkedinIcon />
-                            {t("engineering.links.linkedin")}
-                        </Button>
-                    </div>
-                </section>
+            </div>
+            <div class="hero-illustration">
+                <!-- Designer illustration goes in the slot. Decorative: alt="" or aria-hidden. -->
+                <IllustrationSlot />
             </div>
         </div>
     </Container>
 
-    <section class="stack-band" aria-labelledby="stack-title">
+    <Container>
+        <section class="principles" aria-labelledby="principles-title">
+            <SectionHeader
+                id="principles-title"
+                title={t("engineering.principles.title")}
+                intro={t("engineering.principles.intro")}
+            />
+            <ol class="principle-list" role="list">
+                {
+                    principles.map(({ number, title, line, proof }) => (
+                        <li>
+                            <Card>
+                                <p class="eyebrow number" aria-hidden="true">
+                                    {number}
+                                </p>
+                                <h3>{title}</h3>
+                                <p>{line}</p>
+                                <p class="proof">{proof}</p>
+                            </Card>
+                        </li>
+                    ))
+                }
+            </ol>
+        </section>
+    </Container>
+
+    <Container>
+        <section class="projects" aria-labelledby="projects-title">
+            <SectionHeader
+                id="projects-title"
+                title={t("engineering.projects.title")}
+            />
+            <ul class="project-list" role="list">
+                <li>
+                    <Card>
+                        <!-- TODO: replace with an xpence screenshot: <img src=... alt="[NEEDED: describe the screen]" width height loading="lazy">. -->
+                        <div class="screenshot" aria-hidden="true"></div>
+                        <h3>{t("engineering.projects.xpence.title")}</h3>
+                        <p>{t("engineering.projects.xpence.description")}</p>
+                        <ul class="tag-list" role="list">
+                            {
+                                ["React Native", "Expo", "Supabase"].map(
+                                    (item) => (
+                                        <li>
+                                            <Tag>{item}</Tag>
+                                        </li>
+                                    ),
+                                )
+                            }
+                        </ul>
+                        <p class="planned">
+                            <span class="eyebrow planned-label">
+                                {t("engineering.projects.xpence.nextLabel")}
+                            </span>
+                            {t("engineering.projects.xpence.next")}
+                        </p>
+                        {
+                            (XPENCE_PLAY_URL || XPENCE_GITHUB_URL) && (
+                                <div class="actions card-actions">
+                                    {XPENCE_PLAY_URL && (
+                                        <Button
+                                            variant="outline"
+                                            href={XPENCE_PLAY_URL}
+                                            external
+                                        >
+                                            {t("engineering.projects.xpence.play")}
+                                        </Button>
+                                    )}
+                                    {XPENCE_GITHUB_URL && (
+                                        <Button
+                                            variant="ghost"
+                                            href={XPENCE_GITHUB_URL}
+                                            external
+                                            label={t(
+                                                "engineering.projects.xpence.githubLabel",
+                                            )}
+                                        >
+                                            <GithubIcon />
+                                            {t("engineering.projects.xpence.github")}
+                                        </Button>
+                                    )}
+                                </div>
+                            )
+                        }
+                    </Card>
+                </li>
+                <li>
+                    <Card>
+                        <!-- TODO: replace with a screenshot of this site: <img src=... alt="[NEEDED: describe the screen]" width height loading="lazy">. -->
+                        <div class="screenshot" aria-hidden="true"></div>
+                        <h3>{t("engineering.projects.site.title")}</h3>
+                        <p>{t("engineering.projects.site.description")}</p>
+                        <ul class="tag-list" role="list">
+                            {
+                                ["Astro", "TypeScript"].map((item) => (
+                                    <li>
+                                        <Tag>{item}</Tag>
+                                    </li>
+                                ))
+                            }
+                        </ul>
+                        {
+                            SITE_REPO_URL && (
+                                <div class="actions card-actions">
+                                    <Button
+                                        variant="outline"
+                                        href={SITE_REPO_URL}
+                                        external
+                                    >
+                                        <GithubIcon />
+                                        {t("engineering.projects.site.code")}
+                                    </Button>
+                                </div>
+                            )
+                        }
+                    </Card>
+                </li>
+            </ul>
+        </section>
+    </Container>
+
+    <section class="toolkit-band" aria-labelledby="toolkit-title">
         <Container>
-            <div class="stack">
-                <h2 id="stack-title">{t("engineering.stack.title")}</h2>
-                <!-- [NEEDED: monochrome tech logos, spec §8] -->
-                <ul class="stack-list" role="list">
+            <div class="toolkit">
+                <SectionHeader
+                    id="toolkit-title"
+                    title={t("engineering.toolkit.title")}
+                />
+                <dl class="toolkit-list">
                     {
-                        techStack.map((item) => (
-                            <li>
-                                <span class="tag">{item}</span>
-                            </li>
+                        toolkit.map(({ label, items }) => (
+                            <div class="toolkit-row">
+                                <dt class="eyebrow muted-label">{label}</dt>
+                                <dd>
+                                    <ul class="tag-list" role="list">
+                                        {items.map((item) => (
+                                            <li>
+                                                <Tag>{item}</Tag>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </dd>
+                            </div>
                         ))
                     }
-                </ul>
+                </dl>
             </div>
         </Container>
     </section>
 
     <Container>
-        <section class="projects" aria-labelledby="projects-title">
-            <h2 id="projects-title">{t("engineering.projects.title")}</h2>
-            <div class="project-grid">
-                <Card>
-                    <h3>{t("engineering.projects.project1.title")}</h3>
-                    <IllustrationSlot />
-                    <p>{t("engineering.projects.project1.value")}</p>
-                    <div class="actions">
-                        <!-- [NEEDED: Google Play and GitHub links for project 1] -->
-                        <Button variant="outline">Get it on GPlay</Button>
-                        <Button variant="ghost">
-                            <GithubIcon />
-                            Github
-                        </Button>
-                    </div>
-                </Card>
-                <Card>
-                    <h3>{t("engineering.projects.project2.title")}</h3>
-                    <IllustrationSlot />
-                    <p>{t("engineering.projects.project2.value")}</p>
-                    <div class="actions">
-                        <!-- [NEEDED: GitHub link for project 2] -->
-                        <Button variant="ghost">
-                            <GithubIcon />
-                            Github
-                        </Button>
-                    </div>
-                </Card>
+        <section class="beyond" aria-labelledby="beyond-title">
+            <SectionHeader
+                id="beyond-title"
+                title={t("engineering.beyond.title")}
+            />
+            <dl class="ledger">
+                {
+                    ledger.map(({ label, value, link }) => (
+                        <div class="ledger-row">
+                            <dt class="eyebrow muted-label">{label}</dt>
+                            <dd>
+                                {value}
+                                {link && (
+                                    <>
+                                        {" "}
+                                        <a class="text-link" href={link.href}>
+                                            {link.text}
+                                        </a>
+                                    </>
+                                )}
+                            </dd>
+                        </div>
+                    ))
+                }
+            </dl>
+        </section>
+    </Container>
+
+    <Container>
+        <section class="closing" aria-labelledby="closing-title">
+            <h2 id="closing-title">{t("engineering.closing.title")}</h2>
+            <div class="actions">
+                <Button href={CV_PATH} download>
+                    {t("engineering.actions.cv")}
+                </Button>
+                <Button variant="outline" href={translatePath("/contact")}>
+                    {t("engineering.closing.contact")}
+                </Button>
             </div>
         </section>
     </Container>
@@ -145,63 +318,52 @@ const pillars = [
     .engineering {
         display: flex;
         flex-direction: column;
-        gap: var(--space-5);
+        gap: var(--space-6);
         padding-block: var(--space-4) var(--space-6);
 
         @media (min-width: 768px) {
-            gap: var(--space-6);
+            gap: var(--space-7);
             padding-block: var(--space-6) var(--space-7);
         }
     }
 
-    .intro {
+    .actions {
         display: flex;
-        flex-direction: column;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-3);
+    }
+
+    /* Hero */
+
+    .hero {
+        display: grid;
         gap: var(--space-5);
+
+        @media (min-width: 768px) {
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+        }
     }
 
-    .intro-body {
+    .hero-text {
         display: flex;
         flex-direction: column;
         gap: var(--space-4);
-
-        @media (min-width: 768px) {
-            flex-direction: row;
-            align-items: flex-start;
-            gap: var(--space-5);
-        }
     }
 
-    .illustration {
-        @media (min-width: 768px) {
-            flex: 1;
-            max-width: 520px;
-            position: sticky;
-            top: var(--space-4);
-        }
-    }
+    /* How I work */
 
-    .pillars {
+    .principles,
+    .projects,
+    .beyond {
         display: flex;
         flex-direction: column;
         gap: var(--space-4);
-
-        @media (min-width: 768px) {
-            flex: 1;
-        }
     }
 
-    .section-header {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-2);
-    }
-
-    .muted {
-        color: var(--text-muted);
-    }
-
-    .pillar-list {
+    .principle-list,
+    .project-list {
         display: grid;
         gap: var(--space-3);
 
@@ -210,12 +372,14 @@ const pillars = [
         }
     }
 
-    .pillar-list > li {
+    .principle-list > li,
+    .project-list > li {
         display: flex;
         flex-direction: column;
     }
 
-    .pillar-list :global(.card) {
+    .principle-list :global(.card),
+    .project-list :global(.card) {
         flex: 1;
     }
 
@@ -223,43 +387,135 @@ const pillars = [
         font-variant-numeric: tabular-nums;
     }
 
-    .actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--space-3);
+    .proof {
         margin-top: auto;
+        padding-top: var(--space-3);
+        border-top: 1px solid var(--line);
+        color: var(--text-muted);
+        font-size: var(--fs-small);
+        line-height: var(--lh-snug);
     }
 
-    .stack-band {
-        background-color: var(--surface-color);
-        border-block: 1px solid var(--line);
-        padding-block: var(--space-5);
+    /* Projects */
+
+    .screenshot {
+        aspect-ratio: 16 / 10;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-card);
+        background-color: var(--bg-color);
     }
 
-    .stack {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-4);
-    }
-
-    .stack-list {
+    .tag-list {
         display: flex;
         flex-wrap: wrap;
         gap: var(--space-2);
     }
 
-    .projects {
+    .planned {
+        color: var(--text-muted);
+        font-size: var(--fs-small);
+        line-height: var(--lh-snug);
+    }
+
+    .planned-label {
+        margin-right: var(--space-2);
+    }
+
+    /* Bottom-aligns the buttons across both cards. */
+    .card-actions {
+        margin-top: auto;
+        padding-top: var(--space-2);
+    }
+
+    /* Toolkit */
+
+    .toolkit-band {
+        background-color: var(--surface-color);
+        border-block: 1px solid var(--line);
+        padding-block: var(--space-5);
+    }
+
+    .toolkit {
         display: flex;
         flex-direction: column;
         gap: var(--space-4);
     }
 
-    .project-grid {
-        display: grid;
+    .toolkit-list,
+    .ledger {
+        margin: 0;
+    }
+
+    .toolkit-list {
+        display: flex;
+        flex-direction: column;
         gap: var(--space-3);
+    }
+
+    .toolkit-row,
+    .ledger-row {
+        display: grid;
+        gap: var(--space-2);
 
         @media (min-width: 768px) {
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: 14rem 1fr;
+            gap: var(--space-4);
+            align-items: baseline;
         }
+    }
+
+    dd {
+        margin: 0;
+    }
+
+    .muted-label {
+        color: var(--text-muted);
+    }
+
+    /* Beyond the code */
+
+    .ledger-row {
+        padding-block: var(--space-3);
+        border-top: 1px solid var(--line);
+    }
+
+    .ledger-row:last-child {
+        border-bottom: 1px solid var(--line);
+    }
+
+    .ledger dd {
+        max-width: 60ch;
+        line-height: var(--lh-snug);
+    }
+
+    .text-link {
+        color: var(--link);
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+        transition: color var(--duration) var(--ease);
+    }
+
+    .text-link:focus-visible {
+        color: var(--primary);
+    }
+
+    @media (hover: hover) {
+        .text-link:hover {
+            color: var(--primary);
+        }
+    }
+
+    /* Closing */
+
+    .closing {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-4);
+        padding-top: var(--space-5);
+        border-top: 1px solid var(--line);
+    }
+
+    .closing h2 {
+        max-width: 24ch;
     }
 </style>

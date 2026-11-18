@@ -1,59 +1,81 @@
-# antonismargaronis.com
- 
-Portfolio site for Antonis Margaronis, Senior Frontend Engineer and Soft Skills Trainer. Astro 7 and TypeScript, English and Greek.
- 
-The goal: a visitor thinks "a dev and a trainer who balances both, a bit funny, but this site is professional as hell". Professional first, funny second. Primary audience is hiring managers for dev roles. The site doubles as proof of craft: accessible, fast, semantic, responsive.
- 
-## Source of truth
- 
-- `docs/design-system.md` is the design system spec: tokens, shape, type, components, interaction states, page notes. Follow it. If a request conflicts with it, say so and ask before deviating. Do not reopen settled decisions (shape, type, colour, interaction states).
-- If something is missing (copy, dates, metrics, quotes, links), write `[NEEDED: ...]` and ask. Never invent facts, testimonials, quotes, metrics or project details.
-## Commands
- 
-- `npm run dev`: dev server
-- `npm run build`: production build. It must pass before you call a task done.
-- `npm run preview`: serve the build
-There is no lint or test script. Node `>=22.23.4`.
- 
-## Structure
- 
-- `src/pages/*.astro`: English routes. `src/pages/el/*.astro`: Greek mirror. Route files are thin wrappers: `PageLayout` plus one page component.
-- `src/components/pages/*Page.astro`: page content. `src/components/*.astro`: shared components.
-- `src/layouts/PageLayout.astro`: HTML shell.
-- `src/i18n/ui.ts`: all UI strings (`en` and `el`). `src/i18n/utils.ts`: `getLangFromUrl`, `useTranslations`, `useTranslatedPath`.
-- `src/styles/global.css`: tokens and global styles.
-- `src/pages/xpence/`: privacy page for a separate app. Unrelated to the portfolio pages, leave it alone.
-## i18n rules
- 
-- Routes: English at `/`, Greek at `/el/...` (`prefixDefaultLocale: false`).
-- Get the language with `getLangFromUrl(Astro.url)`. Never use `getStoredLang()` (it reads localStorage at build time and always returns English). `EngineeringPage` and `ContactPage` still use it: fix them when you touch them.
-- Every new string goes into both `en` and `el` in `ui.ts`, with dot-notation keys (`about.title`). The Greek is a natural adaptation, not a literal translation; jokes may need rewriting. If unsure of a natural Greek phrasing, use a `[NEEDED]` note.
-- Use `useTranslatedPath` for internal links.
-## Design rules (short version, details in the spec)
- 
-- Dark mode only. No theme toggle.
-- Colour tokens: bg `#101216`, surface `#1A1D23`, text `#F7F5EE`, muted `#AFB4BF`, primary gold `#F4C444`, link `#C5CBD4`, line `#3D424D`, danger `#FF8278`. Derive lighter gold, borders and glow from `--primary` with `color-mix`. No other yellows, no off-palette brand colours.
-- Gold is light, not paint: about 5% of a screen. No large filled gold areas except primary buttons.
-- Shape: sharp and angular. Radius 0 on buttons, inputs and tags (no pills), about 4px on cards. One signature shape: a single chamfered top-right corner on cards, built in two layers so the border follows the diagonal (lives in `Card.astro`). Illustration slots are not chamfered.
-- Type: Space Grotesk for headings, IBM Plex Sans for body and as the Greek fallback for headings (Space Grotesk has no Greek). No serif, no mono. Self-host fonts. Keep the `lang` attribute correct.
-- Layout: `Container` (max 1200px, fluid gutter), mobile-first, one breakpoint at 768px, left-aligned page headers.
-- Only clickable things get hover states. Every hover style also applies on `:focus-visible`, is wrapped in `@media (hover: hover)`, and respects `prefers-reduced-motion`.
-- Classes, not duplicated IDs. Scope `white-space: pre-line` to a `.multiline` class.
-- Illustrations are made by a designer. `IllustrationSlot` only fixes the frame (aspect ratio, hairline border, neutral dark placeholder).
-- The Batman layer stays at dial (a): Gotham as mood (light, haze, skyline, angular geometry), never a mascot. No DC assets, logos or copyrighted imagery. Easter eggs come last and must never get in a skimmer's way.
-## Content rules
- 
-- Official title everywhere: Senior Frontend Engineer.
-- Trainings: show aggregate stats and short stories. Never publish co-trainer names or personal emails. Do not name clients; describe them generically.
-- Testimonials come from Antonis only.
-- Featured dev projects: a mobile app and this website. Company work only as NDA-safe case studies.
-- Home fork wording: "Pick the laptop" (Engineering) and "Pick the flipchart" (Trainings). `ui.ts` still says sticky note and post-it and needs updating.
-- GraphQL is not on the Engineering tech stack list.
-- Humor is light and one step removed from the main message. If a joke could cost credibility with a hiring manager, cut it. Copy is concrete, warm and short, with no buzzword filler.
-## How to work
- 
-- For anything beyond a small fix, show a short plan first and ask at most a few focused questions.
-- Keep diffs focused on the request. Don't refactor unrelated files.
-- Match existing conventions: Astro components, scoped `<style>`, TypeScript.
-- When done, summarise what changed and how to verify it (build passes, check an `/el` page, check Rendered Fonts in DevTools for Greek headings).
- 
+antonismargaronis.com: Project Instructions (v3)
+Paste this into the project instructions. Every chat in this project should start from it. Changes from v2: Senior start date corrected (April 2025), Engineering page state updated (lede, four values and achievements agreed).
+
+1. What we're building
+A portfolio site for Antonis Margaronis, Senior Frontend Engineer and Soft Skills Trainer, at antonismargaronis.com. The site should make a visitor think: “This is a dev and a trainer who balances both. He's not the standard dev or trainer. He's a bit funny, but he knows where the line is, because this site is professional as hell.”
+Professional first, funny second. Humor is seasoning, never the meal.
+
+2. Audience and goals
+• Primary audience: hiring managers for dev roles.
+• Secondary (later this year): potential freelance clients for training and development work. Don't build a booking flow now, but keep the structure ready for a future “Work with me” section.
+• Longer-term direction: Antonis is considering a Master's in Organisational Management to move toward an Engineering Manager role. The site should quietly support “engineer who grows teams” without losing the senior-dev signal.
+• Contact: reach-out only (email/LinkedIn). No booking system.
+
+3. The Batman layer
+• Batman = the dev side. Bruce Wayne = the other hat. The duality shows through content and easter eggs, not through a toggle or theme switch.
+• Dial setting: (a), barely there. Gotham is a mood (light, haze, skyline, angular geometry), not a mascot. Dark palette with a gold accent, plus one or two hidden easter eggs. The balance is the whole point.
+• No DC assets. No logos, no copyrighted imagery. Only wink-level nods: wording, palette, and our own original shapes.
+• Add easter eggs last, after the content and design are solid. They must never get in the way of a recruiter skimming the site.
+
+4. Facts about Antonis (source of truth)
+• Frontend Engineer at Agile Actors since 2022 (React and TypeScript), promoted to Senior Frontend Engineer in April 2025. Also coaches other engineers, reviews code inside and outside the team, writes documentation, and builds custom solutions with LLM agents.
+• Instructor and Training Focal Point for Web at Agile Actors (Jan 2024 to present): designs and delivers JavaScript training and mentors other instructors.
+• Earlier: Junior Full-stack Engineer at Yodiwo, and CTO and Co-founder of dropit, IoT water management (May 2021 to Dec 2022).
+• Education: M.Eng. Electrical & Computer Engineering, University of Patras. The thesis was a React PWA. It is not a featured project, because it doesn't reflect his current skill set.
+• Certifications: Professional Scrum Master I (Scrum.org, 2025), Trainers Forum Conference (2023, 2024), Youth Trainers Academy (2022).
+• Languages: Greek (native), English (C2), Spanish (B2), French (B2). The site's playful phrasing (“Like Joey from Friends”) is fine, but keep it consistent with the résumé.
+• Volunteering: EESTEC, which is where he discovered non-formal education.
+• Located in Athens, Greece.
+• Talks: JavaScript trainings; a talk on personalities at work based on the book Surrounded by Idiots; a talk on code quality and the boy scout principle. Some may have video.
+• Training track record (aggregate only): about 38 logged deliveries since 2023. Soft skills (group dynamics, leadership, creativity, communication, conflict management, project management), trainer skills (Youth Trainers Academy 2025), and hard skills (a 3-day React series at Learning Actors in 2025). Sessions in Greek and English.
+• Resolved conflicts: the résumé and LinkedIn disagreed on two start dates, and Antonis confirmed the LinkedIn dates (Instructor: Jan 2024; dropit: May 2021). The official title is Senior Frontend Engineer, used everywhere, and Antonis has been Senior since April 2025 (confirmed by him). Never imply Senior before April 2025. The résumé's “Front-end Engineer” should be updated to match.
+
+5. Content rules
+• Trainings: show aggregated stats and short stories. Never publish co-trainer names or personal email addresses from the deliveries portfolio. Antonis prefers not to name clients: describe them generically (for example, “a global pharma company”) and let the work speak.
+• Testimonials: will be provided by Antonis. Never invent testimonials, quotes, metrics, or project details.
+• Featured dev projects (2): a mobile app (Google Play and GitHub) and this website (GitHub). Company work can appear only as NDA-safe case studies without specifics.
+• Languages: English and Greek, with matching routes (/ and /el/...). The Greek version is a proper adaptation in natural Greek, not a literal translation, so jokes may need rewriting.
+
+6. Structure
+Multiple pages: Home, Who am I, Engineering, Trainings, Contact (plus the EL switch). Talks live as a section bridging Engineering and Trainings, either on its own or linked from both.
+Home has two paths: “Pick the laptop” goes to Engineering, “Pick the flipchart” goes to Trainings. Keep this idea. The design system spec proposes presenting it as two large panels, one per hat.
+
+7. Tech and design
+• Stack: Astro (currently v7.x), with TypeScript. Hosting is to be confirmed.
+• Dark mode only. No theme toggle.
+• The design system spec doc from the design review chat is the source of truth for tokens, shape, type and interaction states. If a request conflicts with it, point that out before deviating.
+• Verified colour values (from global.css): background #101216, surface #1A1D23, text #F7F5EE, muted text #AFB4BF, primary gold #F4C444, link #C5CBD4, line #3D424D, danger #FF8278. Derive lighter gold, translucent borders and glow from the primary with color-mix; no separate yellows.
+• Gold is light, not paint: roughly 5% of any screen, used for emphasis, hairlines, glow and primary actions.
+• Shape: sharp and angular. No radius on buttons, inputs and tags (no pills), about 4px on cards, and a single chamfered top-right corner on hero blocks, cards and illustration slots, built in two layers so the border follows the diagonal. The uppercase nav and the logo split ANTONIS (gold) + MARGARONIS (white) stay.
+• Type: Space Grotesk for headings and IBM Plex Sans for body text and as the Greek fallback for headings (Space Grotesk has no Greek glyphs). No serif and no mono font. The current code still uses Inter for body text and needs migrating. Self-host the fonts.
+• The big yellow rounded box with a dark diamond is a placeholder, not final. A designer will create each page's illustration. The IllustrationSlot component only fixes the frame: a fixed aspect ratio, a chamfered top-right corner and a neutral dark placeholder.
+• The site doubles as proof of craft: accessible, fast, semantic, responsive, with proper per-page titles and meta descriptions (currently every page has the same title).
+
+8. Current state of the MVP
+• Home: hero with badge, headline “Engineering Systems Empowering Teams”, subline, two CTAs. The CTA strings in ui.ts still say “Pick the sticky note” and “Διάλεξε το post-it” and need updating to the flipchart wording (the Greek needs a natural adaptation). Illustration pending.
+• Who am I: bio plus cards (education, location, personality type, fun fact, languages, volunteering). Done apart from the illustration and layout polish (uneven card heights, hover glow on static cards).
+• Engineering: layout, lede, four values and achievements strip are agreed (see the Engineering page skeleton doc). Still needed: section titles and meta description, project links and screenshots. In the code, it still has [TODO] placeholders for the four “core values” pillars, the tech stack title, and project titles and descriptions. The tech stack uses placeholder heart icons, to be replaced by monochrome logos; GraphQL is removed from the list because it is not on the résumé. The page subtitle just repeats “Engineering”. The LinkedIn button is an off-palette blue and the project buttons are unstyled.
+• Trainings and Contact: not reviewed yet.
+• Known bug: EngineeringPage and ContactPage call getStoredLang(), which reads localStorage at build time and always returns English. They should use getLangFromUrl(Astro.url) like the other pages, so the /el routes render Greek.
+• Design system: decisions are complete (see the spec). Implementation has not started.
+
+9. Planned chats (one job each)
+1.  Project brief and content source of truth (done)
+2.  Design system (decisions done; implement tokens, Container, Button, Tag, Card, IllustrationSlot)
+3.  Home and Who am I polish
+4.  Engineering (pillars, tech stack, 2 projects, case studies)
+5.  Trainings and Talks (aggregated stats, testimonials, talks)
+6.  Greek adaptation
+7.  Easter eggs, SEO, accessibility, performance, launch checklist
+
+10. How Claude should work in this project
+• Treat this document as the source of truth. If a request conflicts with it, point out the conflict and ask before proceeding.
+• Don't invent facts. If something is missing (dates, metrics, quotes, links), mark it clearly as [NEEDED: ...] and ask.
+• Keep humor light and one step removed from the main message. If a joke could cost credibility with a hiring manager, cut it.
+• Write copy that is concrete, warm, and short. Avoid buzzword filler.
+• Give code in Astro and TypeScript that matches the existing project conventions. Ask to see the relevant files rather than guessing structure.
+• Don't reopen settled design decisions (shape, type, colour, interaction states) unless a request clearly conflicts with them, and then say so.
+• Ask at most a few focused questions at a time.
+
+11. Still needed from Antonis
+GitHub links for the two projects, talk videos (if any), testimonials, photos, confirmation of the remaining tech-stack items (GraphQL is out), the hosting choice, illustration frame specs for the designer (aspect ratio per page), and the natural Greek wording for “Pick the flipchart”.

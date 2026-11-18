@@ -1,0 +1,30 @@
+---
+interface Props {
+    /** id for the heading, so the parent section can use aria-labelledby. */
+    id: string;
+    title: string;
+    eyebrow?: string;
+    intro?: string;
+}
+
+const { id, title, eyebrow, intro } = Astro.props;
+---
+
+<header class="section-header">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h2 id={id}>{title}</h2>
+    {intro && <p class="intro">{intro}</p>}
+</header>
+
+<style>
+    .section-header {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+    }
+
+    .intro {
+        color: var(--text-muted);
+        line-height: var(--lh-snug);
+    }
+</style>
