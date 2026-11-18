@@ -55,6 +55,8 @@
     --space-7: 8rem;
 
     --radius-card: 4px;
+    /* Signature top-right cut, used by Card (spec §3). */
+    --chamfer: 20px;
 
     --max-width: 1200px;
     --gutter: clamp(1rem, 4vw, 4rem);
