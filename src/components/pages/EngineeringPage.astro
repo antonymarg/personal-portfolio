@@ -12,21 +12,18 @@ import PageHeader from "@/components/PageHeader.astro";
 import SectionHeader from "@/components/SectionHeader.astro";
 import Tag from "@/components/Tag.astro";
 import GithubIcon from "@/components/icons/GithubIcon.astro";
-import { GITHUB_URL, LINKEDIN_URL } from "@/utils/constants";
+import {
+    GITHUB_URL,
+    LINKEDIN_URL,
+    CV_URL,
+    XPENCE_PLAY_URL,
+    XPENCE_GITHUB_URL,
+    SITE_REPO_URL,
+} from "@/utils/constants";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const translatePath = useTranslatedPath(lang);
-
-// Links. An empty string hides the button that uses it.
-// TODO: add the CV PDF to /public under this name (or update the path).
-const CV_PATH = "/antonis-margaronis-cv.pdf";
-// TODO: xpence Google Play listing URL.
-const XPENCE_PLAY_URL = "";
-// TODO: xpence repository URL.
-const XPENCE_GITHUB_URL = "";
-// TODO: this website's repository URL.
-const SITE_REPO_URL = "";
 
 const principles = ([1, 2, 3, 4] as const).map((n) => {
     const key = `engineering.principles.p${n}` as const;
@@ -96,7 +93,7 @@ const ledger = [
                     lede={t("engineering.lede")}
                 />
                 <div class="actions">
-                    <Button href={CV_PATH} download>
+                    <Button href={CV_URL} download>
                         {t("engineering.actions.cv")}
                     </Button>
                     <Button variant="ghost" href={LINKEDIN_URL} external>
@@ -127,20 +124,18 @@ const ledger = [
                 intro={t("engineering.principles.intro")}
             />
             <ol class="principle-list" role="list">
-                {
-                    principles.map(({ number, title, line, proof }) => (
-                        <li>
-                            <Card>
-                                <p class="eyebrow number" aria-hidden="true">
-                                    {number}
-                                </p>
-                                <h3>{title}</h3>
-                                <p>{line}</p>
-                                <p class="proof">{proof}</p>
-                            </Card>
-                        </li>
-                    ))
-                }
+                {principles.map(({ number, title, line, proof }) => (
+                    <li>
+                        <Card>
+                            <p class="eyebrow number" aria-hidden="true">
+                                {number}
+                            </p>
+                            <h3>{title}</h3>
+                            <p>{line}</p>
+                            <p class="proof">{proof}</p>
+                        </Card>
+                    </li>
+                ))}
             </ol>
         </section>
     </Container>
@@ -159,15 +154,13 @@ const ledger = [
                         <h3>{t("engineering.projects.xpence.title")}</h3>
                         <p>{t("engineering.projects.xpence.description")}</p>
                         <ul class="tag-list" role="list">
-                            {
-                                ["React Native", "Expo", "Supabase"].map(
-                                    (item) => (
-                                        <li>
-                                            <Tag>{item}</Tag>
-                                        </li>
-                                    ),
-                                )
-                            }
+                            {["React Native", "Expo", "Supabase"].map(
+                                (item) => (
+                                    <li>
+                                        <Tag>{item}</Tag>
+                                    </li>
+                                ),
+                            )}
                         </ul>
                         <p class="planned">
                             <span class="eyebrow planned-label">
@@ -175,34 +168,34 @@ const ledger = [
                             </span>
                             {t("engineering.projects.xpence.next")}
                         </p>
-                        {
-                            (XPENCE_PLAY_URL || XPENCE_GITHUB_URL) && (
-                                <div class="actions card-actions">
-                                    {XPENCE_PLAY_URL && (
-                                        <Button
-                                            variant="outline"
-                                            href={XPENCE_PLAY_URL}
-                                            external
-                                        >
-                                            {t("engineering.projects.xpence.play")}
-                                        </Button>
-                                    )}
-                                    {XPENCE_GITHUB_URL && (
-                                        <Button
-                                            variant="ghost"
-                                            href={XPENCE_GITHUB_URL}
-                                            external
-                                            label={t(
-                                                "engineering.projects.xpence.githubLabel",
-                                            )}
-                                        >
-                                            <GithubIcon />
-                                            {t("engineering.projects.xpence.github")}
-                                        </Button>
-                                    )}
-                                </div>
-                            )
-                        }
+                        {(XPENCE_PLAY_URL || XPENCE_GITHUB_URL) && (
+                            <div class="actions card-actions">
+                                {XPENCE_PLAY_URL && (
+                                    <Button
+                                        variant="outline"
+                                        href={XPENCE_PLAY_URL}
+                                        external
+                                    >
+                                        {t("engineering.projects.xpence.play")}
+                                    </Button>
+                                )}
+                                {XPENCE_GITHUB_URL && (
+                                    <Button
+                                        variant="ghost"
+                                        href={XPENCE_GITHUB_URL}
+                                        external
+                                        label={t(
+                                            "engineering.projects.xpence.githubLabel",
+                                        )}
+                                    >
+                                        <GithubIcon />
+                                        {t(
+                                            "engineering.projects.xpence.github",
+                                        )}
+                                    </Button>
+                                )}
+                            </div>
+                        )}
                     </Card>
                 </li>
                 <li>
@@ -212,28 +205,24 @@ const ledger = [
                         <h3>{t("engineering.projects.site.title")}</h3>
                         <p>{t("engineering.projects.site.description")}</p>
                         <ul class="tag-list" role="list">
-                            {
-                                ["Astro", "TypeScript"].map((item) => (
-                                    <li>
-                                        <Tag>{item}</Tag>
-                                    </li>
-                                ))
-                            }
+                            {["Astro", "TypeScript"].map((item) => (
+                                <li>
+                                    <Tag>{item}</Tag>
+                                </li>
+                            ))}
                         </ul>
-                        {
-                            SITE_REPO_URL && (
-                                <div class="actions card-actions">
-                                    <Button
-                                        variant="outline"
-                                        href={SITE_REPO_URL}
-                                        external
-                                    >
-                                        <GithubIcon />
-                                        {t("engineering.projects.site.code")}
-                                    </Button>
-                                </div>
-                            )
-                        }
+                        {SITE_REPO_URL && (
+                            <div class="actions card-actions">
+                                <Button
+                                    variant="outline"
+                                    href={SITE_REPO_URL}
+                                    external
+                                >
+                                    <GithubIcon />
+                                    {t("engineering.projects.site.code")}
+                                </Button>
+                            </div>
+                        )}
                     </Card>
                 </li>
             </ul>
@@ -248,22 +237,20 @@ const ledger = [
                     title={t("engineering.toolkit.title")}
                 />
                 <dl class="toolkit-list">
-                    {
-                        toolkit.map(({ label, items }) => (
-                            <div class="toolkit-row">
-                                <dt class="eyebrow muted-label">{label}</dt>
-                                <dd>
-                                    <ul class="tag-list" role="list">
-                                        {items.map((item) => (
-                                            <li>
-                                                <Tag>{item}</Tag>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </dd>
-                            </div>
-                        ))
-                    }
+                    {toolkit.map(({ label, items }) => (
+                        <div class="toolkit-row">
+                            <dt class="eyebrow muted-label">{label}</dt>
+                            <dd>
+                                <ul class="tag-list" role="list">
+                                    {items.map((item) => (
+                                        <li>
+                                            <Tag>{item}</Tag>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </dd>
+                        </div>
+                    ))}
                 </dl>
             </div>
         </Container>
@@ -276,24 +263,22 @@ const ledger = [
                 title={t("engineering.beyond.title")}
             />
             <dl class="ledger">
-                {
-                    ledger.map(({ label, value, link }) => (
-                        <div class="ledger-row">
-                            <dt class="eyebrow muted-label">{label}</dt>
-                            <dd>
-                                {value}
-                                {link && (
-                                    <>
-                                        {" "}
-                                        <a class="text-link" href={link.href}>
-                                            {link.text}
-                                        </a>
-                                    </>
-                                )}
-                            </dd>
-                        </div>
-                    ))
-                }
+                {ledger.map(({ label, value, link }) => (
+                    <div class="ledger-row">
+                        <dt class="eyebrow muted-label">{label}</dt>
+                        <dd>
+                            {value}
+                            {link && (
+                                <>
+                                    {" "}
+                                    <a class="text-link" href={link.href}>
+                                        {link.text}
+                                    </a>
+                                </>
+                            )}
+                        </dd>
+                    </div>
+                ))}
             </dl>
         </section>
     </Container>
@@ -302,7 +287,7 @@ const ledger = [
         <section class="closing" aria-labelledby="closing-title">
             <h2 id="closing-title">{t("engineering.closing.title")}</h2>
             <div class="actions">
-                <Button href={CV_PATH} download>
+                <Button href={CV_URL} download>
                     {t("engineering.actions.cv")}
                 </Button>
                 <Button variant="outline" href={translatePath("/contact")}>
