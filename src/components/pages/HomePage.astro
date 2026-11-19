@@ -3,10 +3,10 @@ import {
     getLangFromUrl,
     useTranslatedPath,
     useTranslations,
-} from "../../i18n/utils";
-import Button from "../Button.astro";
-import Container from "../Container.astro";
-import IllustrationSlot from "../IllustrationSlot.astro";
+} from "@/utils/i18n";
+import Button from "@/components/Button.astro";
+import Container from "@/components/Container.astro";
+import IllustrationSlot from "@/components/IllustrationSlot.astro";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);

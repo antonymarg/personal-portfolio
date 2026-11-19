@@ -1,12 +1,12 @@
 ---
 import { Menu, X } from "@lucide/astro";
-import Container from "./Container.astro";
-import Logo from "./Logo.astro";
+import Container from "@/components/Container.astro";
+import Logo from "@/components/Logo.astro";
 import {
     getLangFromUrl,
     useTranslations,
     useTranslatedPath,
-} from "../i18n/utils";
+} from "@/utils/i18n";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);

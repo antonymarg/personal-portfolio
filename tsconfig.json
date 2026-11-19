@@ -10,6 +10,11 @@
   "compilerOptions": {
     "types": [
       "astro/client"
-    ]
+    ],
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ]
+    }
   }
 }

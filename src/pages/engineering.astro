@@ -1,7 +1,7 @@
 ---
-import PageLayout from "../layouts/PageLayout.astro";
-import { getLangFromUrl, useTranslations } from "../i18n/utils";
-import EngineeringPage from "../components/pages/EngineeringPage.astro";
+import PageLayout from "@/layouts/PageLayout.astro";
+import { getLangFromUrl, useTranslations } from "@/utils/i18n";
+import EngineeringPage from "@/components/pages/EngineeringPage.astro";
 
 const t = useTranslations(getLangFromUrl(Astro.url));
 ---

@@ -1,8 +1,21 @@
 ---
-import PageLayout from "../layouts/PageLayout.astro";
-import ContactPage from "../components/pages/ContactPage.astro";
+import PageLayout from "@/layouts/PageLayout.astro";
+import ContactPage from "@/components/pages/ContactPage.astro";
+import { getLangFromUrl, useTranslations } from "@/utils/i18n";
+import { handleContact } from "@/utils/contact";
+
+// Rendered on demand so the form can post back to this page.
+export const prerender = false;
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const state = await handleContact(Astro, lang);
+if (state instanceof Response) return state;
 ---
 
-<PageLayout title="Antonis Margaronis">
-	<ContactPage />
+<PageLayout
+	title={t("contact.meta.title")}
+	description={t("contact.meta.description")}
+>
+	<ContactPage state={state} />
 </PageLayout>

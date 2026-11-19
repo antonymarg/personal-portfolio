@@ -1,4 +1,13 @@
-import { ui, defaultLang } from './ui';
+import translations from '@/utils/translations.json';
+
+export const languages = {
+    en: 'English',
+    el: 'Ελληνικά',
+} as const;
+
+export const defaultLang = 'en';
+
+export const ui = translations;
 
 export type Lang = keyof typeof ui;
 

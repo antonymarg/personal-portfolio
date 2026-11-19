@@ -1,5 +1,5 @@
 ---
-import { getLangFromUrl, useTranslations } from "../../i18n/utils";
+import { getLangFromUrl, useTranslations } from "@/utils/i18n";
 import {
     GraduationCap,
     HeartHandshake,
@@ -8,10 +8,10 @@ import {
     Languages,
     Puzzle,
 } from "@lucide/astro";
-import Card from "../Card.astro";
-import Container from "../Container.astro";
-import IllustrationSlot from "../IllustrationSlot.astro";
-import PageHeader from "../PageHeader.astro";
+import Card from "@/components/Card.astro";
+import Container from "@/components/Container.astro";
+import IllustrationSlot from "@/components/IllustrationSlot.astro";
+import PageHeader from "@/components/PageHeader.astro";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);

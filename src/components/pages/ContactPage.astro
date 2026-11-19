@@ -1,14 +1,534 @@
 ---
-import Container from "../Container.astro";
+import {
+    getLangFromUrl,
+    useTranslatedPath,
+    useTranslations,
+} from "@/utils/i18n";
+import {
+    HONEYPOT,
+    LIMITS,
+    TOPICS,
+    type ContactState,
+    type ContactValues,
+    type Field,
+} from "@/utils/contact";
+import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL } from "@/utils/constants";
+import Button from "@/components/Button.astro";
+import Container from "@/components/Container.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import GithubIcon from "@/components/icons/GithubIcon.astro";
+import LinkedinIcon from "@/components/icons/LinkedinIcon.astro";
+
+interface Props {
+    state: ContactState;
+}
+
+const { state } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+
+const empty: ContactValues = { name: "", email: "", topic: "", message: "" };
+const values =
+    state.status === "invalid" || state.status === "failed"
+        ? state.values
+        : empty;
+const errors = state.status === "invalid" ? state.errors : {};
+
+const fieldLabels: Record<Field, string> = {
+    name: t("contact.form.name"),
+    email: t("contact.form.email"),
+    topic: t("contact.form.topic"),
+    message: t("contact.form.message"),
+};
+const errorText = (field: Field) => {
+    const error = errors[field];
+    return error ? t(`contact.error.${error}`) : "";
+};
+const invalidFields = (Object.keys(fieldLabels) as Field[]).filter(
+    (field) => errors[field],
+);
+// aria-describedby / aria-invalid only when the field has an error.
+const a11y = (field: Field) =>
+    errors[field]
+        ? { "aria-invalid": "true" as const, "aria-describedby": `${field}-error` }
+        : {};
+
+const topicOptions = TOPICS.map((value) => ({
+    value,
+    label: t(`contact.form.topic.${value}`),
+}));
 ---
 
-<Container>
-    <p class="placeholder">Under Construction</p>
-</Container>
+<div class="contact">
+    <Container>
+        <PageHeader
+            eyebrow={t("contact.eyebrow")}
+            title={t("contact.title")}
+            lede={t("contact.lede")}
+        />
+    </Container>
+
+    <Container>
+        <div class="layout">
+            <section class="form-section" aria-labelledby="form-title">
+                <h2 id="form-title" class="visually-hidden">
+                    {t("contact.form.title")}
+                </h2>
+
+                {
+                    state.status === "sent" ? (
+                        <div
+                            id="contact-status"
+                            class="panel sent"
+                            role="status"
+                            tabindex="-1"
+                        >
+                            <p class="sent-title">{t("contact.sent.title")}</p>
+                            <p>{t("contact.sent.body")}</p>
+                            <a
+                                class="text-link"
+                                href={translatePath("/contact")}
+                            >
+                                {t("contact.sent.again")}
+                            </a>
+                        </div>
+                    ) : (
+                        <form
+                            class="form"
+                            method="post"
+                            action={Astro.url.pathname}
+                        >
+                            {state.status === "failed" && (
+                                <div class="panel alert" role="alert">
+                                    <p>
+                                        {t("contact.failed")}{" "}
+                                        <a
+                                            class="text-link"
+                                            href={`mailto:${CONTACT_EMAIL}`}
+                                        >
+                                            {CONTACT_EMAIL}
+                                        </a>
+                                        .
+                                    </p>
+                                </div>
+                            )}
+
+                            {invalidFields.length > 0 && (
+                                <div class="panel alert" role="alert">
+                                    <p>{t("contact.error.summary")}</p>
+                                    <ul>
+                                        {invalidFields.map((field) => (
+                                            <li>
+                                                <a
+                                                    class="text-link"
+                                                    href={`#${field}`}
+                                                >
+                                                    {fieldLabels[field]}
+                                                </a>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            )}
+
+                            <div class="field">
+                                <label for="name">{fieldLabels.name}</label>
+                                <input
+                                    id="name"
+                                    name="name"
+                                    type="text"
+                                    autocomplete="name"
+                                    required
+                                    maxlength={LIMITS.name}
+                                    value={values.name}
+                                    {...a11y("name")}
+                                />
+                                {errors.name && (
+                                    <p id="name-error" class="field-error">
+                                        {errorText("name")}
+                                    </p>
+                                )}
+                            </div>
+
+                            <div class="field">
+                                <label for="email">{fieldLabels.email}</label>
+                                <input
+                                    id="email"
+                                    name="email"
+                                    type="email"
+                                    autocomplete="email"
+                                    required
+                                    maxlength={LIMITS.email}
+                                    value={values.email}
+                                    {...a11y("email")}
+                                />
+                                {errors.email && (
+                                    <p id="email-error" class="field-error">
+                                        {errorText("email")}
+                                    </p>
+                                )}
+                            </div>
+
+                            <div class="field">
+                                <label for="topic">{fieldLabels.topic}</label>
+                                <select
+                                    id="topic"
+                                    name="topic"
+                                    required
+                                    {...a11y("topic")}
+                                >
+                                    <option
+                                        value=""
+                                        selected={!values.topic}
+                                    >
+                                        {t("contact.form.topicPlaceholder")}
+                                    </option>
+                                    {topicOptions.map(({ value, label }) => (
+                                        <option
+                                            value={value}
+                                            selected={values.topic === value}
+                                        >
+                                            {label}
+                                        </option>
+                                    ))}
+                                </select>
+                                {errors.topic && (
+                                    <p id="topic-error" class="field-error">
+                                        {errorText("topic")}
+                                    </p>
+                                )}
+                            </div>
+
+                            <div class="field">
+                                <label for="message">
+                                    {fieldLabels.message}
+                                </label>
+                                <textarea
+                                    id="message"
+                                    name="message"
+                                    rows="7"
+                                    required
+                                    maxlength={LIMITS.message}
+                                    {...a11y("message")}
+                                >{values.message}</textarea>
+                                {errors.message && (
+                                    <p id="message-error" class="field-error">
+                                        {errorText("message")}
+                                    </p>
+                                )}
+                            </div>
+
+                            <!-- Spam trap: hidden from people and assistive tech. -->
+                            <div class="trap" aria-hidden="true">
+                                <label for={HONEYPOT}>
+                                    {t("contact.form.honeypot")}
+                                </label>
+                                <input
+                                    id={HONEYPOT}
+                                    name={HONEYPOT}
+                                    type="text"
+                                    tabindex="-1"
+                                    autocomplete="off"
+                                />
+                            </div>
+
+                            <div>
+                                <Button type="submit">
+                                    {t("contact.form.submit")}
+                                </Button>
+                            </div>
+                        </form>
+                    )
+                }
+            </section>
+
+            <section class="direct" aria-labelledby="direct-title">
+                <h2 id="direct-title" class="direct-title">
+                    {t("contact.direct.title")}
+                </h2>
+                <dl class="direct-list">
+                    <div class="direct-row">
+                        <dt class="eyebrow muted-label">
+                            {t("contact.direct.email")}
+                        </dt>
+                        <dd>
+                            <a class="text-link" href={`mailto:${CONTACT_EMAIL}`}>
+                                {CONTACT_EMAIL}
+                            </a>
+                        </dd>
+                    </div>
+                    <div class="direct-row">
+                        <dt class="eyebrow muted-label">
+                            {t("contact.direct.linkedin")}
+                        </dt>
+                        <dd>
+                            <a
+                                class="text-link icon-link"
+                                href={LINKEDIN_URL}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                <LinkedinIcon />
+                                <span>antonis-margaronis</span>
+                                <span class="visually-hidden">
+                                    {t("common.newTab")}
+                                </span>
+                            </a>
+                        </dd>
+                    </div>
+                    <div class="direct-row">
+                        <dt class="eyebrow muted-label">
+                            {t("contact.direct.github")}
+                        </dt>
+                        <dd>
+                            <a
+                                class="text-link icon-link"
+                                href={GITHUB_URL}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                <GithubIcon />
+                                <span>antonymarg</span>
+                                <span class="visually-hidden">
+                                    {t("common.newTab")}
+                                </span>
+                            </a>
+                        </dd>
+                    </div>
+                    <div class="direct-row">
+                        <dt class="eyebrow muted-label">
+                            {t("contact.direct.location")}
+                        </dt>
+                        <dd>{t("about.location.value")}</dd>
+                    </div>
+                </dl>
+            </section>
+        </div>
+    </Container>
+</div>
 
 <style>
-    .placeholder {
-        padding-block: var(--space-6);
+    .contact {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-5);
+        padding-block: var(--space-4) var(--space-6);
+
+        @media (min-width: 768px) {
+            gap: var(--space-6);
+            padding-block: var(--space-6) var(--space-7);
+        }
+    }
+
+    .layout {
+        display: grid;
+        gap: var(--space-5);
+
+        @media (min-width: 768px) {
+            grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+            gap: var(--space-6);
+            align-items: start;
+        }
+    }
+
+    /* Form */
+
+    .form {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-4);
+        max-width: 40rem;
+    }
+
+    .field {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+    }
+
+    label {
+        font-weight: var(--fw-medium);
+        line-height: var(--lh-snug);
+    }
+
+    input,
+    select,
+    textarea {
+        width: 100%;
+        min-height: 2.75rem;
+        padding: 0.625rem 0.875rem;
+        border: 1px solid var(--line);
+        border-radius: 0;
+        background-color: var(--surface-color);
+        line-height: var(--lh-snug);
+        transition: border-color var(--duration) var(--ease);
+    }
+
+    textarea {
+        resize: vertical;
+        min-height: 10rem;
+    }
+
+    select {
+        appearance: none;
+        padding-right: 2.5rem;
+        background-image:
+            linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
+            linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+        background-position:
+            calc(100% - 1.25rem) 50%,
+            calc(100% - 0.875rem) 50%;
+        background-size: 0.375rem 0.375rem;
+        background-repeat: no-repeat;
+    }
+
+    /* One focus ring: the outline sits on top of the border instead of
+       outside it, and the text keeps its colour (overrides the global
+       :focus-visible gold text). */
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+        border-color: var(--primary);
+        outline-offset: -1px;
+        color: var(--text);
+    }
+
+    option {
+        background-color: var(--surface-color);
+        color: var(--text);
+    }
+
+    /* "Choose one" placeholder: muted but readable, in the list and when shown as the value. */
+    option[value=""],
+    select:has(option[value=""]:checked) {
         color: var(--text-muted);
     }
+
+    @media (hover: hover) {
+        input:hover,
+        select:hover,
+        textarea:hover {
+            border-color: var(--border-accent-strong);
+        }
+    }
+
+    [aria-invalid="true"],
+    [aria-invalid="true"]:hover {
+        border-color: var(--danger);
+    }
+
+    .field-error {
+        color: var(--danger);
+        font-size: var(--fs-small);
+        line-height: var(--lh-snug);
+    }
+
+    .trap {
+        position: absolute;
+        left: -10000px;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+    }
+
+    /* Status panels */
+
+    .panel {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+        padding: var(--space-3) var(--space-4);
+        border: 1px solid var(--line);
+        background-color: var(--surface-color);
+        line-height: var(--lh-snug);
+    }
+
+    .panel ul {
+        margin: 0;
+        padding-left: 1.25rem;
+    }
+
+    .alert {
+        border-left: 3px solid var(--danger);
+    }
+
+    .sent {
+        max-width: 40rem;
+        border-left: 3px solid var(--primary);
+        outline-offset: 3px;
+    }
+
+    .sent-title {
+        font-family: var(--font-heading);
+        font-size: var(--fs-h3);
+        font-weight: var(--fw-bold);
+        line-height: var(--lh-heading);
+    }
+
+    /* Direct contact */
+
+    .direct {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3);
+    }
+
+    .direct-title {
+        font-size: var(--fs-h3);
+    }
+
+    .direct-list {
+        margin: 0;
+    }
+
+    .direct-row {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-1);
+        padding-block: var(--space-3);
+        border-top: 1px solid var(--line);
+    }
+
+    .direct-row:last-child {
+        border-bottom: 1px solid var(--line);
+    }
+
+    dd {
+        margin: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .muted-label {
+        color: var(--text-muted);
+    }
+
+    .icon-link {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-2);
+    }
+
+    .text-link {
+        color: var(--link);
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+        transition: color var(--duration) var(--ease);
+    }
+
+    .text-link:focus-visible {
+        color: var(--primary);
+    }
+
+    @media (hover: hover) {
+        .text-link:hover {
+            color: var(--primary);
+        }
+    }
 </style>
+
+<script>
+    // After the success redirect, move focus to the confirmation so screen
+    // readers announce it. The message is server-rendered, so it shows without JS too.
+    document.getElementById("contact-status")?.focus();
+</script>
