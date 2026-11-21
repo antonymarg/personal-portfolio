@@ -1,0 +1,11 @@
+---
+import XpenceLayout from "@/layouts/XpenceLayout.astro";
+import XpencePrivacyPage from "@/components/pages/xpence/XpencePrivacyPage.astro";
+import { getLangFromUrl, useTranslations } from "@/utils/i18n";
+
+const t = useTranslations(getLangFromUrl(Astro.url));
+---
+
+<XpenceLayout title={t("xpence.privacy.meta.title")} description={t("xpence.privacy.meta.description")}>
+    <XpencePrivacyPage />
+</XpenceLayout>

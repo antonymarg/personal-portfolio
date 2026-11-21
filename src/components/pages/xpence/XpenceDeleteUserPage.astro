@@ -1,0 +1,85 @@
+---
+import { CONTACT_EMAIL } from "@/utils/constants";
+import {
+    getLangFromUrl,
+    useTranslatedPath,
+    useTranslations,
+} from "@/utils/i18n";
+import { XPENCE_ROUTES, mailto } from "@/utils/xpence";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+
+const subject = t("xpence.delete.request.subject");
+const requestHref = mailto(subject, t("xpence.delete.request.body"));
+
+const steps = [
+    t("xpence.delete.app.step1"),
+    t("xpence.delete.app.step2"),
+    t("xpence.delete.app.step3"),
+    t("xpence.delete.app.step4"),
+];
+const removed = [
+    t("xpence.delete.removed.item1"),
+    t("xpence.delete.removed.item2"),
+    t("xpence.delete.removed.item3"),
+    t("xpence.delete.removed.item4"),
+];
+const after = [t("xpence.delete.after.item1"), t("xpence.delete.after.item2")];
+
+// Plain-text address on purpose: the button above is the link, this is for copying.
+const manualRequest = t("xpence.delete.email.manual")
+    .replace("{email}", CONTACT_EMAIL)
+    .replace("{subject}", subject);
+---
+
+<div class="hero">
+    <h1>{t("xpence.delete.title")}</h1>
+    <p>{t("xpence.delete.lead")}</p>
+</div>
+
+<section class="card">
+    <span class="badge">{t("xpence.delete.app.badge")}</span>
+    <h2>{t("xpence.delete.app.title")}</h2>
+    <ol class="steps">
+        {steps.map((step) => (
+            <li>{step}</li>
+        ))}
+    </ol>
+</section>
+
+<section class="card">
+    <h2>{t("xpence.delete.email.title")}</h2>
+    <p>{t("xpence.delete.email.text")}</p>
+    <p>
+        <a class="btn" href={requestHref}>
+            {t("xpence.delete.email.button")}
+        </a>
+    </p>
+    <p>{manualRequest}</p>
+</section>
+
+<section class="card">
+    <h2>{t("xpence.delete.removed.title")}</h2>
+    <ul>
+        {removed.map((item) => (
+            <li>{item}</li>
+        ))}
+    </ul>
+    <h2>{t("xpence.delete.after.title")}</h2>
+    <ul>
+        {after.map((item) => (
+            <li>{item}</li>
+        ))}
+    </ul>
+    <p class="note">
+        <strong>{t("xpence.delete.note.title")}</strong>{" "}
+        {t("xpence.delete.note.text")}
+    </p>
+</section>
+
+<p class="intro">
+    {t("xpence.delete.privacy.label")}{" "}
+    <a href={translatePath(XPENCE_ROUTES.privacy)}>{t("xpence.delete.privacy.link")}</a>
+</p>

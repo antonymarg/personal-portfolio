@@ -1,0 +1,47 @@
+---
+import * as en from "./privacy/en.md";
+import * as el from "./privacy/el.md";
+import { getLangFromUrl, useTranslations, type Lang } from "@/utils/i18n";
+
+// The policy itself lives in privacy/<lang>.md so it reads (and gets revised) as one document.
+const docs: Record<Lang, typeof en> = { en, el };
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const { Content, frontmatter } = docs[lang];
+
+const updated = new Intl.DateTimeFormat(lang === "el" ? "el-GR" : "en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+}).format(new Date(`${frontmatter.updated}T00:00:00Z`));
+---
+
+<div class="hero">
+    <h1>{t("xpence.privacy.title")}</h1>
+    <p>{t("xpence.privacy.updated").replace("{date}", updated)}</p>
+</div>
+
+<article class="card legal">
+    <Content />
+</article>
+
+<style>
+    /* Markdown output isn't scoped, hence :global. Recreates the old section dividers. */
+    .legal > :global(p:first-child) {
+        color: var(--muted);
+    }
+
+    .legal :global(h2) {
+        margin-top: 8px;
+        padding-top: 20px;
+        border-top: 1px solid var(--divider);
+    }
+
+    .legal :global(h2:first-of-type) {
+        margin-top: 0;
+        padding-top: 4px;
+        border-top: 0;
+    }
+</style>

@@ -1,0 +1,31 @@
+---
+import { XPENCE_PLAY_URL } from "@/utils/constants";
+import { getLangFromUrl, useTranslations } from "@/utils/i18n";
+import { XPENCE_PLAY_BADGE_SRC } from "@/utils/xpence";
+
+// Renders nothing until XPENCE_PLAY_URL is set, same as the Engineering page.
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+{
+    XPENCE_PLAY_URL && (
+        <a class="play-badge" href={XPENCE_PLAY_URL} rel="noopener">
+            <img src={XPENCE_PLAY_BADGE_SRC[lang]} alt={t("xpence.play.alt")} width="215" height="83" />
+        </a>
+    )
+}
+
+<style>
+    .play-badge {
+        display: inline-block;
+        line-height: 0;
+        border-radius: 12px;
+    }
+
+    .play-badge img {
+        height: 64px;
+        width: auto;
+        margin: -8px;
+    }
+</style>

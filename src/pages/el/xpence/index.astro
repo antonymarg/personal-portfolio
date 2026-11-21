@@ -1,0 +1,11 @@
+---
+import XpenceLayout from "@/layouts/XpenceLayout.astro";
+import XpenceHomePage from "@/components/pages/xpence/XpenceHomePage.astro";
+import { getLangFromUrl, useTranslations } from "@/utils/i18n";
+
+const t = useTranslations(getLangFromUrl(Astro.url));
+---
+
+<XpenceLayout title={t("xpence.home.meta.title")} description={t("xpence.home.meta.description")}>
+    <XpenceHomePage />
+</XpenceLayout>

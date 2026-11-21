@@ -1,0 +1,375 @@
+---
+import "@fontsource/manrope/400.css";
+import "@fontsource/manrope/600.css";
+import "@fontsource/manrope/700.css";
+import "@fontsource/manrope/800.css";
+import XpenceLogo from "@/components/xpence/XpenceLogo.astro";
+import { CONTACT_EMAIL } from "@/utils/constants";
+import {
+    getLangFromUrl,
+    languages,
+    useTranslatedPath,
+    useTranslations,
+    type Lang,
+} from "@/utils/i18n";
+import { XPENCE_ROUTES, mailto } from "@/utils/xpence";
+
+interface Props {
+    title: string;
+    description: string;
+}
+
+const { title, description } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+const year = new Date().getFullYear();
+
+const basePath = Astro.url.pathname.replace(/^\/el(?=\/|$)/, "") || "/";
+const langLinks = (Object.keys(languages) as Lang[]).map((code) => ({
+    code,
+    href: translatePath(basePath, code),
+}));
+const targetLang: Lang = lang === "en" ? "el" : "en";
+---
+
+<html lang={lang}>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="color-scheme" content="light dark" />
+        <meta name="generator" content={Astro.generator} />
+        <link rel="icon" type="image/svg+xml" href="/xpence/favicon.svg" />
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        {langLinks.map((l) => (
+            <link
+                rel="alternate"
+                hreflang={l.code}
+                href={new URL(l.href, Astro.site ?? Astro.url).href}
+            />
+        ))}
+    </head>
+    <body>
+        <div class="wrap">
+            <header>
+                <a class="brand" href={translatePath(XPENCE_ROUTES.home)}>
+                    <XpenceLogo class="logo-mark" />
+                    XPence
+                </a>
+                <a
+                    class="lang"
+                    href={translatePath(basePath, targetLang)}
+                    hreflang={targetLang}
+                    lang={targetLang}
+                    aria-label={languages[targetLang]}
+                >
+                    {targetLang.toUpperCase()}
+                </a>
+            </header>
+            <main>
+                <slot />
+            </main>
+            <footer>
+                <nav>
+                    <a href={translatePath(XPENCE_ROUTES.privacy)}>
+                        {t("xpence.footer.privacy")}
+                    </a>
+                    <a href={translatePath(XPENCE_ROUTES.deleteUser)}>
+                        {t("xpence.footer.delete")}
+                    </a>
+                    <a href={mailto()}>{CONTACT_EMAIL}</a>
+                </nav>
+                <div>© {year} Antonis Margaronis</div>
+            </footer>
+        </div>
+    </body>
+</html>
+
+<style is:global>
+    :root {
+        --bg: #f8f9fb;
+        --card: #ffffff;
+        --text: #191c1e;
+        --muted: #5b403e;
+        --subtle: #6b7280;
+        --divider: #e5e7eb;
+        --accent: #ff4d4d;
+        --accent-2: #ff8c42;
+        --accent-bg: rgba(255, 77, 77, 0.08);
+        --warn-bg: rgba(220, 38, 38, 0.08);
+        --warn: #dc2626;
+        --shadow: 0 12px 32px -4px rgba(25, 28, 30, 0.06);
+        --gradient: linear-gradient(135deg, #ff4d4d, #ff8c42);
+    }
+
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #ffffff;
+            --muted: #cbd5e1;
+            --subtle: #94a3b8;
+            --divider: #334155;
+            --accent: #ff6b6b;
+            --accent-bg: rgba(255, 107, 107, 0.12);
+            --warn-bg: rgba(248, 113, 113, 0.12);
+            --warn: #f87171;
+            --shadow: none;
+        }
+    }
+
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+    html {
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+            400 16px/1.65 Manrope,
+            system-ui,
+            -apple-system,
+            "Segoe UI",
+            Roboto,
+            sans-serif;
+    }
+
+    a {
+        color: var(--accent);
+        font-weight: 600;
+        text-underline-offset: 3px;
+    }
+
+    .wrap {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 24px 16px 48px;
+    }
+
+    header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 28px;
+    }
+
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--text);
+        font-weight: 800;
+        font-size: 20px;
+        letter-spacing: -0.01em;
+    }
+
+    .logo-mark {
+        width: 36px;
+        height: 36px;
+        display: block;
+    }
+
+    .lang {
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-decoration: none;
+        color: var(--subtle);
+        padding: 6px 4px;
+    }
+
+    @media (hover: hover) {
+        .lang:hover {
+            color: var(--accent);
+        }
+    }
+
+    .hero {
+        background: var(--gradient);
+        color: #fff;
+        border-radius: 24px;
+        padding: 32px 24px;
+        margin-bottom: 20px;
+    }
+
+    .hero h1 {
+        margin: 0 0 8px;
+        font-size: clamp(26px, 6vw, 36px);
+        line-height: 1.15;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+    }
+
+    .hero p {
+        margin: 0;
+        opacity: 0.92;
+    }
+
+    .card {
+        background: var(--card);
+        border: 1px solid var(--divider);
+        border-radius: 20px;
+        padding: 24px;
+        box-shadow: var(--shadow);
+        margin-bottom: 16px;
+    }
+
+    .card h2 {
+        margin: 0 0 8px;
+        font-size: 19px;
+        font-weight: 800;
+        line-height: 1.3;
+    }
+
+    .card p {
+        margin: 0 0 12px;
+        color: var(--muted);
+    }
+
+    .card ul,
+    .card ol {
+        margin: 0 0 12px;
+        padding-left: 22px;
+        color: var(--muted);
+    }
+
+    .card p:last-child,
+    .card ul:last-child,
+    .card ol:last-child {
+        margin-bottom: 0;
+    }
+
+    .card li {
+        margin-bottom: 6px;
+    }
+
+    .intro {
+        color: var(--muted);
+    }
+
+    .section {
+        padding: 20px 0;
+        border-top: 1px solid var(--divider);
+    }
+
+    .section:first-of-type {
+        border-top: 0;
+        padding-top: 4px;
+    }
+
+    .section:last-child {
+        padding-bottom: 0;
+    }
+
+    .steps {
+        counter-reset: step;
+        list-style: none;
+        padding: 0 !important;
+    }
+
+    .steps li {
+        counter-increment: step;
+        position: relative;
+        padding-left: 44px;
+        margin-bottom: 14px;
+        min-height: 30px;
+    }
+
+    .steps li::before {
+        content: counter(step);
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--accent-bg);
+        color: var(--accent);
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+    }
+
+    kbd {
+        font:
+            700 13px/1 Manrope,
+            monospace;
+        background: var(--accent-bg);
+        color: var(--accent);
+        padding: 3px 7px;
+        border-radius: 6px;
+    }
+
+    .badge {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--accent);
+        background: var(--accent-bg);
+        padding: 4px 10px;
+        border-radius: 999px;
+        margin-bottom: 10px;
+    }
+
+    .note {
+        background: var(--warn-bg);
+        border-radius: 14px;
+        padding: 14px 16px;
+        color: var(--text) !important;
+    }
+
+    .note strong {
+        color: var(--warn);
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: var(--gradient);
+        color: #fff;
+        text-decoration: none;
+        font-weight: 800;
+        padding: 14px 22px;
+        border-radius: 14px;
+        margin-top: 4px;
+        max-width: 100%;
+        text-align: center;
+    }
+
+    .btn:focus-visible,
+    a:focus-visible {
+        outline: 3px solid var(--accent-2);
+        outline-offset: 2px;
+    }
+
+    footer {
+        margin-top: 28px;
+        text-align: center;
+        color: var(--subtle);
+        font-size: 14px;
+    }
+
+    footer nav {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 6px 18px;
+        margin-bottom: 8px;
+    }
+</style>

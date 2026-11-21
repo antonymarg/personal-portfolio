@@ -1,8 +1,11 @@
 ---
-import PageLayout from "@/layouts/PageLayout.astro";
-import HomePage from "@/components/pages/HomePage.astro";
+import XpenceLayout from "@/layouts/XpenceLayout.astro";
+import XpenceHomePage from "@/components/pages/xpence/XpenceHomePage.astro";
+import { getLangFromUrl, useTranslations } from "@/utils/i18n";
+
+const t = useTranslations(getLangFromUrl(Astro.url));
 ---
 
-<PageLayout title="Antonis Margaronis">
-    <HomePage />
-</PageLayout>
+<XpenceLayout title={t("xpence.home.meta.title")} description={t("xpence.home.meta.description")}>
+    <XpenceHomePage />
+</XpenceLayout>

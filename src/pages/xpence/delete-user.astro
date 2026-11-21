@@ -1,0 +1,11 @@
+---
+import XpenceLayout from "@/layouts/XpenceLayout.astro";
+import XpenceDeleteUserPage from "@/components/pages/xpence/XpenceDeleteUserPage.astro";
+import { getLangFromUrl, useTranslations } from "@/utils/i18n";
+
+const t = useTranslations(getLangFromUrl(Astro.url));
+---
+
+<XpenceLayout title={t("xpence.delete.meta.title")} description={t("xpence.delete.meta.description")}>
+    <XpenceDeleteUserPage />
+</XpenceLayout>
