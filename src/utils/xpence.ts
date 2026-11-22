@@ -4,7 +4,7 @@ import type { Lang } from "@/utils/i18n";
 export const XPENCE_ROUTES = {
     home: "/xpence",
     privacy: "/xpence/privacy",
-    deleteUser: "/xpence/deleteUser",
+    deleteUser: "/xpence/delete-user                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              ser",
 } as const;
 
 export const XPENCE_PLAY_BADGE_SRC: Record<Lang, string> = {
@@ -16,7 +16,7 @@ export const mailto = (subject?: string, body?: string): string => {
     const params = new URLSearchParams();
     if (subject) params.set("subject", subject);
     if (body) params.set("body", body);
-    // URLSearchParams encodes spaces as "+", which mail clients show literally.
+    // URLSearchParams encodes spaces as "+", which mail clients show literally
     const query = params.toString().replace(/\+/g, "%20");
     return `mailto:${CONTACT_EMAIL}${query ? `?${query}` : ""}`;
 };
