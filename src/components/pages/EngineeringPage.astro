@@ -20,6 +20,7 @@ import {
     XPENCE_GITHUB_URL,
     SITE_REPO_URL,
 } from "@/utils/constants";
+import PlayBadge from "../PlayBadge.astro";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -68,7 +69,6 @@ const ledger = [
         value: t("engineering.beyond.coaching.value"),
     },
     {
-        // TODO: link to the Talks section once that route exists.
         label: t("engineering.beyond.talks.label"),
         value: t("engineering.beyond.talks.value"),
     },
@@ -110,7 +110,6 @@ const ledger = [
                 </div>
             </div>
             <div class="hero-illustration">
-                <!-- Designer illustration goes in the slot. Decorative: alt="" or aria-hidden. -->
                 <IllustrationSlot />
             </div>
         </div>
@@ -149,7 +148,6 @@ const ledger = [
             <ul class="project-list" role="list">
                 <li>
                     <Card>
-                        <!-- TODO: replace with an xpence screenshot: <img src=... alt="[NEEDED: describe the screen]" width height loading="lazy">. -->
                         <div class="screenshot" aria-hidden="true"></div>
                         <h3>{t("engineering.projects.xpence.title")}</h3>
                         <p>{t("engineering.projects.xpence.description")}</p>
@@ -170,28 +168,15 @@ const ledger = [
                         </p>
                         {(XPENCE_PLAY_URL || XPENCE_GITHUB_URL) && (
                             <div class="actions card-actions">
-                                {XPENCE_PLAY_URL && (
-                                    <Button
-                                        variant="outline"
-                                        href={XPENCE_PLAY_URL}
-                                        external
-                                    >
-                                        {t("engineering.projects.xpence.play")}
-                                    </Button>
-                                )}
+                                {XPENCE_PLAY_URL && <PlayBadge />}
                                 {XPENCE_GITHUB_URL && (
                                     <Button
-                                        variant="ghost"
-                                        href={XPENCE_GITHUB_URL}
+                                        variant="outline"
+                                        href={SITE_REPO_URL}
                                         external
-                                        label={t(
-                                            "engineering.projects.xpence.githubLabel",
-                                        )}
                                     >
                                         <GithubIcon />
-                                        {t(
-                                            "engineering.projects.xpence.github",
-                                        )}
+                                        {t("engineering.projects.code")}
                                     </Button>
                                 )}
                             </div>
@@ -219,7 +204,7 @@ const ledger = [
                                     external
                                 >
                                     <GithubIcon />
-                                    {t("engineering.projects.site.code")}
+                                    {t("engineering.projects.code")}
                                 </Button>
                             </div>
                         )}
