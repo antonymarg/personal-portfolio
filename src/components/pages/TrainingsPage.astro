@@ -32,7 +32,12 @@ const process = ([1, 2, 3, 4, 5] as const).map((n) => ({
     line: t(`trainings.how.s${n}.line`),
 }));
 
-const companyTopics = ([1, 2, 3, 4] as const).map((n) => ({
+const howPrinciples = ([1, 2, 3] as const).map((n) => ({
+    lead: t(`trainings.how.p${n}.lead`),
+    body: t(`trainings.how.p${n}.body`),
+}));
+
+const companyTopics = ([1, 2, 3, 4, 5] as const).map((n) => ({
     name: t(`trainings.offers.companies.t${n}.name`),
     line: t(`trainings.offers.companies.t${n}.line`),
 }));
@@ -46,24 +51,10 @@ const ngoTopics = ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const).map((n) =>
     t(`trainings.offers.ngos.t${n}`),
 );
 
-const quotes = [
-    {
-        text: "Your improv session was beautifully designed and delivered. I honestly believe it was one of the best I've ever attended.",
-        attribution: t("trainings.quotes.q1.attribution"),
-    },
-    {
-        text: "I couldn't believe you've been a trainer for only 3 years; I would easily say 5. It's very clear that you've found a great balance and, most importantly, your own style.",
-        attribution: t("trainings.quotes.q2.attribution"),
-    },
-    {
-        text: "The escalation of learning and how it started from basic concepts on Javascript and we reached currently used practices in react",
-        attribution: t("trainings.quotes.q3.attribution"),
-    },
-    {
-        text: "Learned more about some difficult javascript concepts and can better tackle similar issues at my work",
-        attribution: t("trainings.quotes.q4.attribution"),
-    },
-];
+const quotes = ([1, 2, 3, 4, 5, 6] as const).map((n) => ({
+    text: t(`trainings.quotes.q${n}.text`),
+    attribution: t(`trainings.quotes.q${n}.attribution`),
+}));
 
 const monthYear = new Intl.DateTimeFormat(lang, {
     month: "short",
@@ -120,7 +111,10 @@ const talks = [
 
     <Container>
         <section class="stack" aria-labelledby="story-title">
-            <SectionHeader id="story-title" title={t("trainings.story.title")} />
+            <SectionHeader
+                id="story-title"
+                title={t("trainings.story.title")}
+            />
             <ol class="ledger" role="list">
                 {timeline.map(({ year, text }) => (
                     <li class="ledger-row">
@@ -135,6 +129,13 @@ const talks = [
     <Container>
         <section class="stack" aria-labelledby="how-title">
             <SectionHeader id="how-title" title={t("trainings.how.title")} />
+            <div class="prose">
+                {howPrinciples.map(({ lead, body }) => (
+                    <p>
+                        <strong>{lead}</strong> {body}
+                    </p>
+                ))}
+            </div>
             <ol class="process" role="list">
                 {process.map(({ number, title, line }) => (
                     <li class="process-step">
@@ -155,6 +156,16 @@ const talks = [
                 id="offers-title"
                 title={t("trainings.offers.title")}
             />
+            <div class="prose">
+                <p>
+                    <strong>{t("trainings.offers.intro.lead")}</strong>{" "}
+                    {t("trainings.offers.intro.body")}{" "}
+                    <a class="text-link" href={contactHref}>
+                        {t("trainings.offers.intro.link")}&nbsp;
+                        <span aria-hidden="true">→</span>
+                    </a>
+                </p>
+            </div>
             <ul class="card-grid" role="list">
                 <li>
                     <Card>
@@ -186,9 +197,21 @@ const talks = [
                     <Card>
                         <h3>{t("trainings.offers.technical.title")}</h3>
                         <ul class="technical-list">
-                            {technicalItems.map((item) => <li>{item}</li>)}
+                            {technicalItems.map((item) => (
+                                <li>{item}</li>
+                            ))}
                         </ul>
-                        <TagList items={["JavaScript", "TypeScript", "React"]} />
+                        <figure class="inline-quote">
+                            <blockquote>
+                                <p>{t("trainings.quotes.jsConcepts.text")}</p>
+                            </blockquote>
+                            <figcaption>
+                                {t("trainings.quotes.jsConcepts.attribution")}
+                            </figcaption>
+                        </figure>
+                        <TagList
+                            items={["JavaScript", "TypeScript", "React"]}
+                        />
                     </Card>
                 </li>
             </ul>
@@ -201,17 +224,15 @@ const talks = [
                 id="quotes-title"
                 title={t("trainings.quotes.title")}
             />
-            <ul class="card-grid" role="list">
-                {quotes.map(({ text, attribution }) => (
+            <ul class="card-grid quote-grid" role="list">
+                {quotes.map((quote) => (
                     <li>
                         <Card>
                             <figure class="quote">
-                                <blockquote
-                                    lang={lang !== "en" ? "en" : undefined}
-                                >
-                                    <p>{text}</p>
+                                <blockquote>
+                                    <p>{quote.text}</p>
                                 </blockquote>
-                                <figcaption>{attribution}</figcaption>
+                                <figcaption>{quote.attribution}</figcaption>
                             </figure>
                         </Card>
                     </li>
@@ -382,6 +403,15 @@ const talks = [
         font-variant-numeric: tabular-nums;
     }
 
+    /* Plain paragraphs with a bold lead-in: How I work, What I can run intro */
+
+    .prose {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+        max-width: 65ch;
+    }
+
     /* What I can run */
 
     .card-grid {
@@ -431,6 +461,27 @@ const talks = [
         padding-left: 1.25rem;
     }
 
+    /* Quote inside the technical card: inline, not a card in a card */
+
+    .inline-quote {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-1);
+        margin: 0;
+        padding-left: var(--space-3);
+        border-left: 1px solid var(--line);
+        line-height: var(--lh-snug);
+    }
+
+    .inline-quote blockquote {
+        margin: 0;
+    }
+
+    .inline-quote figcaption {
+        color: var(--text-muted);
+        font-size: var(--fs-small);
+    }
+
     .card-link {
         align-self: flex-start;
         margin-top: auto;
@@ -438,6 +489,13 @@ const talks = [
     }
 
     /* Testimonials: static, attribution pinned to the card bottom */
+
+    /* Three per row on desktop. */
+    .quote-grid {
+        @media (min-width: 768px) {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
 
     .quote {
         display: flex;
@@ -456,9 +514,6 @@ const talks = [
     }
 
     .quote figcaption {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-1);
         margin-top: auto;
         padding-top: var(--space-3);
         border-top: 1px solid var(--line);

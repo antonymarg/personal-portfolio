@@ -74,6 +74,7 @@ Home has two paths: “Pick the laptop” goes to Engineering, “Pick the flipc
 • Keep humor light and one step removed from the main message. If a joke could cost credibility with a hiring manager, cut it.
 • Write copy that is concrete, warm, and short. Avoid buzzword filler.
 • Give code in Astro and TypeScript that matches the existing project conventions. Ask to see the relevant files rather than guessing structure.
+• Keep the code simple: it is part of the pitch (Engineering principle 01: if a teammate or an AI agent can't follow it, it's too complicated). All copy, quotes included, goes through t() keys in translations.json; no second translation system (per-language objects, pick() helpers). Only live content goes in src: never add status, featured or order flags, filter/sort pipelines, or spare and pending items. Content that isn't live (spare or pending quotes, drafts, open questions) stays out of the codebase.
 • Don't reopen settled design decisions (shape, type, colour, interaction states) unless a request clearly conflicts with them, and then say so.
 • Ask at most a few focused questions at a time.
 
