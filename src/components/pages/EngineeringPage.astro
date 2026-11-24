@@ -7,10 +7,9 @@ import {
 import Button from "@/components/Button.astro";
 import Card from "@/components/Card.astro";
 import Container from "@/components/Container.astro";
-import IllustrationSlot from "@/components/IllustrationSlot.astro";
-import PageHeader from "@/components/PageHeader.astro";
+import PageHero from "@/components/PageHero.astro";
 import SectionHeader from "@/components/SectionHeader.astro";
-import Tag from "@/components/Tag.astro";
+import TagList from "@/components/TagList.astro";
 import GithubIcon from "@/components/icons/GithubIcon.astro";
 import {
     GITHUB_URL,
@@ -90,34 +89,26 @@ const ledger = [
 
 <div class="engineering">
     <Container>
-        <div class="hero">
-            <div class="hero-text">
-                <PageHeader
-                    eyebrow={t("engineering.eyebrow")}
-                    title={t("engineering.title")}
-                    lede={t("engineering.lede")}
-                />
-                <div class="actions">
-                    <Button href={CV_URL} download>
-                        {t("engineering.actions.cv")}
-                    </Button>
-                    <Button variant="ghost" href={LINKEDIN_URL} external>
-                        {t("engineering.actions.linkedin")}
-                    </Button>
-                    <Button
-                        variant="ghost"
-                        href={GITHUB_URL}
-                        external
-                        label={t("engineering.actions.github")}
-                    >
-                        <GithubIcon />
-                    </Button>
-                </div>
-            </div>
-            <div class="hero-illustration">
-                <IllustrationSlot />
-            </div>
-        </div>
+        <PageHero
+            eyebrow={t("engineering.eyebrow")}
+            title={t("engineering.title")}
+            lede={t("engineering.lede")}
+        >
+            <Button href={CV_URL} download>
+                {t("engineering.actions.cv")}
+            </Button>
+            <Button variant="ghost" href={LINKEDIN_URL} external>
+                {t("engineering.actions.linkedin")}
+            </Button>
+            <Button
+                variant="ghost"
+                href={GITHUB_URL}
+                external
+                label={t("engineering.actions.github")}
+            >
+                <GithubIcon />
+            </Button>
+        </PageHero>
     </Container>
 
     <Container>
@@ -171,15 +162,7 @@ const ledger = [
                                 {t("engineering.projects.xpence.more")}
                             </a>
                         </p>
-                        <ul class="tag-list" role="list">
-                            {["React Native", "Expo", "Supabase"].map(
-                                (item) => (
-                                    <li>
-                                        <Tag>{item}</Tag>
-                                    </li>
-                                ),
-                            )}
-                        </ul>
+                        <TagList items={["React Native", "Expo", "Supabase"]} />
                         {(XPENCE_PLAY_URL || XPENCE_GITHUB_URL) && (
                             <div class="actions card-actions">
                                 {XPENCE_PLAY_URL && <PlayBadge />}
@@ -207,13 +190,7 @@ const ledger = [
                         />
                         <h3>{t("engineering.projects.site.title")}</h3>
                         <p>{t("engineering.projects.site.description")}</p>
-                        <ul class="tag-list" role="list">
-                            {["Astro", "TypeScript"].map((item) => (
-                                <li>
-                                    <Tag>{item}</Tag>
-                                </li>
-                            ))}
-                        </ul>
+                        <TagList items={["Astro", "TypeScript"]} />
                         {SITE_REPO_URL && (
                             <div class="actions card-actions">
                                 <Button
@@ -244,13 +221,7 @@ const ledger = [
                         <div class="toolkit-row">
                             <dt class="eyebrow muted-label">{label}</dt>
                             <dd>
-                                <ul class="tag-list" role="list">
-                                    {items.map((item) => (
-                                        <li>
-                                            <Tag>{item}</Tag>
-                                        </li>
-                                    ))}
-                                </ul>
+                                <TagList items={items} />
                             </dd>
                         </div>
                     ))}
@@ -319,24 +290,6 @@ const ledger = [
         flex-wrap: wrap;
         align-items: center;
         gap: var(--space-3);
-    }
-
-    /* Hero */
-
-    .hero {
-        display: grid;
-        gap: var(--space-5);
-
-        @media (min-width: 768px) {
-            grid-template-columns: 1fr 1fr;
-            align-items: center;
-        }
-    }
-
-    .hero-text {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-4);
     }
 
     /* How I work */
@@ -413,12 +366,6 @@ const ledger = [
         object-fit: contain;
     }
 
-    .tag-list {
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--space-2);
-    }
-
     /* Bottom-aligns the buttons across both cards. */
     .card-actions {
         margin-top: auto;
@@ -484,23 +431,6 @@ const ledger = [
     .ledger dd {
         max-width: 60ch;
         line-height: var(--lh-snug);
-    }
-
-    .text-link {
-        color: var(--link);
-        text-decoration: underline;
-        text-underline-offset: 0.2em;
-        transition: color var(--duration) var(--ease);
-    }
-
-    .text-link:focus-visible {
-        color: var(--primary);
-    }
-
-    @media (hover: hover) {
-        .text-link:hover {
-            color: var(--primary);
-        }
     }
 
     /* Closing */

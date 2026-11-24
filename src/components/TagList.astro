@@ -1,0 +1,27 @@
+---
+import Tag from "@/components/Tag.astro";
+
+interface Props {
+    items: readonly string[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="tag-list" role="list">
+    {
+        items.map((item) => (
+            <li>
+                <Tag>{item}</Tag>
+            </li>
+        ))
+    }
+</ul>
+
+<style>
+    .tag-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+    }
+</style>

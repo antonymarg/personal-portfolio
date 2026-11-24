@@ -27,7 +27,7 @@ Professional first, funny second. Humor is seasoning, never the meal.
 • Volunteering: EESTEC, which is where he discovered non-formal education.
 • Located in Athens, Greece.
 • Talks: JavaScript trainings; a talk on personalities at work based on the book Surrounded by Idiots; a talk on code quality and the boy scout principle. Some may have video.
-• Training track record (aggregate only): about 38 logged deliveries since 2023. Soft skills (group dynamics, leadership, creativity, communication, conflict management, project management), trainer skills (Youth Trainers Academy 2025), and hard skills (a 3-day React series at Learning Actors in 2025). Sessions in Greek and English.
+• Training track record (aggregate only): 40+ sessions since 2023 (confirmed by Antonis). Soft skills (group dynamics, leadership, creativity, communication, conflict management, project management), trainer skills (Youth Trainers Academy 2025), and hard skills (a six-day JavaScript and React workshop at Learning Actors in 2025, co-delivered: Antonis delivered the three React days). Sessions in Greek and English.
 • Resolved conflicts: the résumé and LinkedIn disagreed on two start dates, and Antonis confirmed the LinkedIn dates (Instructor: Jan 2024; dropit: May 2021). The official title is Senior Frontend Engineer, used everywhere, and Antonis has been Senior since April 2025 (confirmed by him). Never imply Senior before April 2025. The résumé's “Front-end Engineer” should be updated to match.
 
 5. Content rules

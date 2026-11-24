@@ -1,8 +1,14 @@
 ---
 import PageLayout from "@/layouts/PageLayout.astro";
+import { getLangFromUrl, useTranslations } from "@/utils/i18n";
 import AboutPage from "@/components/pages/AboutPage.astro";
+
+const t = useTranslations(getLangFromUrl(Astro.url));
 ---
 
-<PageLayout title="Antonis Margaronis">
+<PageLayout
+	title={t("about.meta.title")}
+	description={t("about.meta.description")}
+>
 	<AboutPage />
 </PageLayout>

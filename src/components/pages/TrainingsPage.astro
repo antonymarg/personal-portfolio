@@ -7,10 +7,9 @@ import {
 import Button from "@/components/Button.astro";
 import Card from "@/components/Card.astro";
 import Container from "@/components/Container.astro";
-import IllustrationSlot from "@/components/IllustrationSlot.astro";
-import PageHeader from "@/components/PageHeader.astro";
+import PageHero from "@/components/PageHero.astro";
 import SectionHeader from "@/components/SectionHeader.astro";
-import Tag from "@/components/Tag.astro";
+import TagList from "@/components/TagList.astro";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -26,8 +25,6 @@ const stats = [
 const timeline = ([2018, 2020, 2022, 2023, 2024, 2025] as const).map(
     (year) => ({ year, text: t(`trainings.story.${year}`) }),
 );
-
-const whyPoints = ([1, 2, 3] as const).map((n) => t(`trainings.why.p${n}`));
 
 const process = ([1, 2, 3, 4, 5] as const).map((n) => ({
     number: String(n).padStart(2, "0"),
@@ -95,22 +92,14 @@ const talks = [
 
 <div class="trainings">
     <Container>
-        <div class="hero">
-            <div class="hero-text">
-                <PageHeader
-                    eyebrow={t("trainings.eyebrow")}
-                    title={t("trainings.title")}
-                    lede={t("trainings.lede")}
-                    subtitle={t("trainings.subtitle")}
-                />
-                <div class="actions">
-                    <Button href={contactHref}>{t("trainings.cta")}</Button>
-                </div>
-            </div>
-            <div class="hero-illustration" aria-hidden="true">
-                <IllustrationSlot />
-            </div>
-        </div>
+        <PageHero
+            eyebrow={t("trainings.eyebrow")}
+            title={t("trainings.title")}
+            lede={t("trainings.lede")}
+            subtitle={t("trainings.subtitle")}
+        >
+            <Button href={contactHref}>{t("trainings.cta")}</Button>
+        </PageHero>
     </Container>
 
     <Container>
@@ -130,52 +119,33 @@ const talks = [
     </Container>
 
     <Container>
-        <section class="story" aria-labelledby="story-title">
-            <div class="story-timeline">
-                <SectionHeader
-                    id="story-title"
-                    title={t("trainings.story.title")}
-                />
-                <ol class="ledger" role="list">
-                    {timeline.map(({ year, text }) => (
-                        <li class="ledger-row">
-                            <span class="ledger-label year">{year}</span>
-                            <p>{text}</p>
-                        </li>
-                    ))}
-                </ol>
-            </div>
-            <div class="why">
-                <h3>{t("trainings.why.title")}</h3>
-                <ol class="why-points">
-                    {whyPoints.map((point) => (
-                        <li>{point}</li>
-                    ))}
-                </ol>
-            </div>
+        <section class="stack" aria-labelledby="story-title">
+            <SectionHeader id="story-title" title={t("trainings.story.title")} />
+            <ol class="ledger" role="list">
+                {timeline.map(({ year, text }) => (
+                    <li class="ledger-row">
+                        <span class="year">{year}</span>
+                        <p>{text}</p>
+                    </li>
+                ))}
+            </ol>
         </section>
     </Container>
 
     <Container>
         <section class="stack" aria-labelledby="how-title">
             <SectionHeader id="how-title" title={t("trainings.how.title")} />
-            <div class="subsection">
-                <h3>{t("trainings.how.process")}</h3>
-                <ol class="process" role="list">
-                    {process.map(({ number, title, line }) => (
-                        <li class="process-step">
-                            <span
-                                class="eyebrow step-number"
-                                aria-hidden="true"
-                            >
-                                {number}
-                            </span>
-                            <h4>{title}</h4>
-                            <p>{line}</p>
-                        </li>
-                    ))}
-                </ol>
-            </div>
+            <ol class="process" role="list">
+                {process.map(({ number, title, line }) => (
+                    <li class="process-step">
+                        <span class="eyebrow step-number" aria-hidden="true">
+                            {number}
+                        </span>
+                        <h3>{title}</h3>
+                        <p>{line}</p>
+                    </li>
+                ))}
+            </ol>
         </section>
     </Container>
 
@@ -200,26 +170,6 @@ const talks = [
                                 </div>
                             ))}
                         </dl>
-                        <div class="technical">
-                            <h4>{t("trainings.offers.technical.title")}</h4>
-                            <ul class="technical-list">
-                                {technicalItems.map((item) => (
-                                    <li>{item}</li>
-                                ))}
-                            </ul>
-                            <ul class="tag-list" role="list">
-                                {["JavaScript", "TypeScript", "React"].map(
-                                    (tag) => (
-                                        <li>
-                                            <Tag>{tag}</Tag>
-                                        </li>
-                                    ),
-                                )}
-                            </ul>
-                            <p class="muted">
-                                {t("trainings.offers.technical.note")}
-                            </p>
-                        </div>
                         <a class="text-link card-link" href="#talks">
                             {t("trainings.offers.talksLink")}
                         </a>
@@ -229,13 +179,16 @@ const talks = [
                     <Card>
                         <h3>{t("trainings.offers.ngos.title")}</h3>
                         <p class="muted">{t("trainings.offers.ngos.intro")}</p>
-                        <ul class="tag-list" role="list">
-                            {ngoTopics.map((topic) => (
-                                <li>
-                                    <Tag>{topic}</Tag>
-                                </li>
-                            ))}
+                        <TagList items={ngoTopics} />
+                    </Card>
+                </li>
+                <li class="full-width">
+                    <Card>
+                        <h3>{t("trainings.offers.technical.title")}</h3>
+                        <ul class="technical-list">
+                            {technicalItems.map((item) => <li>{item}</li>)}
                         </ul>
+                        <TagList items={["JavaScript", "TypeScript", "React"]} />
                     </Card>
                 </li>
             </ul>
@@ -276,7 +229,7 @@ const talks = [
             <ul class="ledger" role="list">
                 {talks.map(({ title, date, label, topic, context }) => (
                     <li class="ledger-row">
-                        <time class="ledger-label year" datetime={date}>
+                        <time class="year" datetime={date}>
                             {label}
                         </time>
                         <div class="talk">
@@ -294,9 +247,7 @@ const talks = [
         <Container>
             <div class="closing">
                 <h2 id="closing-title">{t("trainings.closing.title")}</h2>
-                <div class="actions">
-                    <Button href={contactHref}>{t("trainings.cta")}</Button>
-                </div>
+                <Button href={contactHref}>{t("trainings.cta")}</Button>
             </div>
         </Container>
     </section>
@@ -315,41 +266,11 @@ const talks = [
         }
     }
 
-    .actions {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: var(--space-3);
-    }
-
     .muted {
         color: var(--text-muted);
     }
 
-    .stack,
-    .subsection {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-4);
-    }
-
-    .subsection {
-        gap: var(--space-3);
-    }
-
-    /* Hero (matches Engineering) */
-
-    .hero {
-        display: grid;
-        gap: var(--space-5);
-
-        @media (min-width: 768px) {
-            grid-template-columns: 1fr 1fr;
-            align-items: center;
-        }
-    }
-
-    .hero-text {
+    .stack {
         display: flex;
         flex-direction: column;
         gap: var(--space-4);
@@ -404,7 +325,7 @@ const talks = [
         line-height: var(--lh-snug);
     }
 
-    /* Ledger rows: same language as "Beyond the code" on Engineering */
+    /* Ledger rows: timeline and talks */
 
     .ledger-row {
         display: grid;
@@ -429,45 +350,6 @@ const talks = [
         font-variant-numeric: tabular-nums;
     }
 
-    /* Story */
-
-    .story {
-        display: grid;
-        gap: var(--space-5);
-
-        @media (min-width: 768px) {
-            grid-template-columns: 3fr 2fr;
-            gap: var(--space-6);
-        }
-    }
-
-    .story-timeline {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-4);
-    }
-
-    .why {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-3);
-        max-width: 60ch;
-    }
-
-    .why-points {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-3);
-        margin: 0;
-        padding-left: 1.5rem;
-        line-height: var(--lh-snug);
-    }
-
-    .why-points ::marker {
-        color: var(--text-muted);
-        font-variant-numeric: tabular-nums;
-    }
-
     /* How I work */
 
     .process {
@@ -488,7 +370,7 @@ const talks = [
         line-height: var(--lh-snug);
     }
 
-    .process-step h4 {
+    .process-step h3 {
         font-size: var(--fs-body);
     }
 
@@ -520,10 +402,8 @@ const talks = [
         flex: 1;
     }
 
-    .tag-list {
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--space-2);
+    .full-width {
+        grid-column: 1 / -1;
     }
 
     .topics {
@@ -543,21 +423,6 @@ const talks = [
         color: var(--text-muted);
     }
 
-    .technical {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-3);
-        margin-top: var(--space-2);
-        padding-top: var(--space-3);
-        border-top: 1px solid var(--line);
-        font-size: var(--fs-small);
-        line-height: var(--lh-snug);
-    }
-
-    .technical h4 {
-        font-size: var(--fs-body);
-    }
-
     .technical-list {
         display: flex;
         flex-direction: column;
@@ -570,23 +435,6 @@ const talks = [
         align-self: flex-start;
         margin-top: auto;
         padding-top: var(--space-2);
-    }
-
-    .text-link {
-        color: var(--link);
-        text-decoration: underline;
-        text-underline-offset: 0.2em;
-        transition: color var(--duration) var(--ease);
-    }
-
-    .text-link:focus-visible {
-        color: var(--primary);
-    }
-
-    @media (hover: hover) {
-        .text-link:hover {
-            color: var(--primary);
-        }
     }
 
     /* Testimonials: static, attribution pinned to the card bottom */
@@ -646,6 +494,7 @@ const talks = [
     .closing {
         display: flex;
         flex-direction: column;
+        align-items: flex-start;
         gap: var(--space-4);
 
         @media (min-width: 768px) {

@@ -1,0 +1,55 @@
+---
+import IllustrationSlot from "@/components/IllustrationSlot.astro";
+import PageHeader from "@/components/PageHeader.astro";
+
+// Page header and actions on the left, illustration on the right.
+// The default slot holds the action buttons.
+interface Props {
+    title: string;
+    eyebrow?: string;
+    lede?: string;
+    subtitle?: string;
+}
+
+const { title, eyebrow, lede, subtitle } = Astro.props;
+---
+
+<div class="hero">
+    <div class="hero-text">
+        <PageHeader
+            title={title}
+            eyebrow={eyebrow}
+            lede={lede}
+            subtitle={subtitle}
+        />
+        <div class="actions">
+            <slot />
+        </div>
+    </div>
+    <IllustrationSlot />
+</div>
+
+<style>
+    .hero {
+        display: grid;
+        gap: var(--space-5);
+
+        @media (min-width: 768px) {
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+        }
+    }
+
+    .hero-text {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-4);
+    }
+
+    .actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-3);
+    }
+</style>
