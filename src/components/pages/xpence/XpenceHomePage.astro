@@ -9,9 +9,11 @@ import {
     ShieldCheck,
     Tag,
 } from "@lucide/astro";
+import { Image } from "astro:assets";
 import PlayBadge from "@/components/PlayBadge.astro";
 import { XPENCE_PLAY_URL } from "@/utils/constants";
 import { getLangFromUrl, useTranslations } from "@/utils/i18n";
+import { XPENCE_SCREENSHOTS } from "@/utils/xpence";
 
 const t = useTranslations(getLangFromUrl(Astro.url));
 
@@ -92,6 +94,15 @@ const features = [
         ))}
     </div>
 </div>
+
+<h2 class="section-title">{t("xpence.home.screens.title")}</h2>
+<ul class="screens" role="list">
+    {XPENCE_SCREENSHOTS.map(({ src, alt }) => (
+        <li>
+            <Image src={src} alt={t(alt)} />
+        </li>
+    ))}
+</ul>
 
 <h2 class="section-title">{t("xpence.home.features.title")}</h2>
 <p class="section-sub">{t("xpence.home.features.sub")}</p>
@@ -197,6 +208,30 @@ const features = [
     .section-sub {
         color: var(--muted);
         margin: 0;
+    }
+
+    .screens {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+        margin: 20px 0 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    @media (min-width: 600px) {
+        .screens {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    .screens img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid var(--divider);
+        border-radius: 20px;
+        box-shadow: var(--shadow);
     }
 
     .features {

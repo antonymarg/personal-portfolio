@@ -1,14 +1,661 @@
 ---
+import {
+    getLangFromUrl,
+    useTranslatedPath,
+    useTranslations,
+} from "@/utils/i18n";
+import Button from "@/components/Button.astro";
+import Card from "@/components/Card.astro";
 import Container from "@/components/Container.astro";
+import IllustrationSlot from "@/components/IllustrationSlot.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import SectionHeader from "@/components/SectionHeader.astro";
+import Tag from "@/components/Tag.astro";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+const contactHref = translatePath("/contact");
+
+const stats = [
+    { value: "40+", label: t("trainings.proof.sessions") },
+    { value: "150+", label: t("trainings.proof.hours") },
+    { value: "2", label: t("trainings.proof.languages") },
+];
+
+const timeline = ([2018, 2020, 2022, 2023, 2024, 2025] as const).map(
+    (year) => ({ year, text: t(`trainings.story.${year}`) }),
+);
+
+const whyPoints = ([1, 2, 3] as const).map((n) => t(`trainings.why.p${n}`));
+
+const process = ([1, 2, 3, 4, 5] as const).map((n) => ({
+    number: String(n).padStart(2, "0"),
+    title: t(`trainings.how.s${n}.title`),
+    line: t(`trainings.how.s${n}.line`),
+}));
+
+const companyTopics = ([1, 2, 3, 4] as const).map((n) => ({
+    name: t(`trainings.offers.companies.t${n}.name`),
+    line: t(`trainings.offers.companies.t${n}.line`),
+}));
+
+const technicalItems = [
+    t("trainings.offers.technical.item1"),
+    t("trainings.offers.technical.item2"),
+];
+
+const ngoTopics = ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const).map((n) =>
+    t(`trainings.offers.ngos.t${n}`),
+);
+
+const quotes = [
+    {
+        text: "Your improv session was beautifully designed and delivered. I honestly believe it was one of the best I've ever attended.",
+        attribution: t("trainings.quotes.q1.attribution"),
+    },
+    {
+        text: "I couldn't believe you've been a trainer for only 3 years; I would easily say 5. It's very clear that you've found a great balance and, most importantly, your own style.",
+        attribution: t("trainings.quotes.q2.attribution"),
+    },
+    {
+        text: "The escalation of learning and how it started from basic concepts on Javascript and we reached currently used practices in react",
+        attribution: t("trainings.quotes.q3.attribution"),
+    },
+    {
+        text: "Learned more about some difficult javascript concepts and can better tackle similar issues at my work",
+        attribution: t("trainings.quotes.q4.attribution"),
+    },
+];
+
+const monthYear = new Intl.DateTimeFormat(lang, {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+});
+
+const talks = [
+    {
+        title: "Unlocking Team Personalities",
+        date: "2024-08",
+        topic: t("trainings.talks.t1.topic"),
+        context: t("trainings.talks.t1.context"),
+    },
+    {
+        title: "Scout's Honour: Clean Code Edition",
+        date: "2025-06",
+        topic: t("trainings.talks.t2.topic"),
+        context: t("trainings.talks.t2.context"),
+    },
+].map((talk) => ({
+    ...talk,
+    label: monthYear.format(new Date(`${talk.date}-01T00:00:00Z`)),
+}));
 ---
 
-<Container>
-    <p class="placeholder">Under Construction</p>
-</Container>
+<div class="trainings">
+    <Container>
+        <div class="hero">
+            <div class="hero-text">
+                <PageHeader
+                    eyebrow={t("trainings.eyebrow")}
+                    title={t("trainings.title")}
+                    lede={t("trainings.lede")}
+                    subtitle={t("trainings.subtitle")}
+                />
+                <div class="actions">
+                    <Button href={contactHref}>{t("trainings.cta")}</Button>
+                </div>
+            </div>
+            <div class="hero-illustration" aria-hidden="true">
+                <IllustrationSlot />
+            </div>
+        </div>
+    </Container>
+
+    <Container>
+        <section class="proof" aria-labelledby="proof-title">
+            <h2 id="proof-title" class="visually-hidden">
+                {t("trainings.proof.title")}
+            </h2>
+            <ul class="proof-list" role="list">
+                {stats.map(({ value, label }) => (
+                    <li class="proof-item">
+                        <span class="proof-value">{value}</span>
+                        <span class="proof-label">{label}</span>
+                    </li>
+                ))}
+            </ul>
+        </section>
+    </Container>
+
+    <Container>
+        <section class="story" aria-labelledby="story-title">
+            <div class="story-timeline">
+                <SectionHeader
+                    id="story-title"
+                    title={t("trainings.story.title")}
+                />
+                <ol class="ledger" role="list">
+                    {timeline.map(({ year, text }) => (
+                        <li class="ledger-row">
+                            <span class="ledger-label year">{year}</span>
+                            <p>{text}</p>
+                        </li>
+                    ))}
+                </ol>
+            </div>
+            <div class="why">
+                <h3>{t("trainings.why.title")}</h3>
+                <ol class="why-points">
+                    {whyPoints.map((point) => (
+                        <li>{point}</li>
+                    ))}
+                </ol>
+            </div>
+        </section>
+    </Container>
+
+    <Container>
+        <section class="stack" aria-labelledby="how-title">
+            <SectionHeader id="how-title" title={t("trainings.how.title")} />
+            <div class="subsection">
+                <h3>{t("trainings.how.process")}</h3>
+                <ol class="process" role="list">
+                    {process.map(({ number, title, line }) => (
+                        <li class="process-step">
+                            <span
+                                class="eyebrow step-number"
+                                aria-hidden="true"
+                            >
+                                {number}
+                            </span>
+                            <h4>{title}</h4>
+                            <p>{line}</p>
+                        </li>
+                    ))}
+                </ol>
+            </div>
+        </section>
+    </Container>
+
+    <Container>
+        <section class="stack" aria-labelledby="offers-title">
+            <SectionHeader
+                id="offers-title"
+                title={t("trainings.offers.title")}
+            />
+            <ul class="card-grid" role="list">
+                <li>
+                    <Card>
+                        <h3>{t("trainings.offers.companies.title")}</h3>
+                        <p class="muted">
+                            {t("trainings.offers.companies.intro")}
+                        </p>
+                        <dl class="topics">
+                            {companyTopics.map(({ name, line }) => (
+                                <div class="topic">
+                                    <dt>{name}</dt>
+                                    <dd>{line}</dd>
+                                </div>
+                            ))}
+                        </dl>
+                        <div class="technical">
+                            <h4>{t("trainings.offers.technical.title")}</h4>
+                            <ul class="technical-list">
+                                {technicalItems.map((item) => (
+                                    <li>{item}</li>
+                                ))}
+                            </ul>
+                            <ul class="tag-list" role="list">
+                                {["JavaScript", "TypeScript", "React"].map(
+                                    (tag) => (
+                                        <li>
+                                            <Tag>{tag}</Tag>
+                                        </li>
+                                    ),
+                                )}
+                            </ul>
+                            <p class="muted">
+                                {t("trainings.offers.technical.note")}
+                            </p>
+                        </div>
+                        <a class="text-link card-link" href="#talks">
+                            {t("trainings.offers.talksLink")}
+                        </a>
+                    </Card>
+                </li>
+                <li>
+                    <Card>
+                        <h3>{t("trainings.offers.ngos.title")}</h3>
+                        <p class="muted">{t("trainings.offers.ngos.intro")}</p>
+                        <ul class="tag-list" role="list">
+                            {ngoTopics.map((topic) => (
+                                <li>
+                                    <Tag>{topic}</Tag>
+                                </li>
+                            ))}
+                        </ul>
+                    </Card>
+                </li>
+            </ul>
+        </section>
+    </Container>
+
+    <Container>
+        <section class="stack" aria-labelledby="quotes-title">
+            <SectionHeader
+                id="quotes-title"
+                title={t("trainings.quotes.title")}
+            />
+            <ul class="card-grid" role="list">
+                {quotes.map(({ text, attribution }) => (
+                    <li>
+                        <Card>
+                            <figure class="quote">
+                                <blockquote
+                                    lang={lang !== "en" ? "en" : undefined}
+                                >
+                                    <p>{text}</p>
+                                </blockquote>
+                                <figcaption>{attribution}</figcaption>
+                            </figure>
+                        </Card>
+                    </li>
+                ))}
+            </ul>
+        </section>
+    </Container>
+
+    <Container>
+        <section id="talks" class="stack" aria-labelledby="talks-title">
+            <SectionHeader
+                id="talks-title"
+                title={t("trainings.talks.title")}
+            />
+            <ul class="ledger" role="list">
+                {talks.map(({ title, date, label, topic, context }) => (
+                    <li class="ledger-row">
+                        <time class="ledger-label year" datetime={date}>
+                            {label}
+                        </time>
+                        <div class="talk">
+                            <h3 lang="en">{title}</h3>
+                            <p>{topic}</p>
+                            <p class="muted">{context}</p>
+                        </div>
+                    </li>
+                ))}
+            </ul>
+        </section>
+    </Container>
+
+    <section class="closing-band" aria-labelledby="closing-title">
+        <Container>
+            <div class="closing">
+                <h2 id="closing-title">{t("trainings.closing.title")}</h2>
+                <div class="actions">
+                    <Button href={contactHref}>{t("trainings.cta")}</Button>
+                </div>
+            </div>
+        </Container>
+    </section>
+</div>
 
 <style>
-    .placeholder {
-        padding-block: var(--space-6);
+    .trainings {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-6);
+        padding-top: var(--space-4);
+
+        @media (min-width: 768px) {
+            gap: var(--space-7);
+            padding-top: var(--space-6);
+        }
+    }
+
+    .actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-3);
+    }
+
+    .muted {
         color: var(--text-muted);
+    }
+
+    .stack,
+    .subsection {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-4);
+    }
+
+    .subsection {
+        gap: var(--space-3);
+    }
+
+    /* Hero (matches Engineering) */
+
+    .hero {
+        display: grid;
+        gap: var(--space-5);
+
+        @media (min-width: 768px) {
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+        }
+    }
+
+    .hero-text {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-4);
+    }
+
+    /* Proof strip: static, no hover */
+
+    /* Equal columns for however many cells there are; stacked rows on mobile. */
+    .proof-list {
+        display: grid;
+        border-block: 1px solid var(--border-accent-strong);
+
+        @media (min-width: 768px) {
+            grid-auto-columns: 1fr;
+            grid-auto-flow: column;
+        }
+    }
+
+    .proof-item {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-1);
+        padding: var(--space-4) var(--space-3);
+        border-bottom: 1px solid var(--line);
+
+        @media (min-width: 768px) {
+            padding-inline: var(--space-4);
+            border-bottom: 0;
+        }
+    }
+
+    .proof-item + .proof-item {
+        @media (min-width: 768px) {
+            border-left: 1px solid var(--line);
+        }
+    }
+
+    .proof-item:last-child {
+        border-bottom: 0;
+    }
+
+    .proof-value {
+        font-family: var(--font-heading);
+        font-size: var(--fs-h2);
+        font-weight: var(--fw-bold);
+        line-height: var(--lh-heading);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .proof-label {
+        color: var(--text-muted);
+        line-height: var(--lh-snug);
+    }
+
+    /* Ledger rows: same language as "Beyond the code" on Engineering */
+
+    .ledger-row {
+        display: grid;
+        gap: var(--space-2);
+        padding-block: var(--space-3);
+        border-top: 1px solid var(--line);
+        line-height: var(--lh-snug);
+
+        @media (min-width: 768px) {
+            grid-template-columns: 7rem 1fr;
+            gap: var(--space-4);
+            align-items: baseline;
+        }
+    }
+
+    .ledger-row:last-child {
+        border-bottom: 1px solid var(--line);
+    }
+
+    .year {
+        color: var(--text-muted);
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* Story */
+
+    .story {
+        display: grid;
+        gap: var(--space-5);
+
+        @media (min-width: 768px) {
+            grid-template-columns: 3fr 2fr;
+            gap: var(--space-6);
+        }
+    }
+
+    .story-timeline {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-4);
+    }
+
+    .why {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3);
+        max-width: 60ch;
+    }
+
+    .why-points {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3);
+        margin: 0;
+        padding-left: 1.5rem;
+        line-height: var(--lh-snug);
+    }
+
+    .why-points ::marker {
+        color: var(--text-muted);
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* How I work */
+
+    .process {
+        display: grid;
+        gap: var(--space-3);
+
+        @media (min-width: 768px) {
+            grid-template-columns: repeat(5, 1fr);
+        }
+    }
+
+    .process-step {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-1);
+        padding-top: var(--space-3);
+        border-top: 1px solid var(--line);
+        line-height: var(--lh-snug);
+    }
+
+    .process-step h4 {
+        font-size: var(--fs-body);
+    }
+
+    .process-step p {
+        color: var(--text-muted);
+    }
+
+    .step-number {
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* What I can run */
+
+    .card-grid {
+        display: grid;
+        gap: var(--space-3);
+
+        @media (min-width: 768px) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    .card-grid > li {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .card-grid :global(.card) {
+        flex: 1;
+    }
+
+    .tag-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+    }
+
+    .topics {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+        margin: 0;
+        line-height: var(--lh-snug);
+    }
+
+    .topic dt {
+        font-weight: var(--fw-medium);
+    }
+
+    .topic dd {
+        margin: 0;
+        color: var(--text-muted);
+    }
+
+    .technical {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3);
+        margin-top: var(--space-2);
+        padding-top: var(--space-3);
+        border-top: 1px solid var(--line);
+        font-size: var(--fs-small);
+        line-height: var(--lh-snug);
+    }
+
+    .technical h4 {
+        font-size: var(--fs-body);
+    }
+
+    .technical-list {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+        margin: 0;
+        padding-left: 1.25rem;
+    }
+
+    .card-link {
+        align-self: flex-start;
+        margin-top: auto;
+        padding-top: var(--space-2);
+    }
+
+    .text-link {
+        color: var(--link);
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+        transition: color var(--duration) var(--ease);
+    }
+
+    .text-link:focus-visible {
+        color: var(--primary);
+    }
+
+    @media (hover: hover) {
+        .text-link:hover {
+            color: var(--primary);
+        }
+    }
+
+    /* Testimonials: static, attribution pinned to the card bottom */
+
+    .quote {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: var(--space-3);
+        margin: 0;
+    }
+
+    .quote blockquote {
+        margin: 0;
+        padding-left: var(--space-3);
+        border-left: 2px solid var(--border-accent-strong);
+        font-size: var(--fs-lead);
+        line-height: var(--lh-snug);
+    }
+
+    .quote figcaption {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-1);
+        margin-top: auto;
+        padding-top: var(--space-3);
+        border-top: 1px solid var(--line);
+        color: var(--text-muted);
+        font-size: var(--fs-small);
+        line-height: var(--lh-snug);
+    }
+
+    /* Talks */
+
+    #talks {
+        scroll-margin-top: var(--space-4);
+    }
+
+    .talk {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-1);
+    }
+
+    .talk .muted {
+        font-size: var(--fs-small);
+    }
+
+    /* Closing band */
+
+    .closing-band {
+        padding-block: var(--space-5);
+        border-block: 1px solid var(--line);
+        background-color: var(--surface-color);
+    }
+
+    .closing {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-4);
+
+        @media (min-width: 768px) {
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+        }
+    }
+
+    .closing h2 {
+        max-width: 24ch;
     }
 </style>
