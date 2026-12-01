@@ -28,7 +28,14 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const translatePath = useTranslatedPath(lang);
 
-const empty: ContactValues = { name: "", email: "", topic: "", message: "" };
+// ?topic=training (from the Trainings page) preselects that option.
+const requestedTopic = Astro.url.searchParams.get("topic") ?? "";
+const empty: ContactValues = {
+    name: "",
+    email: "",
+    topic: TOPICS.find((value) => value === requestedTopic) ?? "",
+    message: "",
+};
 const values =
     state.status === "invalid" || state.status === "failed"
         ? state.values

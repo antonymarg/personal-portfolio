@@ -60,7 +60,6 @@ Home has two paths: “Pick the laptop” goes to Engineering, “Pick the flipc
 • Built: Home, Who am I, Engineering, Trainings, Contact (working form), and the XPence microsite, in EN and EL, with per-page titles and meta descriptions. The design system is implemented (tokens, Container, Button, Tag, Card, IllustrationSlot, fonts). Strings live in src/utils/translations.json and are read through t().
 • Greek: every string on Home, About, Engineering, Trainings and Contact was reviewed with Antonis and rewritten in his voice (PR #2). Not yet reviewed with him: the XPence strings and the contact form error messages.
 • Not done: illustrations (waiting for the designer); easter eggs (including the contact “signal” beam); SEO basics (canonical, hreflang and OG tags on PageLayout, sitemap, robots.txt, 404 page, OG image); accessibility and performance pass; a hosted CV (CV_URL is a Google Drive link and the résumé still says “Front-end Engineer”); retake the site screenshot after the illustrations land; confirm the Resend sender and domain records in production.
-• Known gap: the Trainings CTAs link to /contact without preselecting “Training or workshop” (the form does not read ?topic=training).
 • Open design polish: uneven card heights on Who am I, hover glow on static cards.
 
 9. Planned chats (one job each)

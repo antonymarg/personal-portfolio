@@ -14,7 +14,7 @@ import TagList from "@/components/TagList.astro";
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const translatePath = useTranslatedPath(lang);
-const contactHref = translatePath("/contact");
+const contactHref = `${translatePath("/contact")}?topic=training`;
 
 const stats = [
     { value: "40+", label: t("trainings.proof.sessions") },
