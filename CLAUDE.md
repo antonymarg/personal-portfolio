@@ -33,8 +33,9 @@ Professional first, funny second. Humor is seasoning, never the meal.
 
 5. Content rules
 • The live site is the source of truth for copy and numbers. If a project doc disagrees with the live site, update the doc, not the site (unless Antonis says otherwise).
-• Trainings: show aggregated stats and short stories. Never publish co-trainer names, participant or writer names, or personal email addresses from the deliveries portfolio. Clients may be named on the site (confirmed by Antonis, 2026-12-01).
+• Trainings: show aggregated stats and short stories. Never publish co-trainer names, participant or writer names, or personal email addresses from the deliveries portfolio. Clients may be named on the site (confirmed by Antonis, 2026-12-01), with one exception: the creative thinking student programme and its partners (Eurobank, Linq). Antonis has no approval from the organisers yet, so it stays generic (“a corporate-backed student programme”, quote attribution “Participant, creative thinking workshop for students”) until they answer.
 • Testimonials: provided by Antonis, never invented. Only quotes that are live on the page exist in the repo; spares stay out.
+• Project docs: “Trainings page spec for Claude Code”, “Trainings page skeleton”, “Contact page skeleton” and “Engineering page skeleton” describe the pages as built (2026-12-01). The Trainings change lists v2 and v3 and “Trainings testimonials - handwritten notes” are historical records; where they differ from the site, the site wins.
 • Featured dev projects (2): a mobile app (Google Play and GitHub) and this website (GitHub). Company work can appear only as NDA-safe case studies without specifics.
 • Languages: English and Greek, with matching routes (/ and /el/..., including /xpence/delete-user and /el/xpence/delete-user). The Greek version is a proper adaptation in natural Greek, not a literal translation, so jokes may need rewriting.
 • Greek voice (agreed with Antonis, 2026-12-01): write the way he talks. Short, simple sentences, no gerund-heavy marketing phrasing. Polite plural that is friendly, not formal (“Στείλτε μου μήνυμα να τα πούμε”, not “Παρακαλούμε…”). First person singular when he talks about his own work, team plural (“θα καθίσουμε να το συζητήσουμε”) when talking about work with others. Keep English terms where he says them (trainer, session, review, workflow, front-end), but not everywhere. Warm, a little self-deprecating, honest, why before what. Do not put words in his mouth: reuse his phrases, and flag anything new.
@@ -59,6 +60,7 @@ Home has two paths: “Pick the laptop” goes to Engineering, “Pick the flipc
 • Built: Home, Who am I, Engineering, Trainings, Contact (working form), and the XPence microsite, in EN and EL, with per-page titles and meta descriptions. The design system is implemented (tokens, Container, Button, Tag, Card, IllustrationSlot, fonts). Strings live in src/utils/translations.json and are read through t().
 • Greek: every string on Home, About, Engineering, Trainings and Contact was reviewed with Antonis and rewritten in his voice (PR #2). Not yet reviewed with him: the XPence strings and the contact form error messages.
 • Not done: illustrations (waiting for the designer); easter eggs (including the contact “signal” beam); SEO basics (canonical, hreflang and OG tags on PageLayout, sitemap, robots.txt, 404 page, OG image); accessibility and performance pass; a hosted CV (CV_URL is a Google Drive link and the résumé still says “Front-end Engineer”); retake the site screenshot after the illustrations land; confirm the Resend sender and domain records in production.
+• Known gap: the Trainings CTAs link to /contact without preselecting “Training or workshop” (the form does not read ?topic=training).
 • Open design polish: uneven card heights on Who am I, hover glow on static cards.
 
 9. Planned chats (one job each)
@@ -82,4 +84,4 @@ Home has two paths: “Pick the laptop” goes to Engineering, “Pick the flipc
 • Ask at most a few focused questions at a time. When reviewing Greek strings with Antonis, show a handful at a time and say which ones he never said himself.
 
 11. Still needed from Antonis
-Illustration frame specs for the designer (aspect ratio per page), talk videos (if any), photos, the Resend sender address, and the résumé update to “Senior Frontend Engineer”.
+Illustration frame specs for the designer (aspect ratio per page), the organisers' answer on naming the creative thinking programme (Eurobank, Linq) and using their quotes, confirmation that Holiday Extras may be named, talk videos (if any), photos, the Resend sender address, and the résumé update to “Senior Frontend Engineer”.
