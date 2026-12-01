@@ -31,7 +31,7 @@ Professional first, funny second. Humor is seasoning, never the meal.
 • Resolved conflicts: the résumé and LinkedIn disagreed on two start dates, and Antonis confirmed the LinkedIn dates (Instructor: Jan 2024; dropit: May 2021). The official title is Senior Frontend Engineer, used everywhere, and Antonis has been Senior since April 2025 (confirmed by him). Never imply Senior before April 2025. The résumé's “Front-end Engineer” should be updated to match.
 
 5. Content rules
-• Trainings: show aggregated stats and short stories. Never publish co-trainer names or personal email addresses from the deliveries portfolio. Antonis prefers not to name clients: describe them generically (for example, “a global pharma company”) and let the work speak.
+• Trainings: show aggregated stats and short stories. Never publish co-trainer names or personal email addresses from the deliveries portfolio. Clients may be named on the site (confirmed by Antonis, 2026-12-01). Participant and writer names stay out.
 • Testimonials: will be provided by Antonis. Never invent testimonials, quotes, metrics, or project details.
 • Featured dev projects (2): a mobile app (Google Play and GitHub) and this website (GitHub). Company work can appear only as NDA-safe case studies without specifics.
 • Languages: English and Greek, with matching routes (/ and /el/...). The Greek version is a proper adaptation in natural Greek, not a literal translation, so jokes may need rewriting.
