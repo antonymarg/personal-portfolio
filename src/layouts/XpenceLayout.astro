@@ -4,10 +4,12 @@ import "@fontsource/manrope/600.css";
 import "@fontsource/manrope/700.css";
 import "@fontsource/manrope/800.css";
 import XpenceLogo from "@/components/xpence/XpenceLogo.astro";
+import HeadLinks from "@/components/HeadLinks.astro";
 import { CONTACT_EMAIL } from "@/utils/constants";
 import {
     getLangFromUrl,
     languages,
+    stripLang,
     useTranslatedPath,
     useTranslations,
     type Lang,
@@ -25,11 +27,7 @@ const t = useTranslations(lang);
 const translatePath = useTranslatedPath(lang);
 const year = new Date().getFullYear();
 
-const basePath = Astro.url.pathname.replace(/^\/el(?=\/|$)/, "") || "/";
-const langLinks = (Object.keys(languages) as Lang[]).map((code) => ({
-    code,
-    href: translatePath(basePath, code),
-}));
+const basePath = stripLang(Astro.url.pathname);
 const targetLang: Lang = lang === "en" ? "el" : "en";
 ---
 
@@ -42,13 +40,7 @@ const targetLang: Lang = lang === "en" ? "el" : "en";
         <link rel="icon" type="image/svg+xml" href="/xpence/favicon.svg" />
         <title>{title}</title>
         <meta name="description" content={description} />
-        {langLinks.map((l) => (
-            <link
-                rel="alternate"
-                hreflang={l.code}
-                href={new URL(l.href, Astro.site ?? Astro.url).href}
-            />
-        ))}
+        <HeadLinks />
     </head>
     <body>
         <div class="wrap">

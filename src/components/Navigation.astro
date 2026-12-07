@@ -4,6 +4,7 @@ import Container from "@/components/Container.astro";
 import Logo from "@/components/Logo.astro";
 import {
     getLangFromUrl,
+    stripLang,
     useTranslations,
     useTranslatedPath,
 } from "@/utils/i18n";
@@ -20,15 +21,10 @@ const navLinks = [
     { nameKey: "nav.contact", path: "/contact" },
 ] as const;
 
-const normalizePath = (path: string) =>
-    path === "/" ? "/" : path.replace(/\/$/, "");
-const currentPath = normalizePath(Astro.url.pathname);
+const currentPath = Astro.url.pathname;
 
 const targetLang = lang === "en" ? "el" : "en";
-const toggleLangPath = translatePath(
-    lang === "el" ? currentPath.replace(/^\/el/, "") || "/" : currentPath,
-    targetLang,
-);
+const toggleLangPath = translatePath(stripLang(currentPath), targetLang);
 ---
 
 <header class="site-header">
@@ -42,7 +38,7 @@ const toggleLangPath = translatePath(
                 {
                     navLinks.map((link) => {
                         const targetPath = translatePath(link.path);
-                        const isActive = normalizePath(targetPath) === currentPath;
+                        const isActive = targetPath === currentPath;
                         return (
                             <li>
                                 <a
@@ -80,8 +76,7 @@ const toggleLangPath = translatePath(
                 {
                     navLinks.map((link) => {
                         const targetPath = translatePath(link.path);
-                        const isActive =
-                            normalizePath(targetPath) === currentPath;
+                        const isActive = targetPath === currentPath;
                         return (
                             <li>
                                 <a

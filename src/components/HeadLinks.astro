@@ -1,0 +1,20 @@
+---
+import {
+    getLangFromUrl,
+    languages,
+    stripLang,
+    useTranslatedPath,
+    type Lang,
+} from "@/utils/i18n";
+
+const translatePath = useTranslatedPath(getLangFromUrl(Astro.url));
+const basePath = stripLang(Astro.url.pathname);
+const absolute = (lang: Lang) =>
+    new URL(translatePath(basePath, lang), Astro.site).href;
+---
+
+<link rel="canonical" href={absolute(getLangFromUrl(Astro.url))} />
+{(Object.keys(languages) as Lang[]).map((lang) => (
+    <link rel="alternate" hreflang={lang} href={absolute(lang)} />
+))}
+<link rel="alternate" hreflang="x-default" href={absolute("en")} />

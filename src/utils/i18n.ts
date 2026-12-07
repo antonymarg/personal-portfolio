@@ -23,14 +23,14 @@ export function useTranslations(lang: Lang) {
     };
 }
 
-// Generate localized path helper (e.g. '/engineering' -> '/el/engineering')
+export function stripLang(pathname: string): string {
+    return pathname.replace(/^\/el(?=\/|$)/, '') || '/';
+}
+
 export function useTranslatedPath(lang: Lang) {
     return function translatePath(path: string, targetLang: Lang = lang): string {
-        const cleanPath = path === '/' ? '' : path.replace(/\/$/, '');
-
-        if (targetLang === defaultLang) {
-            return cleanPath || '/';
-        }
-        return `/${targetLang}${cleanPath}`;
+        const cleanPath = path.replace(/^\/|\/$/g, '');
+        const prefix = targetLang === defaultLang ? '' : `/${targetLang}`;
+        return `${prefix}/${cleanPath ? `${cleanPath}/` : ''}`;
     };
 }

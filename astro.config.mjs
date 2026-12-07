@@ -1,9 +1,11 @@
 import { defineConfig, envField } from 'astro/config';
 import icon from "astro-icon";
 import netlify from "@astrojs/netlify";
+import sitemap from "@astrojs/sitemap";
 
 export default defineConfig({
     site: 'https://antonismargaronis.com',
+    trailingSlash: 'always',
     adapter: netlify({ devFeatures: { edgeFunctions: false } }),
     i18n: {
         defaultLocale: 'en',
@@ -19,5 +21,10 @@ export default defineConfig({
             CONTACT_TO: envField.string({ context: 'server', access: 'secret', default: 'contact@antonismargaronis.com' }),
         },
     },
-    integrations: [icon()],
+    integrations: [
+        icon(),
+        sitemap({
+            i18n: { defaultLocale: 'en', locales: { en: 'en', el: 'el' } },
+        }),
+    ],
 });
