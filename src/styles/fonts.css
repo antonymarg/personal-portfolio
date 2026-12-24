@@ -1,26 +1,14 @@
 /* Logo */
 @import "@fontsource/space-grotesk/700.css";
 
-/* Greek pages, and the fallback for anything Federo or Marcellus lacks */
+/* English pages: headings, then text */
+@import "@fontsource/josefin-sans/700.css";
+@import "@fontsource/outfit/400.css";
+@import "@fontsource/outfit/500.css";
+@import "@fontsource/outfit/700.css";
+
+/* Greek pages, and Greek words on English pages */
 @import "@fontsource/ibm-plex-sans/400.css";
 @import "@fontsource/ibm-plex-sans/500.css";
 @import "@fontsource/ibm-plex-sans/700.css";
 @import "@fontsource/ibm-plex-sans/400-italic.css";
-
-/*
- * English pages. Both fonts come in one weight and run small,
- * so size-adjust brings them level with Plex Sans.
- */
-@font-face {
-    font-family: "Federo";
-    font-display: swap;
-    size-adjust: 106%;
-    src: url("@fontsource/federo/files/federo-latin-400-normal.woff2") format("woff2");
-}
-
-@font-face {
-    font-family: "Marcellus";
-    font-display: swap;
-    size-adjust: 106%;
-    src: url("@fontsource/marcellus/files/marcellus-latin-400-normal.woff2") format("woff2");
-}

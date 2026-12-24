@@ -6,10 +6,10 @@ From the design review chat. **Decided** means Antonis confirmed it. **Proposed*
  
 - Professional first, funny second. Gotham is a mood, not a mascot: the Batman layer stays at dial (a), with no DC assets. **Decided**
 - Sharp and angular, with one signature shape: a single chamfered corner. **Decided**
-- No classic serif type: serif headings were tested and rejected as dated for an engineer. English pages use art deco faces with flared strokes instead (section 4). **Decided**
+- Sans-serif type only. Serif headings were tested and rejected as dated for an engineer, and flared faces (Federo, Marcellus) as too fantasy. **Decided**
 - Dark mode only, no theme toggle. **Decided**
 - Gold is light, not paint: use it for emphasis, hairlines, glow and primary actions, roughly 5% of any screen. **Proposed**
-- Drama comes from scale contrast, tracking, light, shape and the art deco headings, never from extra decoration.
+- Drama comes from scale contrast, tracking, light, shape and the art deco capitals in headings, never from extra decoration.
 ## 2. Colour
  
 Values verified in global.css:
@@ -48,13 +48,13 @@ To verify: the Home screenshot looked greyer than the other pages, so confirm th
 - Borders are 1px hairlines in --line, with an accent border for emphasis.
 ## 4. Typography
  
-**Decided (2026-12-24):** Federo for headings and Marcellus for all other text on English pages, buttons and menu included. IBM Plex Sans for everything on Greek pages. The logo stays in Space Grotesk on both.
+**Decided (2026-12-24):** On English pages, Josefin Sans 700 in capitals for headings and Outfit for all other text, buttons and menu included. IBM Plex Sans for everything on Greek pages. The logo stays in Space Grotesk on both.
  
-- Greek: Federo and Marcellus have no Greek glyphs, so `:root:lang(el)` switches both font tokens to IBM Plex Sans. That way a Latin word inside a Greek heading matches the rest of it.
-- Weights: Federo and Marcellus have one weight, 400. `font-synthesis-weight: none` on body stops the browser from faking a bold, so on English pages emphasis comes from size and colour, not weight. Both carry a 106% size-adjust to sit level with Plex Sans. Plex Sans 400, 500 and 700, plus italic 400 for the subtitle jokes. Space Grotesk 700 for the logo only.
+- Greek: Josefin Sans and Outfit have no Greek glyphs, so `:root:lang(el)` switches both font tokens to IBM Plex Sans. That way a Latin word inside a Greek heading matches the rest of it. Greek headings are not in capitals.
+- Weights: Josefin Sans 700. Outfit 400, 500 and 700. Plex Sans 400, 500 and 700, plus italic 400 for the subtitle jokes (Outfit has no italic, so the browser slants it). Space Grotesk 700 for the logo only.
 - Eyebrows and labels: small uppercase text, tracked at about 0.12em, around 0.75rem, in gold or muted. They replace the large gold card titles. Keep the lang attribute correct so Greek uppercase handles accents properly.
 - Scale: one definition site-wide, using clamp tokens. Display: clamp(2.5rem, 6vw, 4rem). H1: clamp(2.25rem, 5vw, 3rem). H2: clamp(1.75rem, 3.5vw, 2.25rem). H3: 1.25rem. Lead: clamp(1.125rem, 2vw, 1.25rem). Body: 1.0625rem. Small: 0.875rem. Eyebrow: 0.75rem. Body line-height 1.6, headings 1.15, and no description text tighter than 1.4. **Decided** (values for H2 and below agreed at implementation)
-- Greek heading weight: IBM Plex Sans 700.
+- Heading capitals come from CSS (`--heading-case`, tracked at 0.02em), so the strings in translations.json stay in sentence case.
 - No monospace font for now. Use tabular-nums for aligned numbers, and revisit a mono only if the finished pages feel flat. **Decided**
 - Self-host the fonts (Fontsource or Astro font handling) instead of the Google @import, and limit weights and axes.
 ## 5. Layout and spacing

@@ -24,8 +24,8 @@
     --focus-ring: var(--primary);
 
     --font-logo: "Space Grotesk", system-ui, sans-serif;
-    --font-heading: "Federo", "IBM Plex Sans", system-ui, sans-serif;
-    --font-body: "Marcellus", "IBM Plex Sans", system-ui, sans-serif;
+    --font-heading: "Josefin Sans", "IBM Plex Sans", system-ui, sans-serif;
+    --font-body: "Outfit", "IBM Plex Sans", system-ui, sans-serif;
 
     --fs-display: clamp(2.5rem, 6vw, 4rem);
     --fs-h1: clamp(2.25rem, 5vw, 3rem);
@@ -44,6 +44,8 @@
     --lh-heading: 1.15;
     --lh-snug: 1.4;
 
+    --heading-case: uppercase;
+    --tracking-heading: 0.02em;
     --tracking-eyebrow: 0.12em;
     --tracking-label: 0.06em;
 
@@ -66,10 +68,12 @@
     --ease: ease-out;
 }
 
-/* Federo and Marcellus have no Greek, so Greek pages use Plex Sans throughout. */
+/* Josefin Sans and Outfit have no Greek, so Greek pages use Plex Sans, without capitals. */
 :root:lang(el) {
     --font-heading: "IBM Plex Sans", system-ui, sans-serif;
     --font-body: "IBM Plex Sans", system-ui, sans-serif;
+    --heading-case: none;
+    --tracking-heading: normal;
 }
 
 *,
@@ -92,8 +96,6 @@ body {
     font-size: var(--fs-body);
     font-weight: var(--fw-regular);
     line-height: var(--lh-body);
-    /* Federo and Marcellus have one weight: never let the browser fake a bold. */
-    font-synthesis-weight: none;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -107,6 +109,8 @@ h6 {
     font-family: var(--font-heading);
     font-weight: var(--fw-bold);
     line-height: var(--lh-heading);
+    letter-spacing: var(--tracking-heading);
+    text-transform: var(--heading-case);
     text-wrap: balance;
 }
 
