@@ -40,6 +40,12 @@ const principles = ([1, 2, 3, 4] as const).map((n) => {
     };
 });
 
+const work = [
+    t("engineering.work.w1"),
+    t("engineering.work.w2"),
+    t("engineering.work.w3"),
+];
+
 const toolkit = [
     {
         label: t("engineering.toolkit.frontend"),
@@ -132,6 +138,15 @@ const ledger = [
                     </li>
                 ))}
             </ol>
+        </section>
+    </Container>
+
+    <Container>
+        <section class="work" aria-labelledby="work-title">
+            <SectionHeader id="work-title" title={t("engineering.work.title")} />
+            <ul class="work-list" role="list">
+                {work.map((line) => <li>{line}</li>)}
+            </ul>
         </section>
     </Container>
 
@@ -295,6 +310,7 @@ const ledger = [
     /* How I work */
 
     .principles,
+    .work,
     .projects,
     .beyond {
         display: flex;
@@ -333,6 +349,24 @@ const ledger = [
         border-top: 1px solid var(--line);
         color: var(--text-muted);
         font-size: var(--fs-small);
+        line-height: var(--lh-snug);
+    }
+
+    /* Selected work */
+
+    .work-list {
+        display: grid;
+        gap: var(--space-4);
+
+        @media (min-width: 768px) {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    .work-list > li {
+        padding-top: var(--space-3);
+        border-top: 1px solid var(--border-accent-strong);
+        font-size: var(--fs-lead);
         line-height: var(--lh-snug);
     }
 
