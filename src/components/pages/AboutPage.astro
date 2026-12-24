@@ -10,6 +10,7 @@ import {
 } from "@lucide/astro";
 import Card from "@/components/Card.astro";
 import Container from "@/components/Container.astro";
+import IllustrationSlot from "@/components/IllustrationSlot.astro";
 import PageHeader from "@/components/PageHeader.astro";
 
 const lang = getLangFromUrl(Astro.url);
@@ -32,10 +33,13 @@ const iconProps = { size: 22, "stroke-width": 1.25 };
     <div class="about">
         <PageHeader title={t("about.title")} subtitle={t("about.subtitle")} />
 
-        <section class="bio" aria-labelledby="about-greeting">
-            <h2 id="about-greeting">{t("about.greeting")}</h2>
-            <p class="multiline">{t("about.bio")}</p>
-        </section>
+        <div class="intro">
+            <IllustrationSlot />
+            <section class="bio" aria-labelledby="about-greeting">
+                <h2 id="about-greeting">{t("about.greeting")}</h2>
+                <p class="multiline">{t("about.bio")}</p>
+            </section>
+        </div>
 
         <section class="facts" aria-labelledby="about-facts">
             <h2 id="about-facts">{t("about.section-title")}</h2>
@@ -123,11 +127,27 @@ const iconProps = { size: 22, "stroke-width": 1.25 };
         }
     }
 
+    .intro {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-4);
+
+        @media (min-width: 768px) {
+            flex-direction: row;
+            align-items: center;
+            gap: var(--space-5);
+        }
+    }
+
     .bio {
         display: flex;
         flex-direction: column;
         gap: var(--space-3);
         max-width: 60ch;
+
+        @media (min-width: 768px) {
+            flex: 1;
+        }
     }
 
     .facts {

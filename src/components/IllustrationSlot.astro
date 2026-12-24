@@ -1,0 +1,29 @@
+---
+// Renders nothing until a page passes a src, so the text next to it takes the full width.
+// Alt text: describe the drawing, or leave it empty if it is decorative.
+interface Props {
+    src?: string;
+    alt?: string;
+}
+
+const { src, alt = "" } = Astro.props;
+---
+
+{src && <img class="illustration" src={src} alt={alt} width="1200" height="900" />}
+
+<style>
+    .illustration {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-card);
+
+        @media (min-width: 768px) {
+            flex: 1;
+            min-width: 0;
+            max-width: 560px;
+        }
+    }
+</style>

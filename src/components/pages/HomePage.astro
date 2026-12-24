@@ -6,6 +6,7 @@ import {
 } from "@/utils/i18n";
 import Button from "@/components/Button.astro";
 import Container from "@/components/Container.astro";
+import IllustrationSlot from "@/components/IllustrationSlot.astro";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -13,38 +14,54 @@ const translatePath = useTranslatedPath(lang);
 ---
 
 <Container>
-    <section class="hero">
-        <span class="tag badge">
-            <span class="dot" aria-hidden="true"></span>
-            {t("home.badge")}
-        </span>
-        <h1>
-            {t("home.title-1")}
-            <br />
-            {t("home.title-2")}
-        </h1>
-        <p class="description">{t("home.description")}</p>
-        <div class="actions">
-            <Button href={translatePath("/engineering")}>
-                {t("home.pick_laptop")}
-            </Button>
-            <Button variant="outline" href={translatePath("/trainings")}>
-                {t("home.pick_flipchart")}
-            </Button>
-        </div>
-    </section>
+    <div class="hero">
+        <section class="copy">
+            <span class="tag badge">
+                <span class="dot" aria-hidden="true"></span>
+                {t("home.badge")}
+            </span>
+            <h1>
+                {t("home.title-1")}
+                <br />
+                {t("home.title-2")}
+            </h1>
+            <p class="description">{t("home.description")}</p>
+            <div class="actions">
+                <Button href={translatePath("/engineering")}>
+                    {t("home.pick_laptop")}
+                </Button>
+                <Button variant="outline" href={translatePath("/trainings")}>
+                    {t("home.pick_flipchart")}
+                </Button>
+            </div>
+        </section>
+        <IllustrationSlot />
+    </div>
 </Container>
 
 <style>
     .hero {
         display: flex;
-        flex-direction: column;
-        align-items: flex-start;
+        flex-direction: column-reverse;
         gap: var(--space-4);
         padding-block: var(--space-4) var(--space-6);
 
         @media (min-width: 768px) {
+            flex-direction: row;
+            align-items: center;
+            gap: var(--space-5);
             padding-block: var(--space-7);
+        }
+    }
+
+    .copy {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-4);
+
+        @media (min-width: 768px) {
+            flex: 1;
         }
     }
 
