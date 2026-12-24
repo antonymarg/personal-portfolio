@@ -1,13 +1,18 @@
-/* Headings: Josefin Sans for Latin letters, Geom for Greek */
+/* Headings: Josefin Sans on English pages, Geom on Greek pages */
 @import "@fontsource/josefin-sans/700.css";
 @import "@fontsource/geom/greek-700.css";
+@import "@fontsource/geom/latin-700.css";
 
-/* Text and logo: DM Sans for Latin letters, Google Sans for Greek */
+/* Text: DM Sans on English pages, Google Sans on Greek pages. The logo is always DM Sans. */
 @import "@fontsource/dm-sans/400.css";
 @import "@fontsource/dm-sans/400-italic.css";
 @import "@fontsource/dm-sans/500.css";
 @import "@fontsource/dm-sans/700.css";
 @import "@fontsource/google-sans/greek-400.css";
+@import "@fontsource/google-sans/latin-400.css";
 @import "@fontsource/google-sans/greek-400-italic.css";
+@import "@fontsource/google-sans/latin-400-italic.css";
 @import "@fontsource/google-sans/greek-500.css";
+@import "@fontsource/google-sans/latin-500.css";
 @import "@fontsource/google-sans/greek-700.css";
+@import "@fontsource/google-sans/latin-700.css";
