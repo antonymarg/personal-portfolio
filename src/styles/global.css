@@ -44,8 +44,6 @@
     --lh-heading: 1.15;
     --lh-snug: 1.4;
 
-    --heading-case: uppercase;
-    --tracking-heading: 0.02em;
     --tracking-eyebrow: 0.12em;
     --tracking-label: 0.06em;
 
@@ -68,12 +66,10 @@
     --ease: ease-out;
 }
 
-/* Josefin Sans and DM Sans have no Greek, so Greek pages use Plex Sans, without capitals. */
+/* Josefin Sans and DM Sans have no Greek, so Greek pages use Plex Sans. */
 :root:lang(el) {
     --font-heading: "IBM Plex Sans", system-ui, sans-serif;
     --font-body: "IBM Plex Sans", system-ui, sans-serif;
-    --heading-case: none;
-    --tracking-heading: normal;
 }
 
 *,
@@ -109,13 +105,17 @@ h6 {
     font-family: var(--font-heading);
     font-weight: var(--fw-bold);
     line-height: var(--lh-heading);
-    letter-spacing: var(--tracking-heading);
-    text-transform: var(--heading-case);
     text-wrap: balance;
 }
 
 h1 {
     font-size: var(--fs-h1);
+}
+
+/* Page titles are in capitals on English pages only. */
+h1:not(:lang(el)) {
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
 }
 
 h2 {

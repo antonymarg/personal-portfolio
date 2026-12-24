@@ -9,7 +9,7 @@ From the design review chat. **Decided** means Antonis confirmed it. **Proposed*
 - Sans-serif type only. Serif headings were tested and rejected as dated for an engineer, and flared faces (Federo, Marcellus) as too fantasy. **Decided**
 - Dark mode only, no theme toggle. **Decided**
 - Gold is light, not paint: use it for emphasis, hairlines, glow and primary actions, roughly 5% of any screen. **Proposed**
-- Drama comes from scale contrast, tracking, light, shape and the art deco capitals in headings, never from extra decoration.
+- Drama comes from scale contrast, tracking, light, shape and the art deco capitals in page titles, never from extra decoration.
 ## 2. Colour
  
 Values verified in global.css:
@@ -48,13 +48,13 @@ To verify: the Home screenshot looked greyer than the other pages, so confirm th
 - Borders are 1px hairlines in --line, with an accent border for emphasis.
 ## 4. Typography
  
-**Decided (2026-12-24):** On English pages, Josefin Sans 700 in capitals for headings and DM Sans for all other text, buttons and menu included. IBM Plex Sans for everything on Greek pages. The logo is DM Sans 700 on both.
+**Decided (2026-12-24):** On English pages, Josefin Sans 700 for headings, with the page title (h1) in capitals, and DM Sans for all other text, buttons and menu included. IBM Plex Sans for everything on Greek pages. The logo is DM Sans 700 on both.
  
-- Greek: Josefin Sans and DM Sans have no Greek glyphs, so `:root:lang(el)` switches both font tokens to IBM Plex Sans. That way a Latin word inside a Greek heading matches the rest of it. Greek headings are not in capitals.
+- Greek: Josefin Sans and DM Sans have no Greek glyphs, so `:root:lang(el)` switches both font tokens to IBM Plex Sans. That way a Latin word inside a Greek heading matches the rest of it. Greek titles are not in capitals.
 - Weights: Josefin Sans 700. DM Sans 400 for text, 500 for menu, buttons, tags and labels, and 700 for bold phrases, plus italic 400 for the subtitle jokes. Weight 300 was tried and felt too light. Plex Sans 400, 500 and 700, plus italic 400.
 - Eyebrows and labels: small uppercase text, tracked at about 0.12em, around 0.75rem, in gold or muted. They replace the large gold card titles. Keep the lang attribute correct so Greek uppercase handles accents properly.
 - Scale: one definition site-wide, using clamp tokens. Display: clamp(2.5rem, 6vw, 4rem). H1: clamp(2.25rem, 5vw, 3rem). H2: clamp(1.75rem, 3.5vw, 2.25rem). H3: 1.25rem. Lead: clamp(1.125rem, 2vw, 1.25rem). Body: 1.0625rem. Small: 0.875rem. Eyebrow: 0.75rem. Body line-height 1.6, headings 1.15, and no description text tighter than 1.4. **Decided** (values for H2 and below agreed at implementation)
-- Heading capitals come from CSS (`--heading-case`, tracked at 0.02em), so the strings in translations.json stay in sentence case. Trainings turns them off, because its many small titles felt heavy in capitals.
+- Title capitals come from CSS (on `h1`, tracked at 0.02em), so the strings in translations.json stay in sentence case. All other headings are in sentence case: capitals felt heavy on the many smaller ones.
 - No monospace font for now. Use tabular-nums for aligned numbers, and revisit a mono only if the finished pages feel flat. **Decided**
 - Self-host the fonts (Fontsource or Astro font handling) instead of the Google @import, and limit weights and axes.
 ## 5. Layout and spacing
@@ -71,7 +71,7 @@ To verify: the Home screenshot looked greyer than the other pages, so confirm th
 - **Card:** static by default. The hover lift and glow are reserved for cards that are actually clickable.
 - **IllustrationSlot:** replaces DummySketch. It has a fixed aspect ratio, a hairline border with the card radius, a slot, and rules for decorative versus meaningful alt text. The placeholder is a dark surface with a hairline border and a faint pattern, not the yellow block. The illustration content is the designer's call; the slot only fixes the frame. **[NEEDED: aspect ratio per page]**
 - **Eyebrow and section header:** the small uppercase tracked label above a heading.
-- **Logo:** ANTONIS in gold and MARGARONIS in white, with a little tracking so it reads as two words. The AM monogram from the favicon is a candidate logomark.
+- **Logo:** ANTONIS in gold and MARGARONIS in white, tracked at 0.02em, with a clear gap so it reads as two words. The AM monogram from the favicon is a candidate logomark.
 ## 7. Atmosphere (applied last, all optional)
  
 - A soft gold radial glow high in the hero.
