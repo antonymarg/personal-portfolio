@@ -23,7 +23,7 @@
     --bg-color-transparent: color-mix(in srgb, var(--bg-color) 85%, transparent);
     --focus-ring: var(--primary);
 
-    --font-logo: "Space Grotesk", system-ui, sans-serif;
+    --font-logo: "Josefin Sans", system-ui, sans-serif;
     --font-heading: "Josefin Sans", "IBM Plex Sans", system-ui, sans-serif;
     --font-body: "DM Sans", "IBM Plex Sans", system-ui, sans-serif;
 
@@ -36,10 +36,8 @@
     --fs-small: 0.875rem;
     --fs-eyebrow: 0.75rem;
 
-    /* Light text on a dark background looks heavier than it is, so DM Sans runs light. */
-    --fw-regular: 300;
-    --fw-medium: 400;
-    --fw-strong: 600;
+    --fw-regular: 400;
+    --fw-medium: 500;
     --fw-bold: 700;
 
     --lh-body: 1.6;
@@ -74,9 +72,6 @@
 :root:lang(el) {
     --font-heading: "IBM Plex Sans", system-ui, sans-serif;
     --font-body: "IBM Plex Sans", system-ui, sans-serif;
-    --fw-regular: 400;
-    --fw-medium: 500;
-    --fw-strong: 700;
     --heading-case: none;
     --tracking-heading: normal;
 }
@@ -133,10 +128,6 @@ h3 {
 
 p {
     margin: 0;
-}
-
-strong {
-    font-weight: var(--fw-strong);
 }
 
 img,
