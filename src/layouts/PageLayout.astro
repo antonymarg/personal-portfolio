@@ -2,6 +2,7 @@
 import "@/styles/global.css";
 import Navigation from "@/components/Navigation.astro";
 import HeadLinks from "@/components/HeadLinks.astro";
+import ShareTags from "@/components/ShareTags.astro";
 import { getLangFromUrl } from "@/utils/i18n";
 
 interface Props {
@@ -25,6 +26,7 @@ const lang = getLangFromUrl(Astro.url);
         <title>{title}</title>
         <meta name="description" content={description} />
         <HeadLinks />
+        <ShareTags title={title} description={description} />
     </head>
     <body>
         <Navigation />
