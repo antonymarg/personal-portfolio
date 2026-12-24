@@ -1,0 +1,45 @@
+---
+import Button from "@/components/Button.astro";
+import Container from "@/components/Container.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import PageLayout from "@/layouts/PageLayout.astro";
+import {
+    getLangFromUrl,
+    useTranslatedPath,
+    useTranslations,
+} from "@/utils/i18n";
+
+// Rendered on demand so a broken /el/ link gets the Greek version.
+export const prerender = false;
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+---
+
+<PageLayout
+    title={t("notFound.meta.title")}
+    description={t("notFound.lede")}
+>
+    <Container>
+        <div class="not-found">
+            <PageHeader
+                eyebrow="404"
+                title={t("notFound.title")}
+                lede={t("notFound.lede")}
+                subtitle={t("notFound.subtitle")}
+            />
+            <Button href={translatePath("/")}>{t("notFound.home")}</Button>
+        </div>
+    </Container>
+</PageLayout>
+
+<style>
+    .not-found {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-4);
+        padding-block: var(--space-6) var(--space-7);
+    }
+</style>
