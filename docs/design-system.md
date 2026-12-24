@@ -48,9 +48,9 @@ To verify: the Home screenshot looked greyer than the other pages, so confirm th
 - Borders are 1px hairlines in --line, with an accent border for emphasis.
 ## 4. Typography
  
-**Decided (2026-12-24):** Both languages should look alike, so they share the same rules. Headings: Josefin Sans 700, with Geom 700 for Greek letters, and the page title (h1) in capitals. All other text, buttons, menu and logo included: DM Sans, with Google Sans for Greek letters.
+**Decided (2026-12-24):** Both languages should look alike, so they share the same rules. Headings: Josefin Sans 700 on English pages and Geom 700 on Greek pages, with the page title (h1) in capitals. All other text, buttons and menu included: DM Sans on English pages and Google Sans on Greek pages. The logo is DM Sans 700 in both.
  
-- Greek: Josefin Sans and DM Sans have no Greek glyphs, so each font token lists the Greek font second and the browser picks it letter by letter. Latin words on Greek pages stay in Josefin Sans and DM Sans. Only the Greek files of Geom and Google Sans are loaded.
+- Greek: Josefin Sans and DM Sans have no Greek glyphs, so Greek pages switch both font tokens to Geom and Google Sans (`:root:lang(el)` in global.css). English words on Greek pages use them too, because mixing two fonts in one line looked uneven. On English pages the Greek font stays second in each token, for any Greek letters.
 - Weights: Josefin Sans 700. DM Sans 400 for text, 500 for menu, buttons, tags and labels, and 700 for bold phrases, plus italic 400 for the subtitle jokes. Weight 300 was tried and felt too light. Geom and Google Sans follow the same weights.
 - Eyebrows and labels: small uppercase text, tracked at about 0.12em, around 0.75rem, in gold or muted. They replace the large gold card titles. Keep the lang attribute correct so Greek uppercase handles accents properly.
 - Scale: one definition site-wide, using clamp tokens. Display: min(12vw, clamp(2.5rem, 6vw, 4rem)). H1: min(8.75vw, clamp(2.25rem, 5vw, 3rem)), so the longest words fit a small phone. H2: clamp(1.75rem, 3.5vw, 2.25rem). H3: 1.25rem. Lead: clamp(1.125rem, 2vw, 1.25rem). Body: 1.0625rem. Small: 0.875rem. Eyebrow: 0.75rem. Body line-height 1.6, headings 1.15, and no description text tighter than 1.4. **Decided** (values for H2 and below agreed at implementation)
