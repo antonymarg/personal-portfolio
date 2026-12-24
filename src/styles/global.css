@@ -23,9 +23,10 @@
     --bg-color-transparent: color-mix(in srgb, var(--bg-color) 85%, transparent);
     --focus-ring: var(--primary);
 
-    /* Latin letters use the first font, Greek letters the second. */
+    /* The second font covers Greek letters. Greek pages use it for everything, below. */
     --font-heading: "Josefin Sans", "Geom", system-ui, sans-serif;
     --font-body: "DM Sans", "Google Sans", system-ui, sans-serif;
+    --font-logo: "DM Sans", system-ui, sans-serif;
 
     /* The min() keeps long words, such as ΠΡΟΓΡΑΜΜΑΤΙΣΜΟΣ, on one line on small phones. */
     --fs-display: min(12vw, clamp(2.5rem, 6vw, 4rem));
@@ -65,6 +66,12 @@
 
     --duration: 180ms;
     --ease: ease-out;
+}
+
+/* English words on Greek pages match the Greek text around them. */
+:root:lang(el) {
+    --font-heading: "Geom", system-ui, sans-serif;
+    --font-body: "Google Sans", system-ui, sans-serif;
 }
 
 *,
