@@ -1,43 +1,59 @@
-# Astro Starter Kit: Minimal
+# antonismargaronis.com
+
+The code behind [antonismargaronis.com](https://antonismargaronis.com), the portfolio of Antonis Margaronis, Senior Frontend Engineer and soft skills trainer.
+
+The site has two paths. Pick the laptop for engineering, or pick the flipchart for trainings. It is in English and Greek, and it also hosts the pages for [XPence](https://antonismargaronis.com/xpence/), a budgeting app for Android.
+
+## Stack
+
+- [Astro](https://astro.build) and TypeScript, with plain scoped CSS and no UI framework
+- [Netlify](https://www.netlify.com) for hosting, and [Resend](https://resend.com) for the contact form emails
+- Fonts served from the site itself through [Fontsource](https://fontsource.org)
+
+## How it works
+
+- **Static by default.** Every page is built ahead of time, except Contact, which runs on the server so the form can post back to it.
+- **Little JavaScript.** The browser scripts only open the mobile menu and move focus to the contact form's confirmation. The form works without JavaScript.
+- **Two languages, one set of pages.** Each route in `src/pages` has a Greek twin in `src/pages/el`. Both render the same component, which gets its language from the URL and its text from `translations.json`.
+- **Design tokens.** Colours, type and spacing are CSS variables in `global.css`. The reasons behind them are in the [design system spec](docs/design-system.md).
+
+## Run it locally
+
+You need Node 22.23.4 or newer.
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+The site runs at `localhost:4321`. The contact form works without any setup: in development, messages are printed in the terminal instead of being sent.
 
-## 🚀 Project Structure
+| Command | What it does |
+| :-- | :-- |
+| `npm run dev` | Starts the dev server |
+| `npm run check` | Checks the types |
+| `npm run build` | Builds the site into `dist/` |
 
-Inside of your Astro project, you'll see the following folders and files:
+To send real emails, set these environment variables:
+
+| Variable | Value |
+| :-- | :-- |
+| `RESEND_API_KEY` | API key from Resend |
+| `CONTACT_FROM` | Sender address, on a domain verified in Resend |
+| `CONTACT_TO` | Where messages go. Optional, defaults to the public contact address |
+
+## Where things are
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+src/
+├── pages/              Routes: English at the root, Greek in el/
+├── layouts/            Page shells for the portfolio and for XPence
+├── components/         Shared building blocks: Button, Card, Navigation
+│   └── pages/          The content of each page
+├── styles/             Design tokens, global styles and fonts
+└── utils/              Translations, contact form logic, links
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Built with AI
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+I built this site with Claude Code. The architecture, the decisions and the taste are mine.
