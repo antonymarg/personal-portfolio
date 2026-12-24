@@ -47,7 +47,7 @@ Home has two paths: “Pick the laptop” goes to Engineering, “Pick the flipc
 • Verified colour values (from global.css): background #101216, surface #1A1D23, text #F7F5EE, muted text #AFB4BF, primary gold #F4C444, link #C5CBD4, line #3D424D, danger #FF8278. Derive lighter gold, translucent borders and glow from the primary with color-mix; no separate yellows.
 • Gold is light, not paint: roughly 5% of any screen, used for emphasis, hairlines, glow and primary actions.
 • Shape: sharp and angular. No radius on buttons, inputs and tags (no pills), about 4px on cards, and a single chamfered top-right corner on hero blocks, cards and illustration slots, built in two layers so the border follows the diagonal. The uppercase nav and the logo split ANTONIS (gold) + MARGARONIS (white) stay.
-• Type: Space Grotesk for headings and IBM Plex Sans for body text and as the Greek fallback for headings (Space Grotesk has no Greek glyphs). No serif and no mono font. The current code still uses Inter for body text and needs migrating. Self-host the fonts.
+• Type: English pages use Federo for headings and Marcellus for all other text. Greek pages use IBM Plex Sans throughout, because neither has Greek glyphs. The logo stays in Space Grotesk. No classic serif and no mono font. Fonts are self-hosted through @fontsource.
 • The big yellow rounded box with a dark diamond is a placeholder, not final. A designer will create each page's illustration. The IllustrationSlot component only fixes the frame: a fixed aspect ratio, a chamfered top-right corner and a neutral dark placeholder.
 • The site doubles as proof of craft: accessible, fast, semantic, responsive, with proper per-page titles and meta descriptions (currently every page has the same title).
 

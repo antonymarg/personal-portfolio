@@ -1,18 +1,26 @@
+/* Logo */
 @import "@fontsource/space-grotesk/700.css";
+
+/* Greek pages, and the fallback for anything Federo or Marcellus lacks */
 @import "@fontsource/ibm-plex-sans/400.css";
 @import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/700.css";
 @import "@fontsource/ibm-plex-sans/400-italic.css";
 
 /*
- * Space Grotesk has no Greek, so Greek heading glyphs fall through to this face:
- * Plex Sans Bold, Greek only, with its own size-adjust. Tune on the /el pages.
+ * English pages. Both fonts come in one weight and run small,
+ * so size-adjust brings them level with Plex Sans.
  */
 @font-face {
-    font-family: "Heading Greek";
-    font-style: normal;
-    font-weight: 700;
+    font-family: "Federo";
     font-display: swap;
-    size-adjust: 100%;
-    src: url("@fontsource/ibm-plex-sans/files/ibm-plex-sans-greek-700-normal.woff2") format("woff2");
-    unicode-range: U+0370-03FF, U+1F00-1FFF;
+    size-adjust: 106%;
+    src: url("@fontsource/federo/files/federo-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Marcellus";
+    font-display: swap;
+    size-adjust: 106%;
+    src: url("@fontsource/marcellus/files/marcellus-latin-400-normal.woff2") format("woff2");
 }
