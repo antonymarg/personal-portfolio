@@ -23,7 +23,7 @@
     --bg-color-transparent: color-mix(in srgb, var(--bg-color) 85%, transparent);
     --focus-ring: var(--primary);
 
-    --font-logo: "Josefin Sans", system-ui, sans-serif;
+    --font-logo: "DM Sans", system-ui, sans-serif;
     --font-heading: "Josefin Sans", "IBM Plex Sans", system-ui, sans-serif;
     --font-body: "DM Sans", "IBM Plex Sans", system-ui, sans-serif;
 

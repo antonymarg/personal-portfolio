@@ -48,13 +48,13 @@ To verify: the Home screenshot looked greyer than the other pages, so confirm th
 - Borders are 1px hairlines in --line, with an accent border for emphasis.
 ## 4. Typography
  
-**Decided (2026-12-24):** On English pages, Josefin Sans 700 in capitals for headings and DM Sans for all other text, buttons and menu included. IBM Plex Sans for everything on Greek pages. The logo is Josefin Sans on both.
+**Decided (2026-12-24):** On English pages, Josefin Sans 700 in capitals for headings and DM Sans for all other text, buttons and menu included. IBM Plex Sans for everything on Greek pages. The logo is DM Sans 700 on both.
  
 - Greek: Josefin Sans and DM Sans have no Greek glyphs, so `:root:lang(el)` switches both font tokens to IBM Plex Sans. That way a Latin word inside a Greek heading matches the rest of it. Greek headings are not in capitals.
 - Weights: Josefin Sans 700. DM Sans 400 for text, 500 for menu, buttons, tags and labels, and 700 for bold phrases, plus italic 400 for the subtitle jokes. Weight 300 was tried and felt too light. Plex Sans 400, 500 and 700, plus italic 400.
 - Eyebrows and labels: small uppercase text, tracked at about 0.12em, around 0.75rem, in gold or muted. They replace the large gold card titles. Keep the lang attribute correct so Greek uppercase handles accents properly.
 - Scale: one definition site-wide, using clamp tokens. Display: clamp(2.5rem, 6vw, 4rem). H1: clamp(2.25rem, 5vw, 3rem). H2: clamp(1.75rem, 3.5vw, 2.25rem). H3: 1.25rem. Lead: clamp(1.125rem, 2vw, 1.25rem). Body: 1.0625rem. Small: 0.875rem. Eyebrow: 0.75rem. Body line-height 1.6, headings 1.15, and no description text tighter than 1.4. **Decided** (values for H2 and below agreed at implementation)
-- Heading capitals come from CSS (`--heading-case`, tracked at 0.02em), so the strings in translations.json stay in sentence case.
+- Heading capitals come from CSS (`--heading-case`, tracked at 0.02em), so the strings in translations.json stay in sentence case. Trainings turns them off, because its many small titles felt heavy in capitals.
 - No monospace font for now. Use tabular-nums for aligned numbers, and revisit a mono only if the finished pages feel flat. **Decided**
 - Self-host the fonts (Fontsource or Astro font handling) instead of the Google @import, and limit weights and axes.
 ## 5. Layout and spacing
