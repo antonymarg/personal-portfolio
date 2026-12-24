@@ -23,12 +23,13 @@
     --bg-color-transparent: color-mix(in srgb, var(--bg-color) 85%, transparent);
     --focus-ring: var(--primary);
 
-    --font-logo: "DM Sans", system-ui, sans-serif;
-    --font-heading: "Josefin Sans", "IBM Plex Sans", system-ui, sans-serif;
-    --font-body: "DM Sans", "IBM Plex Sans", system-ui, sans-serif;
+    /* Latin letters use the first font, Greek letters the second. */
+    --font-heading: "Josefin Sans", "Geom", system-ui, sans-serif;
+    --font-body: "DM Sans", "Google Sans", system-ui, sans-serif;
 
-    --fs-display: clamp(2.5rem, 6vw, 4rem);
-    --fs-h1: clamp(2.25rem, 5vw, 3rem);
+    /* The min() keeps long words, such as ΠΡΟΓΡΑΜΜΑΤΙΣΜΟΣ, on one line on small phones. */
+    --fs-display: min(12vw, clamp(2.5rem, 6vw, 4rem));
+    --fs-h1: min(8.75vw, clamp(2.25rem, 5vw, 3rem));
     --fs-h2: clamp(1.75rem, 3.5vw, 2.25rem);
     --fs-h3: 1.25rem;
     --fs-lead: clamp(1.125rem, 2vw, 1.25rem);
@@ -64,12 +65,6 @@
 
     --duration: 180ms;
     --ease: ease-out;
-}
-
-/* Josefin Sans and DM Sans have no Greek, so Greek pages use Plex Sans. */
-:root:lang(el) {
-    --font-heading: "IBM Plex Sans", system-ui, sans-serif;
-    --font-body: "IBM Plex Sans", system-ui, sans-serif;
 }
 
 *,
@@ -110,10 +105,6 @@ h6 {
 
 h1 {
     font-size: var(--fs-h1);
-}
-
-/* Page titles are in capitals on English pages only. */
-h1:not(:lang(el)) {
     letter-spacing: 0.02em;
     text-transform: uppercase;
 }
