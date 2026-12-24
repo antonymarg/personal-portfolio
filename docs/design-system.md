@@ -48,10 +48,10 @@ To verify: the Home screenshot looked greyer than the other pages, so confirm th
 - Borders are 1px hairlines in --line, with an accent border for emphasis.
 ## 4. Typography
  
-**Decided (2026-12-24):** On English pages, Josefin Sans 700 in capitals for headings and Outfit for all other text, buttons and menu included. IBM Plex Sans for everything on Greek pages. The logo stays in Space Grotesk on both.
+**Decided (2026-12-24):** On English pages, Josefin Sans 700 in capitals for headings and DM Sans Light for all other text, buttons and menu included. IBM Plex Sans for everything on Greek pages. The logo stays in Space Grotesk on both.
  
-- Greek: Josefin Sans and Outfit have no Greek glyphs, so `:root:lang(el)` switches both font tokens to IBM Plex Sans. That way a Latin word inside a Greek heading matches the rest of it. Greek headings are not in capitals.
-- Weights: Josefin Sans 700. Outfit 400, 500 and 700. Plex Sans 400, 500 and 700, plus italic 400 for the subtitle jokes (Outfit has no italic, so the browser slants it). Space Grotesk 700 for the logo only.
+- Greek: Josefin Sans and DM Sans have no Greek glyphs, so `:root:lang(el)` switches both font tokens to IBM Plex Sans. That way a Latin word inside a Greek heading matches the rest of it. Greek headings are not in capitals.
+- Weights: Josefin Sans 700. DM Sans 300 for text, 400 for menu, buttons, tags and labels, and 600 for bold phrases, plus italic 300 for the subtitle jokes. It runs light because light text on a dark background looks heavier than it is. Plex Sans 400, 500 and 700, plus italic 400. Space Grotesk 700 for the logo only.
 - Eyebrows and labels: small uppercase text, tracked at about 0.12em, around 0.75rem, in gold or muted. They replace the large gold card titles. Keep the lang attribute correct so Greek uppercase handles accents properly.
 - Scale: one definition site-wide, using clamp tokens. Display: clamp(2.5rem, 6vw, 4rem). H1: clamp(2.25rem, 5vw, 3rem). H2: clamp(1.75rem, 3.5vw, 2.25rem). H3: 1.25rem. Lead: clamp(1.125rem, 2vw, 1.25rem). Body: 1.0625rem. Small: 0.875rem. Eyebrow: 0.75rem. Body line-height 1.6, headings 1.15, and no description text tighter than 1.4. **Decided** (values for H2 and below agreed at implementation)
 - Heading capitals come from CSS (`--heading-case`, tracked at 0.02em), so the strings in translations.json stay in sentence case.
