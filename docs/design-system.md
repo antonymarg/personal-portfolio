@@ -69,7 +69,7 @@ To verify: the Home screenshot looked greyer than the other pages, so confirm th
 - **Button:** one component with primary, outline and ghost variants. It renders as a link or a button, is square, and has hover, active and focus-visible states.
 - **Tag:** a rectangular, hairline-bordered tag that replaces the pills (hero badge, language chips, tech stack, pillars).
 - **Card:** static by default. The hover lift and glow are reserved for cards that are actually clickable.
-- **IllustrationSlot:** replaces DummySketch. It has a fixed aspect ratio, a hairline border with the card radius, a slot, and rules for decorative versus meaningful alt text. The placeholder is a dark surface with a hairline border and a faint pattern, not the yellow block. The illustration content is the designer's call; the slot only fixes the frame. **[NEEDED: aspect ratio per page]**
+- **IllustrationSlot:** takes a `src` and an `alt`, and renders nothing without a `src`, so a page without a drawing is text only and its text takes the full width. With a `src` it fixes the frame: 4 / 3, a hairline border and the card radius. The drawing is the designer's call. Leave `alt` empty for a decorative drawing.
 - **Eyebrow and section header:** the small uppercase tracked label above a heading.
 - **Logo:** ANTONIS in gold and MARGARONIS in white, tracked at 0.02em, with a clear gap so it reads as two words. The AM monogram from the favicon is a candidate logomark.
 ## 7. Atmosphere (applied last, all optional)
