@@ -6,10 +6,10 @@ From the design review chat. **Decided** means Antonis confirmed it. **Proposed*
  
 - Professional first, funny second. Gotham is a mood, not a mascot: the Batman layer stays at dial (a), with no DC assets. **Decided**
 - Sharp and angular, with one signature shape: a single chamfered corner. **Decided**
-- Sans-serif type only. Serif headings were tested and rejected as dated for an engineer. **Decided**
+- Sans-serif type only. Serif headings were tested and rejected as dated for an engineer, and flared faces (Federo, Marcellus) as too fantasy. **Decided**
 - Dark mode only, no theme toggle. **Decided**
 - Gold is light, not paint: use it for emphasis, hairlines, glow and primary actions, roughly 5% of any screen. **Proposed**
-- Drama comes from scale contrast, tracking, light and shape, not from decorative type.
+- Drama comes from scale contrast, tracking, light, shape and the art deco capitals in page titles, never from extra decoration.
 ## 2. Colour
  
 Values verified in global.css:
@@ -48,20 +48,20 @@ To verify: the Home screenshot looked greyer than the other pages, so confirm th
 - Borders are 1px hairlines in --line, with an accent border for emphasis.
 ## 4. Typography
  
-**Decided:** Space Grotesk for headings and IBM Plex Sans for body text.
+**Decided (2026-12-24):** Both languages should look alike, so they share the same rules. Headings: Josefin Sans 700, with Geom 700 for Greek letters, and the page title (h1) in capitals. All other text, buttons, menu and logo included: DM Sans, with Google Sans for Greek letters.
  
-- Greek: Space Grotesk has no Greek glyphs (confirmed in DevTools Rendered Fonts). Use the heading stack Space Grotesk, then IBM Plex Sans, then sans-serif, so Latin text uses Space Grotesk and Greek falls to Plex Sans. Tune the Greek size and alignment with a size-adjust override and check it visually on the /el pages.
-- Weights: Space Grotesk 700 (add 500 only if needed). Plex Sans 400 and 500, plus italic 400 for the subtitle jokes.
+- Greek: Josefin Sans and DM Sans have no Greek glyphs, so each font token lists the Greek font second and the browser picks it letter by letter. Latin words on Greek pages stay in Josefin Sans and DM Sans. Only the Greek files of Geom and Google Sans are loaded.
+- Weights: Josefin Sans 700. DM Sans 400 for text, 500 for menu, buttons, tags and labels, and 700 for bold phrases, plus italic 400 for the subtitle jokes. Weight 300 was tried and felt too light. Geom and Google Sans follow the same weights.
 - Eyebrows and labels: small uppercase text, tracked at about 0.12em, around 0.75rem, in gold or muted. They replace the large gold card titles. Keep the lang attribute correct so Greek uppercase handles accents properly.
-- Scale: one definition site-wide, using clamp tokens. Display: clamp(2.5rem, 6vw, 4rem). H1: clamp(2.25rem, 5vw, 3rem). H2: clamp(1.75rem, 3.5vw, 2.25rem). H3: 1.25rem. Lead: clamp(1.125rem, 2vw, 1.25rem). Body: 1.0625rem. Small: 0.875rem. Eyebrow: 0.75rem. Body line-height 1.6, headings 1.15, and no description text tighter than 1.4. **Decided** (values for H2 and below agreed at implementation)
-- Greek heading weight: Greek headings render in IBM Plex Sans 700 (Greek subset only, via a dedicated `Heading Greek` face with size-adjust), so 700 Greek is loaded in addition to the weights below. It downloads only on pages with Greek text.
-- No monospace font for now, so the site keeps two families. Use tabular-nums on IBM Plex Sans for aligned numbers, and revisit a mono only if the finished pages feel flat. **Decided**
+- Scale: one definition site-wide, using clamp tokens. Display: min(12vw, clamp(2.5rem, 6vw, 4rem)). H1: min(8.75vw, clamp(2.25rem, 5vw, 3rem)), so the longest words fit a small phone. H2: clamp(1.75rem, 3.5vw, 2.25rem). H3: 1.25rem. Lead: clamp(1.125rem, 2vw, 1.25rem). Body: 1.0625rem. Small: 0.875rem. Eyebrow: 0.75rem. Body line-height 1.6, headings 1.15, and no description text tighter than 1.4. **Decided** (values for H2 and below agreed at implementation)
+- Title capitals come from CSS (on `h1`, tracked at 0.02em), so the strings in translations.json stay in sentence case. All other headings are in sentence case: capitals felt heavy on the many smaller ones.
+- No monospace font for now. Use tabular-nums for aligned numbers, and revisit a mono only if the finished pages feel flat. **Decided**
 - Self-host the fonts (Fontsource or Astro font handling) instead of the Google @import, and limit weights and axes.
 ## 5. Layout and spacing
  
 - A Container with a 1200px max width, a fluid gutter of clamp(1rem, 4vw, 4rem) and auto inline margins. Remove the page padding from body.
 - A spacing scale of seven steps: --space-1 to --space-7 = 0.25, 0.5, 1, 2, 3, 5, 8rem. **Decided** Radius scale as in section 3.
-- Mobile-first with a single breakpoint: `@media (min-width: 768px)` only.
+- Mobile-first with a single breakpoint: `@media (min-width: 768px)`. The one exception is the menu, which opens in full from 1024px, because the Greek labels do not fit before that.
 - Page headers are left-aligned, matching the Home hero.
 ## 6. Components
  
@@ -71,7 +71,7 @@ To verify: the Home screenshot looked greyer than the other pages, so confirm th
 - **Card:** static by default. The hover lift and glow are reserved for cards that are actually clickable.
 - **IllustrationSlot:** replaces DummySketch. It has a fixed aspect ratio, a hairline border with the card radius, a slot, and rules for decorative versus meaningful alt text. The placeholder is a dark surface with a hairline border and a faint pattern, not the yellow block. The illustration content is the designer's call; the slot only fixes the frame. **[NEEDED: aspect ratio per page]**
 - **Eyebrow and section header:** the small uppercase tracked label above a heading.
-- **Logo:** ANTONIS in gold and MARGARONIS in white, with a little tracking so it reads as two words. The AM monogram from the favicon is a candidate logomark.
+- **Logo:** ANTONIS in gold and MARGARONIS in white, tracked at 0.02em, with a clear gap so it reads as two words. The AM monogram from the favicon is a candidate logomark.
 ## 7. Atmosphere (applied last, all optional)
  
 - A soft gold radial glow high in the hero.
