@@ -5,6 +5,7 @@ import "@fontsource/manrope/700.css";
 import "@fontsource/manrope/800.css";
 import XpenceLogo from "@/components/xpence/XpenceLogo.astro";
 import HeadLinks from "@/components/HeadLinks.astro";
+import ShareTags from "@/components/ShareTags.astro";
 import { CONTACT_EMAIL } from "@/utils/constants";
 import {
     getLangFromUrl,
@@ -41,6 +42,7 @@ const targetLang: Lang = lang === "en" ? "el" : "en";
         <title>{title}</title>
         <meta name="description" content={description} />
         <HeadLinks />
+        <ShareTags title={title} description={description} />
     </head>
     <body>
         <div class="wrap">
