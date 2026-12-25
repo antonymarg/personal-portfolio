@@ -83,8 +83,10 @@ To verify: the Home screenshot looked greyer than the other pages, so confirm th
  
 - **Home:** make the laptop versus flipchart choice the second act of the hero, as two large panels with their own treatment. The wording is Pick the flipchart (confirmed). The English and Greek strings in ui.ts still say sticky note and post-it, so they need updating. Add one quiet proof line under the CTAs, taken from the resume.
 - **Who am I:** even out card heights per row, vertically centre or make sticky the bio next to the illustration, and remove hover glow from static cards.
-- **Engineering:** replace the blue LinkedIn button, style the project buttons, swap the heart placeholders for monochrome tech logos, turn the pillars into numbered cards (01 to 04), and remove the duplicate subtitle. Remove GraphQL from the tech stack list (confirmed).
+- **Engineering:** replace the blue LinkedIn button, style the project buttons, swap the heart placeholders for monochrome tech logos, show the principles as a numbered row (01 to 04) without cards, and remove the duplicate subtitle. Remove GraphQL from the tech stack list (confirmed).
 - **Greek pages:** EngineeringPage and ContactPage read the language from localStorage at build time and always render English. Switch them to getLangFromUrl, like the other pages.
+- **Engineering icons:** only the Selected work cards have them. Icons on every section felt childish. **Decided (2026-12-25)**
+
 ## 9. Interaction states
  
 Only clickable things get a hover state, and each type gets its own treatment. **Proposed**
