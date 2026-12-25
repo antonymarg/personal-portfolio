@@ -7,12 +7,14 @@ import {
 import Button from "@/components/Button.astro";
 import Container from "@/components/Container.astro";
 import IllustrationSlot from "@/components/IllustrationSlot.astro";
+import PersonData from "@/components/PersonData.astro";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const translatePath = useTranslatedPath(lang);
 ---
 
+<PersonData />
 <Container>
     <div class="hero">
         <section class="copy">

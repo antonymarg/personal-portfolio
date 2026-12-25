@@ -1,0 +1,25 @@
+---
+import { GITHUB_URL, LINKEDIN_URL } from "@/utils/constants";
+
+// Tells Google that this site, LinkedIn and GitHub belong to the same person.
+const person = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Antonis Margaronis",
+    alternateName: "Αντώνης Μαργαρώνης",
+    jobTitle: "Senior Frontend Engineer",
+    url: Astro.site,
+    address: {
+        "@type": "PostalAddress",
+        addressLocality: "Athens",
+        addressCountry: "GR",
+    },
+    sameAs: [LINKEDIN_URL, GITHUB_URL],
+};
+---
+
+<script
+    is:inline
+    type="application/ld+json"
+    set:html={JSON.stringify(person)}
+/>
