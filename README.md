@@ -32,6 +32,7 @@ The site runs at `localhost:4321`. The contact form works without any setup: in 
 | :-- | :-- |
 | `npm run dev` | Starts the dev server |
 | `npm run check` | Checks the types |
+| `npm test` | Runs the tests |
 | `npm run build` | Builds the site into `dist/` |
 
 To send real emails, set these environment variables:

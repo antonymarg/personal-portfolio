@@ -1,5 +1,4 @@
 import { defineConfig, envField } from 'astro/config';
-import icon from "astro-icon";
 import netlify from "@astrojs/netlify";
 import sitemap from "@astrojs/sitemap";
 
@@ -22,7 +21,6 @@ export default defineConfig({
         },
     },
     integrations: [
-        icon(),
         sitemap({
             i18n: { defaultLocale: 'en', locales: { en: 'en', el: 'el' } },
         }),
