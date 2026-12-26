@@ -1,5 +1,9 @@
 ---
-import { getLangFromUrl, useTranslations } from "@/utils/i18n";
+import {
+    getLangFromUrl,
+    useTranslatedPath,
+    useTranslations,
+} from "@/utils/i18n";
 import {
     GraduationCap,
     HeartHandshake,
@@ -8,6 +12,7 @@ import {
     Languages,
     Puzzle,
 } from "@lucide/astro";
+import Button from "@/components/Button.astro";
 import Card from "@/components/Card.astro";
 import Container from "@/components/Container.astro";
 import IllustrationSlot from "@/components/IllustrationSlot.astro";
@@ -15,6 +20,7 @@ import PageHeader from "@/components/PageHeader.astro";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
 
 const languages = [
     { name: t("about.languages.greek"), level: t("about.languages.native") },
@@ -111,6 +117,15 @@ const iconProps = { size: 22, "stroke-width": 1.25 };
                 </div>
             </div>
         </section>
+
+        <div class="actions">
+            <Button href={translatePath("/engineering")}>
+                {t("about.actions.engineering")}
+            </Button>
+            <Button variant="outline" href={translatePath("/trainings")}>
+                {t("about.actions.trainings")}
+            </Button>
+        </div>
     </div>
 </Container>
 
@@ -194,6 +209,12 @@ const iconProps = { size: 22, "stroke-width": 1.25 };
         display: flex;
         flex-wrap: wrap;
         gap: var(--space-2);
+    }
+
+    .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-3);
     }
 
     .level {
