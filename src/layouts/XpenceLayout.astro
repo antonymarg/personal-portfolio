@@ -56,7 +56,7 @@ const targetLang: Lang = lang === "en" ? "el" : "en";
                     href={translatePath(basePath, targetLang)}
                     hreflang={targetLang}
                     lang={targetLang}
-                    aria-label={languages[targetLang]}
+                    aria-label={`${targetLang.toUpperCase()} - ${languages[targetLang]}`}
                 >
                     {targetLang.toUpperCase()}
                 </a>
@@ -88,13 +88,12 @@ const targetLang: Lang = lang === "en" ? "el" : "en";
         --muted: #5b403e;
         --subtle: #6b7280;
         --divider: #e5e7eb;
-        --accent: #ff4d4d;
-        --accent-2: #ff8c42;
-        --accent-bg: rgba(255, 77, 77, 0.08);
+        --accent: #c62828;
+        --accent-bg: rgba(198, 40, 40, 0.08);
         --warn-bg: rgba(220, 38, 38, 0.08);
-        --warn: #dc2626;
+        --warn: #b91c1c;
         --shadow: 0 12px 32px -4px rgba(25, 28, 30, 0.06);
-        --gradient: linear-gradient(135deg, #ff4d4d, #ff8c42);
+        --gradient: linear-gradient(135deg, #d32f2f, #c2410c);
     }
 
     @media (prefers-color-scheme: dark) {
@@ -105,10 +104,10 @@ const targetLang: Lang = lang === "en" ? "el" : "en";
             --muted: #cbd5e1;
             --subtle: #94a3b8;
             --divider: #334155;
-            --accent: #ff6b6b;
+            --accent: #ff8080;
             --accent-bg: rgba(255, 107, 107, 0.12);
             --warn-bg: rgba(248, 113, 113, 0.12);
-            --warn: #f87171;
+            --warn: #fca5a5;
             --shadow: none;
         }
     }
@@ -206,7 +205,6 @@ const targetLang: Lang = lang === "en" ? "el" : "en";
 
     .hero p {
         margin: 0;
-        opacity: 0.92;
     }
 
     .card {
@@ -348,8 +346,12 @@ const targetLang: Lang = lang === "en" ? "el" : "en";
 
     .btn:focus-visible,
     a:focus-visible {
-        outline: 3px solid var(--accent-2);
+        outline: 3px solid var(--accent);
         outline-offset: 2px;
+    }
+
+    .hero a:focus-visible {
+        outline-color: #fff;
     }
 
     footer {

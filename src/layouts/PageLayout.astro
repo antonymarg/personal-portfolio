@@ -3,7 +3,7 @@ import "@/styles/global.css";
 import Navigation from "@/components/Navigation.astro";
 import HeadLinks from "@/components/HeadLinks.astro";
 import ShareTags from "@/components/ShareTags.astro";
-import { getLangFromUrl } from "@/utils/i18n";
+import { getLangFromUrl, useTranslations } from "@/utils/i18n";
 
 interface Props {
     title: string;
@@ -12,6 +12,7 @@ interface Props {
 
 const { title, description } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 ---
 
 <html lang={lang}>
@@ -29,9 +30,34 @@ const lang = getLangFromUrl(Astro.url);
         <ShareTags title={title} description={description} />
     </head>
     <body>
+        <a class="skip-link" href="#content">{t("common.skip")}</a>
         <Navigation />
-        <main>
+        <main id="content" tabindex="-1">
             <slot />
         </main>
     </body>
 </html>
+
+<style>
+    /* Off screen until a keyboard user tabs to it. */
+    .skip-link {
+        position: absolute;
+        top: var(--space-2);
+        left: var(--gutter);
+        z-index: 1;
+        padding: 0.75rem 1.25rem;
+        background-color: var(--primary);
+        color: var(--on-primary);
+        font-weight: var(--fw-medium);
+        line-height: 1.2;
+        text-decoration: none;
+    }
+
+    .skip-link:not(:focus) {
+        transform: translateY(-200%);
+    }
+
+    main:focus {
+        outline: none;
+    }
+</style>
