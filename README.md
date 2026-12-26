@@ -1,6 +1,6 @@
 # antonismargaronis.com
 
-The code behind [antonismargaronis.com](https://antonismargaronis.com), the portfolio of Antonis Margaronis, Senior Frontend Engineer and soft skills trainer.
+The code behind [antonismargaronis.com](https://antonismargaronis.com), the portfolio of Antonis Margaronis, Senior Frontend Engineer and trainer.
 
 The site has two paths. Pick the laptop for engineering, or pick the flipchart for trainings. It is in English and Greek, and it also hosts the pages for [XPence](https://antonismargaronis.com/xpence/), a budgeting app for Android.
 
