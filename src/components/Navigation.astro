@@ -4,6 +4,7 @@ import Container from "@/components/Container.astro";
 import Logo from "@/components/Logo.astro";
 import {
     getLangFromUrl,
+    languages,
     stripLang,
     useTranslations,
     useTranslatedPath,
@@ -25,13 +26,21 @@ const currentPath = Astro.url.pathname;
 
 const targetLang = lang === "en" ? "el" : "en";
 const toggleLangPath = translatePath(stripLang(currentPath), targetLang);
+// Starts with the visible text, so voice control finds the link by it.
+const toggleLangLabel = `${targetLang.toUpperCase()} - ${languages[targetLang]}`;
 ---
 
 <header class="site-header">
     <Container>
-        <nav class="nav-bar" aria-label="Main Navigation">
+        <nav class="nav-bar" aria-label={t("nav.label")}>
             <Logo />
-            <button id="menu-toggle" class="icon-button" aria-expanded="false" aria-label="Open menu">
+            <button
+                id="menu-toggle"
+                class="icon-button"
+                type="button"
+                aria-haspopup="dialog"
+                aria-label={t("nav.openMenu")}
+            >
                 <Menu size={20} />
             </button>
             <ul role="list" id="nav-tabs">
@@ -56,7 +65,9 @@ const toggleLangPath = translatePath(stripLang(currentPath), targetLang);
                     <a
                         class="nav-link language-toggle"
                         href={toggleLangPath}
-                        aria-label={`Switch to ${targetLang === "el" ? "Greek" : "English"}`}
+                        hreflang={targetLang}
+                        lang={targetLang}
+                        aria-label={toggleLangLabel}
                     >
                         {targetLang.toUpperCase()}
                     </a>
@@ -64,11 +75,17 @@ const toggleLangPath = translatePath(stripLang(currentPath), targetLang);
             </ul>
         </nav>
     </Container>
-    <div id="menu-overlay" aria-hidden="true">
-        <nav id="nav-mobile" aria-label="Mobile Navigation">
+    <dialog id="menu-dialog" aria-label={t("nav.menu")}>
+        <nav id="nav-mobile" aria-label={t("nav.label")}>
             <div id="nav-mobile-header">
                 <Logo />
-                <button id="menu-close" class="icon-button" aria-label="Close menu">
+                <button
+                    id="menu-close"
+                    class="icon-button"
+                    type="button"
+                    autofocus
+                    aria-label={t("nav.closeMenu")}
+                >
                     <X size={20} />
                 </button>
             </div>
@@ -98,13 +115,15 @@ const toggleLangPath = translatePath(stripLang(currentPath), targetLang);
                 <a
                     class="nav-link language-toggle"
                     href={toggleLangPath}
-                    aria-label={`Switch to ${targetLang === "el" ? "Greek" : "English"}`}
+                    hreflang={targetLang}
+                    lang={targetLang}
+                    aria-label={toggleLangLabel}
                 >
                     {targetLang.toUpperCase()}
                 </a>
             </div>
         </nav>
-    </div>
+    </dialog>
 </header>
 
 <style>
@@ -198,48 +217,42 @@ const toggleLangPath = translatePath(stripLang(currentPath), targetLang);
         }
     }
 
-    #menu-overlay {
-        display: flex;
-        position: fixed;
-        inset: 0;
-        z-index: 100;
+    #menu-dialog {
+        width: 100%;
+        max-width: none;
+        height: 100%;
+        max-height: none;
+        margin: 0;
+        padding: 0;
+        border: 0;
         background-color: var(--bg-color-transparent);
         backdrop-filter: blur(8px);
         -webkit-backdrop-filter: blur(8px);
-
-        /* Hidden state */
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-        transition:
-            opacity 0.25s var(--ease),
-            visibility 0.25s var(--ease);
+        color: var(--text);
     }
 
-    #menu-overlay.is-open {
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
+    #menu-dialog[open] {
+        animation: menu-in 0.25s var(--ease);
+    }
+
+    @keyframes menu-in {
+        from {
+            opacity: 0;
+            transform: translateY(-12px);
+        }
+    }
+
+    /* The page behind the open menu doesn't scroll. */
+    :global(html:has(#menu-dialog[open])) {
+        overflow: hidden;
     }
 
     #nav-mobile {
         display: flex;
         flex-direction: column;
-        height: 100%;
-        width: 100%;
+        min-height: 100%;
         padding: var(--space-3) var(--gutter) var(--space-4);
         gap: var(--space-6);
-
-        opacity: 0;
-        transform: translateY(-12px);
-        transition:
-            opacity 0.25s var(--ease),
-            transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    #menu-overlay.is-open #nav-mobile {
-        opacity: 1;
-        transform: translateY(0);
     }
 
     #nav-mobile-header {
@@ -270,38 +283,17 @@ const toggleLangPath = translatePath(stripLang(currentPath), targetLang);
 </style>
 
 <script>
-    function setupNavigation() {
-        const menuToggleBtn = document.getElementById("menu-toggle");
-        const menuCloseBtn = document.getElementById("menu-close");
-        const menuOverlay = document.getElementById("menu-overlay");
+    // showModal() keeps keyboard focus inside the menu, closes it on Escape,
+    // and returns focus to the button that opened it.
+    const menu = document.querySelector<HTMLDialogElement>("#menu-dialog");
 
-        const toggleMenu = (open?: boolean) => {
-            if (!menuOverlay || !menuToggleBtn) return;
-            const willOpen = open ?? !menuOverlay.classList.contains("is-open");
+    document
+        .querySelector("#menu-toggle")
+        ?.addEventListener("click", () => menu?.showModal());
+    document
+        .querySelector("#menu-close")
+        ?.addEventListener("click", () => menu?.close());
 
-            menuOverlay.classList.toggle("is-open", willOpen);
-            menuOverlay.setAttribute("aria-hidden", String(!willOpen));
-            menuToggleBtn.setAttribute("aria-expanded", String(willOpen));
-            document.body.style.overflow = willOpen ? "hidden" : "";
-        };
-
-        if (menuToggleBtn) {
-            menuToggleBtn.addEventListener("click", () => toggleMenu(true));
-        }
-
-        if (menuCloseBtn) {
-            menuCloseBtn.addEventListener("click", () => toggleMenu(false));
-        }
-
-        menuOverlay?.querySelectorAll("a").forEach((link) => {
-            link.addEventListener("click", () => toggleMenu(false));
-        });
-
-        window.addEventListener("keydown", (e) => {
-            if (e.key === "Escape") toggleMenu(false);
-        });
-    }
-
-    setupNavigation();
-    document.addEventListener("astro:after-swap", setupNavigation);
+    // Otherwise the browser's Back button can return to a page with the menu open.
+    window.addEventListener("pagehide", () => menu?.close());
 </script>

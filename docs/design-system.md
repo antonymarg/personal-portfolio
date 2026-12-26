@@ -45,7 +45,7 @@ To verify: the Home screenshot looked greyer than the other pages, so confirm th
 - Radius: 0 for buttons, inputs and tags (no pills), and about 4px for cards. Remove the 48px, 1.5rem and pill radii. **Proposed**
 - Chamfer: top-right corner only, on cards only (20px). Illustration slots are not chamfered. **Decided**
 - Implementation: build the chamfer in two layers. The outer layer is filled with the border colour and clipped to the shape. The inner layer is the card background, inset by 1px and clipped with the cut reduced by about 0.59px, so the border follows the diagonal. It lives in Card.astro, not as a global utility.
-- Borders are 1px hairlines in --line, with an accent border for emphasis.
+- Borders are 1px hairlines in --line, with an accent border for emphasis. Form fields use a lighter mix of --line and --text-muted, because the edge of a field needs 3:1 contrast.
 ## 4. Typography
  
 **Decided (2026-12-24):** Both languages should look alike, so they share the same rules. Headings: Josefin Sans 700 on English pages and Geom 700 on Greek pages, with the page title (h1) in capitals. All other text, buttons and menu included: DM Sans on English pages and Google Sans on Greek pages. The logo is DM Sans 700 in both.
