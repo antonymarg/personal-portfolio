@@ -4,6 +4,7 @@ import {
     useTranslatedPath,
     useTranslations,
 } from "@/utils/i18n";
+import { BuildingComplex, CodeXml, Users } from "@lucide/astro";
 import Button from "@/components/Button.astro";
 import Card from "@/components/Card.astro";
 import Container from "@/components/Container.astro";
@@ -26,8 +27,17 @@ const timeline = [
     { year: 2018, items: [t("trainings.story.2018")] },
     { year: 2020, items: [t("trainings.story.2020")] },
     { year: 2022, items: [t("trainings.story.2022")] },
-    { year: 2023, items: [t("trainings.story.2023")] },
-    { year: 2024, items: [t("trainings.story.2024")] },
+    {
+        year: 2023,
+        items: [
+            t("trainings.story.2023.trainings"),
+            t("trainings.story.2023.js"),
+        ],
+    },
+    {
+        year: 2024,
+        items: [t("trainings.story.2024.jan"), t("trainings.story.2024.oct")],
+    },
     {
         year: 2025,
         items: [
@@ -41,7 +51,6 @@ const timeline = [
 const process = ([1, 2, 3, 4, 5] as const).map((n) => ({
     number: String(n).padStart(2, "0"),
     title: t(`trainings.how.s${n}.title`),
-    line: t(`trainings.how.s${n}.line`),
 }));
 
 const howPrinciples = ([1, 2, 3] as const).map((n) => ({
@@ -119,7 +128,7 @@ const talks = [
     </Container>
 
     <Container>
-        <section class="stack" aria-labelledby="story-title">
+        <section class="stack side-title" aria-labelledby="story-title">
             <SectionHeader
                 id="story-title"
                 title={t("trainings.story.title")}
@@ -139,29 +148,31 @@ const talks = [
         </section>
     </Container>
 
-    <Container>
-        <section class="stack" aria-labelledby="how-title">
-            <SectionHeader id="how-title" title={t("trainings.how.title")} />
-            <div class="prose">
-                {howPrinciples.map(({ lead, body }) => (
-                    <p>
-                        <strong>{lead}</strong> {body}
-                    </p>
-                ))}
+    <section class="band" aria-labelledby="how-title">
+        <Container>
+            <div class="stack">
+                <SectionHeader id="how-title" title={t("trainings.how.title")} />
+                <ol class="process" role="list">
+                    {process.map(({ number, title }) => (
+                        <li class="process-step">
+                            <span class="eyebrow step-number" aria-hidden="true">
+                                {number}
+                            </span>
+                            <h3>{title}</h3>
+                        </li>
+                    ))}
+                </ol>
+                <ul class="beliefs" role="list">
+                    {howPrinciples.map(({ lead, body }) => (
+                        <li>
+                            <h3>{lead}</h3>
+                            <p class="muted">{body}</p>
+                        </li>
+                    ))}
+                </ul>
             </div>
-            <ol class="process" role="list">
-                {process.map(({ number, title, line }) => (
-                    <li class="process-step">
-                        <span class="eyebrow step-number" aria-hidden="true">
-                            {number}
-                        </span>
-                        <h3>{title}</h3>
-                        <p>{line}</p>
-                    </li>
-                ))}
-            </ol>
-        </section>
-    </Container>
+        </Container>
+    </section>
 
     <Container>
         <section class="stack" aria-labelledby="offers-title">
@@ -169,60 +180,72 @@ const talks = [
                 id="offers-title"
                 title={t("trainings.offers.title")}
             />
-            <div class="prose">
-                <p>
-                    <strong>{t("trainings.offers.intro.lead")}</strong>{" "}
-                    {t("trainings.offers.intro.body")}{" "}
-                    <a class="text-link nowrap" href={contactHref}>
-                        {t("trainings.offers.intro.link")}&nbsp;
-                        <span aria-hidden="true">→</span>
-                    </a>
-                </p>
-            </div>
-            <ul class="card-grid offers-grid" role="list">
-                <li>
+            <p class="offers-intro">
+                {t("trainings.offers.intro.lead")}{" "}
+                <a class="text-link nowrap" href={contactHref}>
+                    {t("trainings.offers.intro.link")}&nbsp;
+                    <span aria-hidden="true">→</span>
+                </a>
+            </p>
+            <ul class="card-grid" role="list">
+                <li class="full-width">
                     <Card>
-                        <h3>{t("trainings.offers.companies.title")}</h3>
-                        <p class="muted">
-                            {t("trainings.offers.companies.intro")}
-                        </p>
-                        <dl class="topics">
-                            {companyTopics.map(({ name, line }) => (
+                        <div class="companies">
+                            <div class="companies-intro">
+                                <BuildingComplex
+                                    class="offer-icon"
+                                    size={26}
+                                    stroke-width={1.25}
+                                />
+                                <h3>{t("trainings.offers.companies.title")}</h3>
+                                <p class="muted">
+                                    {t("trainings.offers.companies.intro")}
+                                </p>
+                            </div>
+                            <dl class="topics">
+                                {companyTopics.map(({ name, line }) => (
+                                    <div class="topic">
+                                        <dt>{name}</dt>
+                                        <dd>{line}</dd>
+                                    </div>
+                                ))}
                                 <div class="topic">
-                                    <dt>{name}</dt>
-                                    <dd>{line}</dd>
+                                    <dt>{t("trainings.talks.title")}</dt>
+                                    <dd>
+                                        <a class="text-link" href="#talks">
+                                            {t("trainings.offers.talksLink")}
+                                        </a>
+                                    </dd>
                                 </div>
-                            ))}
-                        </dl>
-                        <a class="text-link card-link" href="#talks">
-                            {t("trainings.offers.talksLink")}
-                        </a>
+                            </dl>
+                        </div>
                     </Card>
                 </li>
                 <li>
                     <Card>
+                        <Users
+                            class="offer-icon"
+                            size={26}
+                            stroke-width={1.25}
+                        />
                         <h3>{t("trainings.offers.ngos.title")}</h3>
-                        <p>{t("trainings.offers.ngos.origin")}</p>
                         <p class="muted">{t("trainings.offers.ngos.intro")}</p>
                         <TagList items={ngoTopics} />
                     </Card>
                 </li>
-                <li class="full-width">
+                <li>
                     <Card>
+                        <CodeXml
+                            class="offer-icon"
+                            size={26}
+                            stroke-width={1.25}
+                        />
                         <h3>{t("trainings.offers.technical.title")}</h3>
-                        <ul class="technical-list">
+                        <ul class="technical-list muted" role="list">
                             {technicalItems.map((item) => (
                                 <li>{item}</li>
                             ))}
                         </ul>
-                        <figure class="inline-quote">
-                            <blockquote>
-                                <p>{t("trainings.quotes.jsConcepts.text")}</p>
-                            </blockquote>
-                            <figcaption>
-                                {t("trainings.quotes.jsConcepts.attribution")}
-                            </figcaption>
-                        </figure>
                         <TagList
                             items={["JavaScript", "TypeScript", "React"]}
                         />
@@ -232,31 +255,37 @@ const talks = [
         </section>
     </Container>
 
-    <Container>
-        <section class="stack" aria-labelledby="quotes-title">
-            <SectionHeader
-                id="quotes-title"
-                title={t("trainings.quotes.title")}
-            />
-            <ul class="card-grid quote-grid" role="list">
-                {quotes.map((quote) => (
-                    <li>
-                        <Card>
-                            <figure class="quote">
-                                <blockquote>
-                                    <p>{quote.text}</p>
-                                </blockquote>
-                                <figcaption>{quote.attribution}</figcaption>
-                            </figure>
-                        </Card>
-                    </li>
-                ))}
-            </ul>
-        </section>
-    </Container>
+    <section class="band" aria-labelledby="quotes-title">
+        <Container>
+            <div class="stack">
+                <SectionHeader
+                    id="quotes-title"
+                    title={t("trainings.quotes.title")}
+                />
+                <ul class="card-grid quote-grid" role="list">
+                    {quotes.map((quote) => (
+                        <li>
+                            <Card>
+                                <figure class="quote">
+                                    <blockquote>
+                                        <p>{quote.text}</p>
+                                    </blockquote>
+                                    <figcaption>{quote.attribution}</figcaption>
+                                </figure>
+                            </Card>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        </Container>
+    </section>
 
     <Container>
-        <section id="talks" class="stack" aria-labelledby="talks-title">
+        <section
+            id="talks"
+            class="stack side-title"
+            aria-labelledby="talks-title"
+        >
             <SectionHeader
                 id="talks-title"
                 title={t("trainings.talks.title")}
@@ -278,7 +307,7 @@ const talks = [
         </section>
     </Container>
 
-    <section class="closing-band" aria-labelledby="closing-title">
+    <section class="band" aria-labelledby="closing-title">
         <Container>
             <div class="closing">
                 <h2 id="closing-title">{t("trainings.closing.title")}</h2>
@@ -379,6 +408,23 @@ const talks = [
         font-weight: var(--fw-medium);
     }
 
+    /* Full-width band in the surface colour */
+
+    .band {
+        padding-block: var(--space-5);
+        border-block: 1px solid var(--line);
+        background-color: var(--surface-color);
+    }
+
+    /* Title on the left, rows on the right: timeline and talks */
+
+    .side-title {
+        @media (min-width: 768px) {
+            display: grid;
+            grid-template-columns: 1fr 2.6fr;
+        }
+    }
+
     /* Ledger rows: timeline and talks */
 
     .ledger-row {
@@ -412,46 +458,51 @@ const talks = [
 
     /* How I work */
 
+    .beliefs {
+        display: grid;
+        gap: var(--space-4);
+
+        @media (min-width: 768px) {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    .beliefs > li {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+        line-height: var(--lh-snug);
+    }
+
+    /* One line across all five steps on desktop. */
     .process {
         display: grid;
         gap: var(--space-3);
 
         @media (min-width: 768px) {
             grid-template-columns: repeat(5, 1fr);
+            gap: 0;
         }
     }
 
     .process-step {
         display: flex;
         flex-direction: column;
-        gap: var(--space-1);
-        padding-top: var(--space-3);
-        border-top: 1px solid var(--line);
+        gap: var(--space-2);
+        padding: var(--space-3) var(--space-3) 0 0;
+        border-top: 1px solid var(--border-accent-strong);
         line-height: var(--lh-snug);
-    }
-
-    .process-step h3 {
-        font-size: var(--fs-body);
-    }
-
-    .process-step p {
-        color: var(--text-muted);
     }
 
     .step-number {
         font-variant-numeric: tabular-nums;
     }
 
-    /* Plain paragraphs with a bold lead-in: How I work, What I can run intro */
-
-    .prose {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-2);
-        max-width: 65ch;
-    }
-
     /* What I can run */
+
+    .offers-intro {
+        font-size: var(--fs-lead);
+    }
 
     .card-grid {
         display: grid;
@@ -471,13 +522,27 @@ const talks = [
         flex: 1;
     }
 
-    /* Each offer card keeps its own height, so the shorter NGO card isn't half empty. */
-    .offers-grid {
-        align-items: start;
-    }
-
     .full-width {
         grid-column: 1 / -1;
+    }
+
+    .card-grid :global(.offer-icon) {
+        color: var(--primary);
+    }
+
+    .companies {
+        display: grid;
+        gap: var(--space-4);
+
+        @media (min-width: 768px) {
+            grid-template-columns: 1fr 2fr;
+        }
+    }
+
+    .companies-intro {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3);
     }
 
     .nowrap {
@@ -485,11 +550,14 @@ const talks = [
     }
 
     .topics {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-2);
+        display: grid;
+        gap: var(--space-3) var(--space-4);
         margin: 0;
         line-height: var(--lh-snug);
+
+        @media (min-width: 768px) {
+            grid-template-columns: repeat(2, 1fr);
+        }
     }
 
     .topic dt {
@@ -505,41 +573,31 @@ const talks = [
         display: flex;
         flex-direction: column;
         gap: var(--space-2);
-        margin: 0;
-        padding-left: 1.25rem;
-    }
-
-    /* Quote inside the technical card: inline, not a card in a card */
-
-    .inline-quote {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-1);
-        margin: 0;
-        padding-left: var(--space-3);
-        border-left: 1px solid var(--line);
         line-height: var(--lh-snug);
     }
 
-    .inline-quote blockquote {
-        margin: 0;
+    .technical-list > li {
+        position: relative;
+        padding-left: 1.25rem;
     }
 
-    .inline-quote figcaption {
-        color: var(--text-muted);
-        font-size: var(--fs-small);
-    }
-
-    .card-link {
-        align-self: flex-start;
-        margin-top: auto;
-        padding-top: var(--space-2);
+    .technical-list > li::before {
+        content: "";
+        position: absolute;
+        top: 0.65em;
+        left: 0;
+        width: 0.6rem;
+        height: 1px;
+        background-color: var(--primary);
     }
 
     /* Testimonials: static, attribution pinned to the card bottom */
 
     /* Three per row on desktop. */
     .quote-grid {
+        /* Cards are the same colour as the band, so here they go darker. */
+        --surface-color: var(--bg-color);
+
         @media (min-width: 768px) {
             grid-template-columns: repeat(3, 1fr);
         }
@@ -586,12 +644,6 @@ const talks = [
     }
 
     /* Closing band */
-
-    .closing-band {
-        padding-block: var(--space-5);
-        border-block: 1px solid var(--line);
-        background-color: var(--surface-color);
-    }
 
     .closing {
         display: flex;
