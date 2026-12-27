@@ -4,6 +4,7 @@ import {
     useTranslatedPath,
     useTranslations,
 } from "@/utils/i18n";
+import { Building2, CodeXml, Users } from "@lucide/astro";
 import Button from "@/components/Button.astro";
 import Card from "@/components/Card.astro";
 import Container from "@/components/Container.astro";
@@ -151,14 +152,6 @@ const talks = [
         <Container>
             <div class="stack">
                 <SectionHeader id="how-title" title={t("trainings.how.title")} />
-                <ul class="beliefs" role="list">
-                    {howPrinciples.map(({ lead, body }) => (
-                        <li>
-                            <h3>{lead}</h3>
-                            <p class="muted">{body}</p>
-                        </li>
-                    ))}
-                </ul>
                 <ol class="process" role="list">
                     {process.map(({ number, title }) => (
                         <li class="process-step">
@@ -169,6 +162,14 @@ const talks = [
                         </li>
                     ))}
                 </ol>
+                <ul class="beliefs" role="list">
+                    {howPrinciples.map(({ lead, body }) => (
+                        <li>
+                            <h3>{lead}</h3>
+                            <p class="muted">{body}</p>
+                        </li>
+                    ))}
+                </ul>
             </div>
         </Container>
     </section>
@@ -187,27 +188,46 @@ const talks = [
                 </a>
             </p>
             <ul class="card-grid" role="list">
-                <li class="tall">
+                <li class="full-width">
                     <Card>
-                        <h3>{t("trainings.offers.companies.title")}</h3>
-                        <p class="muted">
-                            {t("trainings.offers.companies.intro")}
-                        </p>
-                        <dl class="topics">
-                            {companyTopics.map(({ name, line }) => (
+                        <div class="companies">
+                            <div class="companies-intro">
+                                <Building2
+                                    class="offer-icon"
+                                    size={26}
+                                    stroke-width={1.25}
+                                />
+                                <h3>{t("trainings.offers.companies.title")}</h3>
+                                <p class="muted">
+                                    {t("trainings.offers.companies.intro")}
+                                </p>
+                            </div>
+                            <dl class="topics">
+                                {companyTopics.map(({ name, line }) => (
+                                    <div class="topic">
+                                        <dt>{name}</dt>
+                                        <dd>{line}</dd>
+                                    </div>
+                                ))}
                                 <div class="topic">
-                                    <dt>{name}</dt>
-                                    <dd>{line}</dd>
+                                    <dt>{t("trainings.talks.title")}</dt>
+                                    <dd>
+                                        <a class="text-link" href="#talks">
+                                            {t("trainings.offers.talksLink")}
+                                        </a>
+                                    </dd>
                                 </div>
-                            ))}
-                        </dl>
-                        <a class="text-link card-link" href="#talks">
-                            {t("trainings.offers.talksLink")}
-                        </a>
+                            </dl>
+                        </div>
                     </Card>
                 </li>
                 <li>
                     <Card>
+                        <Users
+                            class="offer-icon"
+                            size={26}
+                            stroke-width={1.25}
+                        />
                         <h3>{t("trainings.offers.ngos.title")}</h3>
                         <p class="muted">{t("trainings.offers.ngos.intro")}</p>
                         <TagList items={ngoTopics} />
@@ -215,8 +235,13 @@ const talks = [
                 </li>
                 <li>
                     <Card>
+                        <CodeXml
+                            class="offer-icon"
+                            size={26}
+                            stroke-width={1.25}
+                        />
                         <h3>{t("trainings.offers.technical.title")}</h3>
-                        <ul class="technical-list">
+                        <ul class="technical-list muted" role="list">
                             {technicalItems.map((item) => (
                                 <li>{item}</li>
                             ))}
@@ -449,26 +474,24 @@ const talks = [
         line-height: var(--lh-snug);
     }
 
+    /* One line across all five steps on desktop. */
     .process {
         display: grid;
         gap: var(--space-3);
 
         @media (min-width: 768px) {
             grid-template-columns: repeat(5, 1fr);
+            gap: 0;
         }
     }
 
     .process-step {
         display: flex;
         flex-direction: column;
-        gap: var(--space-1);
-        padding-top: var(--space-3);
-        border-top: 1px solid var(--line);
+        gap: var(--space-2);
+        padding: var(--space-3) var(--space-3) 0 0;
+        border-top: 1px solid var(--border-accent-strong);
         line-height: var(--lh-snug);
-    }
-
-    .process-step h3 {
-        font-size: var(--fs-body);
     }
 
     .step-number {
@@ -499,11 +522,27 @@ const talks = [
         flex: 1;
     }
 
-    /* The companies card stands next to the two shorter ones. */
-    .tall {
+    .full-width {
+        grid-column: 1 / -1;
+    }
+
+    .card-grid :global(.offer-icon) {
+        color: var(--primary);
+    }
+
+    .companies {
+        display: grid;
+        gap: var(--space-4);
+
         @media (min-width: 768px) {
-            grid-row: span 2;
+            grid-template-columns: 1fr 2fr;
         }
+    }
+
+    .companies-intro {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3);
     }
 
     .nowrap {
@@ -511,11 +550,14 @@ const talks = [
     }
 
     .topics {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-2);
+        display: grid;
+        gap: var(--space-3) var(--space-4);
         margin: 0;
         line-height: var(--lh-snug);
+
+        @media (min-width: 768px) {
+            grid-template-columns: repeat(2, 1fr);
+        }
     }
 
     .topic dt {
@@ -531,14 +573,22 @@ const talks = [
         display: flex;
         flex-direction: column;
         gap: var(--space-2);
-        margin: 0;
+        line-height: var(--lh-snug);
+    }
+
+    .technical-list > li {
+        position: relative;
         padding-left: 1.25rem;
     }
 
-    .card-link {
-        align-self: flex-start;
-        margin-top: auto;
-        padding-top: var(--space-2);
+    .technical-list > li::before {
+        content: "";
+        position: absolute;
+        top: 0.65em;
+        left: 0;
+        width: 0.6rem;
+        height: 1px;
+        background-color: var(--primary);
     }
 
     /* Testimonials: static, attribution pinned to the card bottom */
