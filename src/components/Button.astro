@@ -5,8 +5,6 @@ interface Props {
     variant?: "primary" | "outline" | "ghost";
     href?: string;
     external?: boolean;
-    /** Adds the download attribute (links only), e.g. for the CV PDF. */
-    download?: boolean;
     /** Accessible name when it should differ from the visible text. Must contain it. */
     label?: string;
     /** Button type when no href is given. */
@@ -17,7 +15,6 @@ const {
     variant = "primary",
     href,
     external = false,
-    download = false,
     label,
     type = "button",
 } = Astro.props;
@@ -32,7 +29,6 @@ const linkLabel = label && external ? `${label} ${t("common.newTab")}` : label;
             href={href}
             target={external ? "_blank" : undefined}
             rel={external ? "noopener noreferrer" : undefined}
-            download={download || undefined}
             aria-label={linkLabel}
         >
             <slot />
