@@ -130,7 +130,7 @@ const beyond = [
             title={t("engineering.title")}
             lede={t("engineering.lede")}
         >
-            <Button href={CV_URL} download>
+            <Button href={CV_URL} external>
                 {t("engineering.actions.cv")}
             </Button>
             <Button variant="ghost" href={LINKEDIN_URL} external>
@@ -317,7 +317,7 @@ const beyond = [
         <section class="closing" aria-labelledby="closing-title">
             <h2 id="closing-title">{t("engineering.closing.title")}</h2>
             <div class="actions">
-                <Button href={CV_URL} download>
+                <Button href={CV_URL} external>
                     {t("engineering.actions.cv")}
                 </Button>
                 <Button variant="outline" href={translatePath("/contact")}>
